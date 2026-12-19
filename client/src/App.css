@@ -1619,10 +1619,10 @@ button:disabled { opacity: .65; cursor: wait; }
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid #d7cef8;
+  border: 1px solid #beb4f5;
   border-radius: 50%;
-  background: linear-gradient(145deg, #f5f2ff, #e5defa);
-  box-shadow: inset 0 1px 2px #fff, 0 4px 12px #5c4ac51a;
+  background: linear-gradient(145deg, #f7f4ff, #ded7ff);
+  box-shadow: inset 0 1px 2px #fff, 0 4px 12px #5946c52b;
 }
 /* Keep the Google mark visible above GIS's icon-only iframe. */
 .social-login .google-button-host::before {

@@ -324,8 +324,8 @@ function App() {
                   setMessage("Password updated. Please sign in.");
                 }} />
             ) : <>
-            <h2>{mode === "login" ? "Login" : "Create your account"}</h2>
-            <p>{mode === "login" ? "Sign In To Your Career Workspace" : "Start tracking your next opportunity."}</p>
+            <h2>{mode === "login" ? "Login" : "Create Your Account"}</h2>
+            <p>{mode === "login" ? "Sign In To Your Career Workspace" : "Start Tracking Your Opportunity"}</p>
 
             <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
               {mode === "register" && (
