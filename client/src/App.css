@@ -2972,3 +2972,6 @@ button:disabled { opacity: .65; cursor: wait; }
   .site-final-cta { text-align: center; }
   .site-final-cta h2, .site-final-cta p { text-align: center; }
 }
+
+/* User preference: present all homepage wording in Title Case. */
+.site-home { text-transform: capitalize; }
