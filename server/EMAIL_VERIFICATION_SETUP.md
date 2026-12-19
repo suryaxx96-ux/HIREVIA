@@ -1,30 +1,30 @@
 # HIREVIA transactional email
 
-HIREVIA can send verification and password-recovery links through Resend or an SMTP provider. A free `devs.surf` subdomain cannot be verified as an email-sending domain because Devs.Surf does not allow email DNS records. For a no-domain-cost setup, use Gmail SMTP with an app password.
+Email verification and password recovery use the mail provider selected by `MAIL_PROVIDER`.
 
-## Gmail SMTP on Render
+## Render Free: Brevo API
 
-Google requires 2-Step Verification before creating an app password. Create a fresh app password for HIREVIA in your Google Account's App passwords page. Never put the app password in source control, a screenshot, or chat. Store it only as the `SMTP_PASS` secret in Render.
+Render Free blocks outbound SMTP on ports 25, 465, and 587. Use Brevo's HTTPS API instead of Gmail SMTP.
 
-Add or update these Render environment variables:
+1. In Brevo, create an API key.
+2. Add a sender using the Gmail address you control and verify it with the code Brevo emails to that inbox.
+3. In Render **HIREVIA → Environment**, set:
 
 ```dotenv
-MAIL_PROVIDER=smtp
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=your-full-gmail-address@gmail.com
-SMTP_PASS=your-new-google-app-password
-MAIL_FROM=HIREVIA <your-full-gmail-address@gmail.com>
+MAIL_PROVIDER=brevo
+BREVO_API_KEY=your-brevo-api-key
+MAIL_FROM=HIREVIA <your-verified-sender@gmail.com>
 APP_URL=https://hirevia.devs.surf
 ```
 
-Use the same Gmail address for `SMTP_USER` and the address inside `MAIL_FROM`. In Render, open **HIREVIA → Environment**, edit/add these values, then save and deploy the updated commit. `MAIL_PROVIDER=smtp` makes HIREVIA use SMTP even if an old `RESEND_API_KEY` value remains set.
-
-For local development, use the same settings in `server/.env`, but use `APP_URL=http://localhost:5173`.
+Brevo sends through HTTPS, so it works with Render Free. A free Gmail sender domain cannot be authenticated with SPF/DKIM. Brevo may therefore replace the visible sender with its compliant sender domain; this is a fallback for initial testing, and messages may have lower inbox placement. For production branding and better delivery, use a domain you control and authenticate it in Brevo.
 
 ## Resend
 
-To use Resend instead, verify a domain that you control in Resend, publish its required DNS records, then set `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, and a `MAIL_FROM` address on that verified domain. Do not use `onboarding@resend.dev` for sending to arbitrary users; it is a test sender.
+To use Resend instead, verify a sending domain you control, publish its required DNS records, then set `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, and a `MAIL_FROM` address on that verified domain. Resend's `onboarding@resend.dev` is a test sender and does not support arbitrary recipients.
 
-Verification links expire after 24 hours and can be used once. Password recovery links expire after 20 minutes and can be used once. Google sign-in continues to rely on Google's verified email claim.
+## SMTP
+
+SMTP is available only on a hosting plan that allows outbound SMTP. Set `MAIL_PROVIDER=smtp`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM`. Render Free blocks SMTP ports 25, 465, and 587, so do not select SMTP on a Free Render web service.
+
+For local development, set `APP_URL=http://localhost:5173`. Verification links expire after 24 hours and can be used once; password recovery links expire after 20 minutes and can be used once. Google sign-in continues to rely on Google's verified email claim.

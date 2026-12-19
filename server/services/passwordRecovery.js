@@ -34,7 +34,7 @@ function recoveryConfig(env = process.env) {
   }
 
   const provider = String(env.MAIL_PROVIDER || (env.RESEND_API_KEY ? "resend" : "smtp")).toLowerCase();
-  if (provider !== "resend" && provider !== "smtp") return null;
+  if (!["resend", "brevo", "smtp"].includes(provider)) return null;
 
   const config = {
     appUrl: appUrl.href,
@@ -45,6 +45,16 @@ function recoveryConfig(env = process.env) {
   if (provider === "resend") {
     if (!env.RESEND_API_KEY) return null;
     config.apiKey = env.RESEND_API_KEY;
+    return config;
+  }
+
+  if (provider === "brevo") {
+    if (!env.BREVO_API_KEY) return null;
+    const match = /^\s*(.*?)\s*<([^<>]+)>\s*$/.exec(env.MAIL_FROM);
+    const email = (match ? match[2] : env.MAIL_FROM).trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+    config.apiKey = env.BREVO_API_KEY;
+    config.sender = { name: match?.[1]?.trim() || "HIREVIA", email };
     return config;
   }
 
