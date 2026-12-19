@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const { sendTransactionalEmail } = require("./transactionalEmail");
 
 const RESET_LIFETIME_MS = 20 * 60 * 1000;
 
@@ -12,7 +13,7 @@ function createResetToken() {
 }
 
 function recoveryConfig(env = process.env) {
-  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.APP_URL) return null;
+  if (!env.MAIL_FROM || !env.APP_URL) return null;
 
   let appUrl;
   try {
@@ -32,38 +33,45 @@ function recoveryConfig(env = process.env) {
     return null;
   }
 
-  return {
+  const provider = String(env.MAIL_PROVIDER || (env.RESEND_API_KEY ? "resend" : "smtp")).toLowerCase();
+  if (provider !== "resend" && provider !== "smtp") return null;
+
+  const config = {
     appUrl: appUrl.href,
     from: env.MAIL_FROM,
-    apiKey: env.RESEND_API_KEY
+    provider
   };
+
+  if (provider === "resend") {
+    if (!env.RESEND_API_KEY) return null;
+    config.apiKey = env.RESEND_API_KEY;
+    return config;
+  }
+
+  const port = Number(env.SMTP_PORT || 587);
+  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS ||
+      !Number.isInteger(port) || port < 1 || port > 65535) return null;
+
+  config.host = env.SMTP_HOST;
+  config.port = port;
+  config.secure = env.SMTP_SECURE === "true" || port === 465;
+  config.user = env.SMTP_USER;
+  config.pass = env.SMTP_PASS;
+  return config;
 }
 
 async function sendResetEmail(config, email, token) {
   const link = new URL(config.appUrl);
   link.searchParams.set("reset", token);
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${config.apiKey}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      from: config.from,
-      to: [email],
-      subject: "Reset your HIREVIA password",
-      text:
-        "Use this link to reset your HIREVIA password within 20 minutes:\n\n" +
-        link.href +
-        "\n\nIf you did not request this, you can ignore this email."
-    })
+  await sendTransactionalEmail(config, {
+    to: email,
+    subject: "Reset your HIREVIA password",
+    text:
+      "Use this link to reset your HIREVIA password within 20 minutes:\n\n" +
+      link.href +
+      "\n\nIf you did not request this, you can ignore this email."
   });
-
-  if (!response.ok) {
-    const result = await response.json().catch(() => ({}));
-    throw new Error(result.message || "Could not send the password reset email.");
-  }
 }
 
 module.exports = {
