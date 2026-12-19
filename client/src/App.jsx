@@ -38,6 +38,93 @@ function CareerMascot({ signup = false }) {
   );
 }
 
+function PublicHome({ onLogin, onRegister }) {
+  return (
+    <main className="site-home">
+      <header className="site-nav">
+        <a className="site-brand" href="/" aria-label="HIREVIA home">
+          <img src="/hirevia-logo.png" alt="" />
+          <span>HIREVIA</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+        </nav>
+        <div className="site-nav-actions">
+          <button type="button" className="site-login" onClick={onLogin}>Sign in</button>
+          <button type="button" className="site-register" onClick={onRegister}>Create account</button>
+        </div>
+      </header>
+
+      <section className="site-hero" aria-labelledby="site-hero-title">
+        <div className="site-hero-copy">
+          <span className="site-eyebrow"><i /> YOUR CAREER SEARCH, IN ONE PLACE</span>
+          <h1 id="site-hero-title">Make your next career move with <em>confidence.</em></h1>
+          <p>Keep your applications, follow-ups, interviews, and resumes organized in one calm workspace.</p>
+          <div className="site-hero-actions">
+            <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">→</span></button>
+            <button type="button" className="site-login" onClick={onLogin}>I already have an account</button>
+          </div>
+          <div className="site-hero-note"><span aria-hidden="true">✓</span> A clearer view of every opportunity you’re pursuing.</div>
+        </div>
+
+        <div className="landing-art" aria-hidden="true">
+          <div className="scene-aura" />
+          <div className="scene-star star-a" />
+          <div className="scene-star star-b" />
+          <div className="scene-star star-c" />
+          <div className="scene-pearl pearl-a" />
+          <div className="scene-pearl pearl-b" />
+          <div className="scene-platform" />
+          <div className="scene-calendar landing-calendar">
+            <div className="calendar-rings"><i /><i /></div>
+            <div className="calendar-top">Interview</div>
+            <div className="calendar-grid">{Array.from({ length: 9 }, (_, index) => <i key={index} className={index === 4 ? "scene-selected-day" : ""} />)}</div>
+          </div>
+          <div className="scene-document landing-document">
+            <div className="document-icon">✓</div>
+            <div className="document-lines"><i /><i /><i /></div>
+            <span>Application</span>
+          </div>
+          <CareerMascot />
+          <div className="landing-floating-label">Your next step, organized</div>
+        </div>
+      </section>
+
+      <section className="site-features" id="features" aria-labelledby="site-features-title">
+        <div className="site-section-heading">
+          <span className="site-eyebrow">A WORKSPACE THAT KEEPS UP</span>
+          <h2 id="site-features-title">Everything for your search, together.</h2>
+          <p>Spend less time keeping track and more time preparing for what’s next.</p>
+        </div>
+        <div className="site-feature-grid">
+          <article className="site-feature-card"><span className="site-feature-icon">01</span><h3>Track every application</h3><p>See where each opportunity stands and keep the important details close.</p></article>
+          <article className="site-feature-card"><span className="site-feature-icon">02</span><h3>Stay on top of follow-ups</h3><p>Keep interview dates and next steps visible so nothing slips through the cracks.</p></article>
+          <article className="site-feature-card"><span className="site-feature-icon">03</span><h3>Prepare with purpose</h3><p>Bring your resumes, role notes, and interview preparation into one workspace.</p></article>
+        </div>
+      </section>
+
+      <section className="site-workflow" id="how-it-works" aria-labelledby="site-workflow-title">
+        <div className="site-section-heading">
+          <span className="site-eyebrow">A SIMPLE ROUTINE</span>
+          <h2 id="site-workflow-title">From first application to next opportunity.</h2>
+        </div>
+        <ol className="site-steps">
+          <li><span>1</span><div><h3>Save the role</h3><p>Add a company, position, and the details you want to remember.</p></div></li>
+          <li><span>2</span><div><h3>Keep your progress current</h3><p>Update your status and note upcoming interviews or follow-ups.</p></div></li>
+          <li><span>3</span><div><h3>Get ready for what’s next</h3><p>Keep your preparation and resume versions easy to find.</p></div></li>
+        </ol>
+        <div className="site-bottom-cta">
+          <div><h2>Make space for your next opportunity.</h2><p>Start organizing your career search with HIREVIA.</p></div>
+          <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <footer className="site-footer"><a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-logo.png" alt="" /><span>HIREVIA</span></a><span>Keep your next move in view.</span></footer>
+    </main>
+  );
+}
+
 function App() {
   useEffect(() => {
     let style = "signature";
@@ -58,7 +145,7 @@ function App() {
   const [verificationToken, setVerificationToken] = useState(
     () => new URLSearchParams(window.location.search).get("verify") || ""
   );
-  const [mode, setMode] = useState(resetToken ? "reset" : verificationToken ? "verify" : "login");
+  const [mode, setMode] = useState(resetToken ? "reset" : verificationToken ? "verify" : "home");
   useEffect(() => {
     if (!resetToken && !verificationToken) return;
     const url = new URL(window.location.href);
@@ -271,6 +358,10 @@ function App() {
   if (restoring) return <p role="status">Loading HIREVIA...</p>;
 
   if (user) return <Dashboard user={user} onLogout={logout} onGoogleLinked={setUser} />;
+  if (mode === "home") return <PublicHome
+    onLogin={() => { setMode("login"); setMessage(""); setFormError(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+    onRegister={() => { setMode("register"); setMessage(""); setFormError(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+  />;
 
   const recoveryMode = mode === "forgot" || mode === "reset";
   const signupMode = mode === "register";
@@ -338,7 +429,7 @@ function App() {
           </>
         ) : (
           <>
-            <div className="auth-brand"><div className="graduate-mark" aria-hidden="true">
+            <a href="/" className="auth-brand auth-brand-link" aria-label="HIREVIA home"><div className="graduate-mark" aria-hidden="true">
               <div className="graduate-face">
                 <i className="graduate-eye graduate-eye-left" />
                 <i className="graduate-eye graduate-eye-right" />
@@ -349,7 +440,7 @@ function App() {
               <div className="graduate-cap-band" />
               <div className="graduate-cap-top" />
               <div className="graduate-tassel" />
-            </div><span>HIREVIA</span></div>
+            </div><span>HIREVIA</span></a>
             {mode === "verify" ? (
               <EmailVerification token={verificationToken} onBack={verified => {
                 setVerificationToken("");
