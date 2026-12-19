@@ -10,6 +10,16 @@ import "./auth-form.css";
 
 const API_URL = "/api/auth";
 
+function getPasswordStrength(password) {
+  const score = [
+    password.length >= 8,
+    /[a-z]/.test(password) && /[A-Z]/.test(password),
+    /\d/.test(password),
+    /[^A-Za-z0-9]/.test(password)
+  ].filter(Boolean).length;
+  return { score, label: ["", "Weak", "Fair", "Good", "Strong"][score] };
+}
+
 function CareerMascot() {
   return (
 <div className="scene-character">
@@ -78,6 +88,9 @@ function App() {
   const [verificationPending, setVerificationPending] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
   const [verificationSending, setVerificationSending] = useState(false);
+  const passwordStrength = mode === "register" && form.password
+    ? getPasswordStrength(form.password)
+    : null;
 
   const [restoring, setRestoring] = useState(
     () => !resetToken && !verificationToken && Boolean(sessionStorage.getItem("hirevia_token"))
@@ -373,6 +386,14 @@ function App() {
                 </span>
                 {errors.password ? <span id="auth-password-error" className="auth-field-error">{errors.password}</span>
                   : mode === "register" && <span id="auth-password-hint" className="auth-field-hint">Use at least 8 characters.</span>}
+                {passwordStrength && (
+                  <div className={`password-strength strength-${passwordStrength.score}`} role="status" aria-live="polite">
+                    <span className="password-strength-label">Password strength: {passwordStrength.label}</span>
+                    <span className="password-strength-bars" aria-hidden="true">
+                      {[1, 2, 3, 4].map(level => <i key={level} className={level <= passwordStrength.score ? "is-filled" : ""} />)}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {formError && <p role="alert" className="auth-form-error">{formError}</p>}
