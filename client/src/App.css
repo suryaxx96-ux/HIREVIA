@@ -2067,6 +2067,95 @@ button:disabled { opacity: .65; cursor: wait; }
 .register-plant i:nth-child(2) { right: 2px; top: 2px; transform: rotate(28deg) scaleX(-1); }
 .register-plant i:nth-child(3) { right: 6px; top: 31px; transform: rotate(33deg) scaleX(-1); }
 .register-plant b { position: absolute; left: 7px; bottom: 0; width: 31px; height: 21px; border-radius: 3px 3px 10px 10px; background: linear-gradient(90deg, #6545a6, #8a68c5); }
+.register-person { filter: drop-shadow(7px 12px 9px #30245632); transform-style: preserve-3d; }
+.register-head {
+  background: radial-gradient(ellipse at 28% 22%, #ffd2bd 0%, #efaa9a 47%, #c96c73 100%);
+  box-shadow: inset 6px 4px 9px #fff0d66b, inset -5px -5px 9px #a54c674c, 2px 4px 5px #583b5c28;
+}
+.register-head::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 13px;
+  width: 23px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff6df9c;
+  filter: blur(3px);
+}
+.register-hair {
+  background: linear-gradient(145deg, #51417e 0%, #342454 58%, #241a46 100%);
+  box-shadow: inset 6px 3px 8px #b19be02a, 3px 5px 6px #30204c44;
+}
+.register-hair::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 5px;
+  width: 35px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9b8acb61;
+  filter: blur(2px);
+}
+.register-shirt {
+  background: linear-gradient(115deg, #64d8dc 0%, #25b9c8 34%, #1194ad 72%, #08758f 100%);
+  box-shadow: inset 8px 5px 13px #e2ffff40, inset -8px -10px 14px #075d774d, 5px 9px 13px #246e8530;
+}
+.register-shirt::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 8px;
+  width: 27px;
+  height: 89px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffffff26, transparent);
+  transform: rotate(14deg);
+}
+.register-arm {
+  background: linear-gradient(180deg, #ffd0b5 0%, #e8a08d 42%, #ce7978 100%);
+  box-shadow: inset 0 4px 5px #fff2d566, inset 0 -4px 5px #a9536c4d, 2px 4px 6px #4d395032;
+}
+.register-neck { background: linear-gradient(90deg, #c97879, #f0ad99 48%, #d78780); }
+.register-laptop {
+  border-color: #80b3c3;
+  background: linear-gradient(145deg, #fbffff 0%, #d8f5f7 38%, #a6dce7 100%);
+  box-shadow: inset 5px 4px 8px #fff, inset -5px -5px 9px #71aaba55, 0 10px 15px #376c7840;
+}
+.register-laptop::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: linear-gradient(125deg, #fff7 0%, transparent 40%);
+  pointer-events: none;
+}
+.register-laptop b { background: linear-gradient(180deg, #9fc8d2, #628fa4); box-shadow: 0 3px 4px #34566942; }
+.register-leg { background: linear-gradient(90deg, #514184 0%, #3a2a6e 43%, #2b2058 100%); box-shadow: inset 5px 0 8px #cab8ff26, inset -5px -2px 8px #20164455; }
+.register-shoe { background: linear-gradient(180deg, #59467f, #30204f 72%); box-shadow: inset 2px 3px 4px #eee1ff45, 0 5px 5px #32204942; }
+.register-plant b { background: linear-gradient(90deg, #513685, #9474c9 55%, #60418e); box-shadow: inset 3px 2px 4px #f2dfff55, 0 4px 6px #5b438044; }
+.register-speech { box-shadow: inset 0 2px 4px #fff, 0 10px 22px #51899a2e; }
+@media (prefers-reduced-motion: no-preference) {
+  .register-person { animation: register-float 5.4s ease-in-out infinite; }
+  .register-laptop { animation: register-laptop-tilt 5.4s ease-in-out infinite; }
+  .register-speech { animation: register-speech-float 4.8s ease-in-out infinite; }
+  @keyframes register-float {
+    0%, 100% { transform: translate(-43%, 0) rotate(-1deg); }
+    50% { transform: translate(-43%, -6px) rotate(1deg); }
+  }
+  @keyframes register-laptop-tilt {
+    0%, 100% { transform: skewY(7deg) rotate(-3deg); }
+    50% { transform: skewY(7deg) rotate(-1deg) translateY(-2px); }
+  }
+  @keyframes register-speech-float {
+    0%, 100% { transform: rotate(-7deg) translateY(0); }
+    50% { transform: rotate(-4deg) translateY(-5px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .register-person, .register-laptop, .register-speech { animation: none; }
+}
 .auth-page .auth-card[data-mode="login"] h2 { color: #30205d; }
 .auth-page .auth-card form > button,
 .auth-page .auth-card .switch { font-weight: 700; letter-spacing: -.01em; }
