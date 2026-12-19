@@ -10,15 +10,6 @@ import "./auth-form.css";
 
 const API_URL = "/api/auth";
 
-function rememberedEmailPreference() {
-  try {
-    const enabled = localStorage.getItem("hirevia_remember_email_enabled") === "true";
-    return { enabled, email: enabled ? localStorage.getItem("hirevia_saved_email") || "" : "" };
-  } catch {
-    return { enabled: false, email: "" };
-  }
-}
-
 function CareerMascot({ signup = false }) {
   return (
 <div className={`scene-character${signup ? " signup-character" : ""}`}>
@@ -51,6 +42,8 @@ function App() {
   useEffect(() => {
     let style = "signature";
     try {
+      localStorage.removeItem("hirevia_remember_email_enabled");
+      localStorage.removeItem("hirevia_saved_email");
       const saved = localStorage.getItem("hirevia_font_style");
       if (["signature", "editorial", "modern", "classic"].includes(saved)) style = saved;
     } catch {
@@ -75,10 +68,9 @@ function App() {
   }, [resetToken, verificationToken]);
   const [form, setForm] = useState(() => ({
     name: "",
-    email: rememberedEmailPreference().email,
+    email: "",
     password: ""
   }));
-  const [rememberEmail, setRememberEmail] = useState(() => rememberedEmailPreference().enabled);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
@@ -147,30 +139,6 @@ function App() {
     setFormError("");
   }
 
-  function updateRememberEmail(event) {
-    const checked = event.target.checked;
-    setRememberEmail(checked);
-    try {
-      if (checked) localStorage.setItem("hirevia_remember_email_enabled", "true");
-      else {
-        localStorage.removeItem("hirevia_remember_email_enabled");
-        localStorage.removeItem("hirevia_saved_email");
-      }
-    } catch {
-      // Sign-in still works if this browser blocks local storage.
-    }
-  }
-
-  function saveEmailIfRemembered(email) {
-    if (!rememberEmail) return;
-    try {
-      localStorage.setItem("hirevia_remember_email_enabled", "true");
-      localStorage.setItem("hirevia_saved_email", email.trim());
-    } catch {
-      // Sign-in still works if this browser blocks local storage.
-    }
-  }
-
   async function handleSubmit(event) {
     event.preventDefault();
     setMessage("");
@@ -213,7 +181,6 @@ function App() {
           setTwoFactorCode("");
           return;
         }
-        saveEmailIfRemembered(form.email);
         sessionStorage.setItem("hirevia_token", data.token);
         setUser(data.user);
         setForm({ ...form, password: "" });
@@ -250,7 +217,6 @@ function App() {
       const data = await response.json().catch(() => null);
       if (!response.ok || !data?.token) throw new Error(data?.message || "Could not verify that code.");
       sessionStorage.setItem("hirevia_token", data.token);
-      saveEmailIfRemembered(form.email);
       setUser(data.user);
       setTwoFactorChallenge(null);
       setTwoFactorCode("");
@@ -451,11 +417,6 @@ function App() {
                 {errors.email && <span id="auth-email-error" className="auth-field-error">{errors.email}</span>}
               </div>
 
-              {mode === "login" && <label className="remember-email-option" htmlFor="remember-email">
-                <input id="remember-email" type="checkbox" checked={rememberEmail} onChange={updateRememberEmail} />
-                <span>Remember my email on this device</span>
-              </label>}
-
               <div className="password-field">
                 <label className="auth-field-label" htmlFor="hirevia-password">Password</label>
                 <span className="password-wrap"><svg className="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -529,7 +490,6 @@ function App() {
                     setTwoFactorChallenge(data.challengeToken);
                     setTwoFactorCode("");
                   } else {
-                    saveEmailIfRemembered(data.user.email);
                     sessionStorage.setItem("hirevia_token", data.token);
                     setUser(data.user);
                     setForm(current => ({ ...current, password: "" }));
