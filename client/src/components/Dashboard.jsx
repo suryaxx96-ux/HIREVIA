@@ -4,6 +4,7 @@ import Resumes from "./Resumes";
 import SkillGap from "./SkillGap";
 import Analytics from "./Analytics";
 import Schedule from "./Schedule";
+import SecuritySettings from "./SecuritySettings";
 import { useEffect, useState, useRef } from "react";
 import "./Dashboard.css";
 
@@ -253,7 +254,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         </div>
 
         <nav className="dashboard-navigation" aria-label="Dashboard sections">
-  {["Applications", "Calendar", "Analytics", "Skill Gap", "Resumes"].map(item => (
+  {["Applications", "Calendar", "Analytics", "Skill Gap", "Resumes", "Security"].map(item => (
     <button
       key={item}
       type="button"
@@ -270,6 +271,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
 
 {page === "Skill Gap" && <SkillGap applications={applications} />}
 {page === "Resumes" && <Resumes />}
+{page === "Security" && <SecuritySettings onLogout={onLogout} />}
 {page === "Applications" && <>
 <ApplicationWorkspace
   applications={applications}

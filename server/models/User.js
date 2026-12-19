@@ -21,6 +21,13 @@ const userSchema = new mongoose.Schema({
   emailVerificationExpiresAt: { type: Date, select: false },
   googleSubject: { type: String, unique: true, sparse: true, select: false },
   tokenVersion: { type: Number, default: 0, select: false },
+  twoFactorEnabled: { type: Boolean, default: false },
+  twoFactorSecretEncrypted: { type: String, select: false },
+  twoFactorPendingSecretEncrypted: { type: String, select: false },
+  twoFactorPendingExpiresAt: { type: Date, select: false },
+  twoFactorBackupCodeHashes: { type: [String], default: undefined, select: false },
+  twoFactorChallengeHash: { type: String, select: false },
+  twoFactorChallengeExpiresAt: { type: Date, select: false },
   resetTokenHash: { type: String, select: false, index: { sparse: true } },
   resetExpiresAt: { type: Date, select: false },
   passwordHash: {

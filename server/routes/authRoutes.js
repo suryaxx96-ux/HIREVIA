@@ -1,7 +1,9 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
+const mongoose = require("mongoose");
 const User = require("../models/User");
 const { isStrongPassword } = require("../services/passwordPolicy");
+const { decryptSecret, verifyTotp, hashBackupCode, hashChallengeId, createLoginChallenge, createSessionToken } = require("../services/twoFactor");
 const { rateLimit } = require("express-rate-limit");
 const {
   VERIFICATION_LIFETIME_MS,
@@ -18,6 +20,13 @@ const verificationLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { success: false, message: "Too many verification attempts. Try again later." }
+});
+const twoFactorLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 8,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many verification attempts. Wait a while, then try again." }
 });
 
 router.post("/register", async (req, res) => {
@@ -173,7 +182,7 @@ router.post("/login", async (req, res) => {
   try {
     const user = await User.findOne({
       email: email.trim().toLowerCase()
-    }).select("+passwordHash +tokenVersion +googleSubject");
+    }).select("+passwordHash +tokenVersion +googleSubject +twoFactorEnabled");
 
     if (!user || !user.passwordHash || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({
@@ -187,11 +196,9 @@ router.post("/login", async (req, res) => {
         message: "Verify your email to sign in." });
     }
 
-    const token = jwt.sign({ v: user.tokenVersion || 0 }, process.env.JWT_SECRET, {
-      subject: user.id,
-      expiresIn: "1h",
-      algorithm: "HS256"
-    });
+    if (user.twoFactorEnabled) return res.json(await createLoginChallenge(user));
+
+    const token = createSessionToken(user);
 
     return res.json({
       success: true,
@@ -208,6 +215,59 @@ router.post("/login", async (req, res) => {
       success: false,
       message: "Login failed"
     });
+  }
+});
+
+router.post("/login/2fa", twoFactorLoginLimiter, async (req, res) => {
+  const { challengeToken, code } = req.body || {};
+  if (typeof challengeToken !== "string" || challengeToken.length > 2048 || typeof code !== "string" || code.length > 64) {
+    return res.status(400).json({ success: false, message: "Enter your verification code and sign in again." });
+  }
+
+  try {
+    const challenge = jwt.verify(challengeToken, process.env.JWT_SECRET, { algorithms: ["HS256"] });
+    if (challenge.purpose !== "two-factor" || typeof challenge.jti !== "string" || !mongoose.isObjectIdOrHexString(challenge.sub)) {
+      return res.status(401).json({ success: false, message: "This verification request expired. Sign in again." });
+    }
+    const user = await User.findById(challenge.sub).select(
+      "+tokenVersion +twoFactorEnabled +twoFactorSecretEncrypted +twoFactorBackupCodeHashes +twoFactorChallengeHash +twoFactorChallengeExpiresAt +googleSubject"
+    );
+    if (!user || !user.twoFactorEnabled || user.tokenVersion !== (challenge.v || 0) ||
+        user.twoFactorChallengeHash !== hashChallengeId(challenge.jti) ||
+        !user.twoFactorChallengeExpiresAt || user.twoFactorChallengeExpiresAt <= new Date()) {
+      return res.status(401).json({ success: false, message: "This verification request expired. Sign in again." });
+    }
+
+    let backupHash = "";
+    const secret = decryptSecret(user.twoFactorSecretEncrypted);
+    if (!verifyTotp(secret, code)) {
+      backupHash = hashBackupCode(code);
+      if (!backupHash || !(user.twoFactorBackupCodeHashes || []).includes(backupHash)) {
+        return res.status(401).json({ success: false, message: "That code is not valid. Try again." });
+      }
+    }
+
+    const filter = {
+      _id: user._id,
+      twoFactorEnabled: true,
+      twoFactorChallengeHash: hashChallengeId(challenge.jti),
+      twoFactorChallengeExpiresAt: { $gt: new Date() }
+    };
+    const update = { $unset: { twoFactorChallengeHash: 1, twoFactorChallengeExpiresAt: 1 } };
+    if (backupHash) {
+      filter.twoFactorBackupCodeHashes = backupHash;
+      update.$pull = { twoFactorBackupCodeHashes: backupHash };
+    }
+    const accepted = await User.findOneAndUpdate(filter, update, { returnDocument: "after" });
+    if (!accepted) return res.status(401).json({ success: false, message: "This code or verification request has already been used." });
+
+    return res.json({
+      success: true,
+      token: createSessionToken(user),
+      user: { id: user.id, name: user.name, email: user.email, googleConnected: Boolean(user.googleSubject) }
+    });
+  } catch {
+    return res.status(401).json({ success: false, message: "That code or verification request is not valid. Sign in again." });
   }
 });
 

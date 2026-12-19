@@ -60,6 +60,7 @@ app.use(["/api/auth", "/api/applications", "/api/resumes"], (req, res, next) => 
 app.use(["/api/auth/login", "/api/auth/register"], authLimiter);
 app.use("/api/auth", require("./routes/googleRoutes"));
 app.use("/api/auth", require("./routes/recoveryRoutes"));
+app.use("/api/auth", require("./routes/twoFactorRoutes"));
 app.use("/api/auth", authRoutes);
 app.use("/api/resumes", require("./routes/resumeRoutes"));
 app.use("/api/applications", require("./routes/applicationRoutes"));

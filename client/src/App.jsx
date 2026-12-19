@@ -73,6 +73,8 @@ function App() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [user, setUser] = useState(null);
+  const [twoFactorChallenge, setTwoFactorChallenge] = useState(null);
+  const [twoFactorCode, setTwoFactorCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
@@ -172,6 +174,11 @@ function App() {
         setVerificationPending(true);
         setMessage("Check your email for a verification link before signing in.");
       } else {
+        if (data.requiresTwoFactor && data.challengeToken) {
+          setTwoFactorChallenge(data.challengeToken);
+          setTwoFactorCode("");
+          return;
+        }
         sessionStorage.setItem("hirevia_token", data.token);
         setUser(data.user);
         setForm({ ...form, password: "" });
@@ -190,6 +197,29 @@ function App() {
           : error.message || "We couldn't complete your request. Please try again.";
         setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
       }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function completeTwoFactor(event) {
+    event.preventDefault();
+    setLoading(true);
+    setFormError("");
+    try {
+      const response = await fetch(API_URL + "/login/2fa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeToken: twoFactorChallenge, code: twoFactorCode.trim() })
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.token) throw new Error(data?.message || "Could not verify that code.");
+      sessionStorage.setItem("hirevia_token", data.token);
+      setUser(data.user);
+      setTwoFactorChallenge(null);
+      setTwoFactorCode("");
+    } catch (error) {
+      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : error.message);
     } finally {
       setLoading(false);
     }
@@ -329,7 +359,27 @@ function App() {
                   setForm(current => ({ ...current, password: "" }));
                   setMessage("Password updated. Please sign in.");
                 }} />
-            ) : <>
+            ) : twoFactorChallenge ? <>
+              <h2>Two-Factor Verification</h2>
+              <p>Enter the six-digit code from your authenticator app, or use one of your backup codes.</p>
+              <form onSubmit={completeTwoFactor} aria-busy={loading}>
+                <div className="auth-input-field">
+                  <label htmlFor="two-factor-code">Verification code</label>
+                  <input id="two-factor-code" value={twoFactorCode} onChange={event => setTwoFactorCode(event.target.value)}
+                    autoComplete="one-time-code" autoCapitalize="characters" inputMode="text" required />
+                </div>
+                {formError && <p role="alert" className="auth-form-error">{formError}</p>}
+                <button type="submit" className="auth-submit-button" disabled={loading} aria-busy={loading}>
+                  {loading ? <><span className="auth-loading-spinner" aria-hidden="true" /><span>Verifying...</span></> : "Verify and Sign In"}
+                </button>
+              </form>
+              <button type="button" className="switch" disabled={loading} onClick={() => {
+                setTwoFactorChallenge(null);
+                setTwoFactorCode("");
+                setFormError("");
+                setForm(current => ({ ...current, password: "" }));
+              }}>Back to sign in</button>
+            </> : <>
             <h2>{mode === "login" ? "Login" : "Create Your Account"}</h2>
             <p>{mode === "login" ? "Sign In To Your Career Workspace" : "Start Tracking Your Opportunity"}</p>
 
@@ -427,9 +477,14 @@ function App() {
               <div className="social-login">
                 <div className="social-divider"><span>Or</span></div>
                 <GoogleSignIn onSuccess={data => {
-                  sessionStorage.setItem("hirevia_token", data.token);
-                  setUser(data.user);
-                  setForm(current => ({ ...current, password: "" }));
+                  if (data.requiresTwoFactor && data.challengeToken) {
+                    setTwoFactorChallenge(data.challengeToken);
+                    setTwoFactorCode("");
+                  } else {
+                    sessionStorage.setItem("hirevia_token", data.token);
+                    setUser(data.user);
+                    setForm(current => ({ ...current, password: "" }));
+                  }
                 }} />
               </div>
             )}
