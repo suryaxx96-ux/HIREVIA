@@ -2785,3 +2785,112 @@ button:disabled { opacity: .65; cursor: wait; }
   .landing-art .signup-character,
   .site-why-mascot .scene-character:not(.signup-character) { animation: none; }
 }
+
+/* Give each homepage mascot a different career-focused action. */
+.landing-art .mascot-guiding {
+  animation: guide-mascot-float 5.4s ease-in-out infinite;
+  filter: drop-shadow(12px 24px 18px #37228c42);
+}
+.landing-art .mascot-guiding .scene-folder-front {
+  border-radius: 38px 46px 37px 44px;
+  background:
+    radial-gradient(ellipse at 17% 5%, #f7f1ff 0%, transparent 36%),
+    radial-gradient(ellipse at 100% 105%, #39229e 0%, transparent 55%),
+    linear-gradient(142deg, #cabfff, #8a75f3 43%, #5437c9 90%);
+  box-shadow: inset 7px 8px 14px #ffffffc2, inset -10px -12px 21px #30208096,
+    4px 7px 0 #4933ad, 0 18px 29px #170d3c3d;
+}
+.landing-art .mascot-guiding .scene-right-arm {
+  right: -31px;
+  top: 55px;
+  width: 38px;
+  height: 69px;
+  transform: rotate(-48deg);
+  transform-origin: 50% 90%;
+}
+.landing-art .mascot-guiding .scene-right-glove { transform: rotate(38deg); }
+.landing-art .mascot-guiding .scene-wave { transform: rotate(-30deg); }
+@keyframes guide-mascot-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(1.18); }
+  50% { transform: translate(-50%, calc(-50% - 8px)) rotate(0deg) scale(1.205); }
+}
+
+.site-why-mascot .scene-character.mascot-reviewing {
+  animation: reviewing-mascot-float 5.8s ease-in-out infinite;
+}
+.site-why-mascot .mascot-reviewing .scene-folder-front {
+  border-radius: 47% 45% 43% 46%;
+  background:
+    radial-gradient(ellipse at 12% 1%, #fff1ff 0%, transparent 37%),
+    radial-gradient(ellipse at 95% 106%, #24165f 0%, transparent 57%),
+    linear-gradient(150deg, #d1c5ff, #927af0 47%, #4b34bc 92%);
+  box-shadow: inset 8px 9px 15px #ffffffc9, inset -10px -12px 21px #211554a1,
+    5px 8px 0 #42309f, 0 19px 31px #08051d70;
+}
+.site-why-mascot .mascot-reviewing .scene-wave {
+  left: -48px;
+  top: 58px;
+  transform: rotate(44deg);
+  transform-origin: 82% 90%;
+}
+.site-why-mascot .mascot-reviewing .scene-glove { transform: rotate(30deg); }
+.site-why-mascot .mascot-reviewing .scene-right-arm {
+  right: -19px;
+  top: 91px;
+  transform: rotate(18deg);
+}
+.site-why-mascot .mascot-reviewing::after {
+  content: "CV";
+  position: absolute;
+  z-index: 5;
+  top: 102px;
+  left: -32px;
+  width: 60px;
+  height: 78px;
+  padding: 11px 9px;
+  border: 1px solid #d8d0ef;
+  border-radius: 9px;
+  color: #6150c4;
+  font: 800 10px/1.2 "Manrope", sans-serif;
+  letter-spacing: .12em;
+  background:
+    linear-gradient(#9582ee,#9582ee) 10px 37px / 34px 3px no-repeat,
+    linear-gradient(#c6bdf1,#c6bdf1) 10px 47px / 38px 2px no-repeat,
+    linear-gradient(#c6bdf1,#c6bdf1) 10px 55px / 29px 2px no-repeat,
+    linear-gradient(145deg,#fff,#f0ecff);
+  box-shadow: 3px 5px 0 #d3c9ee, 0 12px 18px #08051d3d, inset 1px 1px 0 #fff;
+  transform: rotate(-12deg) perspective(260px) rotateY(12deg);
+}
+@keyframes reviewing-mascot-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(1.02); }
+  50% { transform: translate(-50%, calc(-50% - 7px)) rotate(1deg) scale(1.04); }
+}
+
+/* Keep the reading column and the feature-card content on a steady grid. */
+.site-section-heading-left { max-width: 900px; margin-bottom: 38px; }
+.site-section-heading-left h2 { max-width: 780px; line-height: 1.08; text-wrap: balance; }
+.site-section-heading-left p { max-width: 690px; line-height: 1.75; }
+.site-work-card { align-content: center; }
+.site-work-card-copy { align-self: center; }
+.site-work-card-copy h3 { max-width: 18ch; text-wrap: balance; }
+.site-work-card-copy p { max-width: 38ch; }
+@media (max-width: 900px) {
+  .landing-art .mascot-guiding { animation-name: guide-mascot-tablet; }
+  @keyframes guide-mascot-tablet {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(.98); }
+    50% { transform: translate(-50%, calc(-50% - 7px)) rotate(0deg) scale(1); }
+  }
+}
+@media (max-width: 700px) {
+  .landing-art .mascot-guiding { animation-name: guide-mascot-mobile; }
+  @keyframes guide-mascot-mobile {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(.86); }
+    50% { transform: translate(-50%, calc(-50% - 6px)) rotate(0deg) scale(.88); }
+  }
+  .site-why-mascot .scene-character.mascot-reviewing::after { left: -20px; top: 94px; transform: rotate(-12deg) scale(.82); }
+  .site-section-heading-left { margin-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-art .mascot-guiding,
+  .site-why-mascot .scene-character.mascot-reviewing { animation: none; }
+}

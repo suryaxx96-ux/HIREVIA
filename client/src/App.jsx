@@ -10,9 +10,9 @@ import "./auth-form.css";
 
 const API_URL = "/api/auth";
 
-function CareerMascot({ signup = false }) {
+function CareerMascot({ signup = false, pose = "wave" }) {
   return (
-<div className={`scene-character${signup ? " signup-character" : ""}`}>
+<div className={`scene-character${signup ? " signup-character" : ""} mascot-${pose}`}>
           <div className="scene-wave">
             <div className="scene-wave-arm" />
             <div className="scene-glove"><i /><i /><i /><i /><i /></div>
@@ -83,14 +83,14 @@ function PublicHome({ onLogin, onRegister }) {
             <div className="document-lines"><i /><i /><i /></div>
             <span>Application</span>
           </div>
-          <CareerMascot signup />
+          <CareerMascot pose="guiding" />
         </div>
       </section>
 
       <section className="site-why" id="why-hirevia" aria-labelledby="site-why-title">
         <div className="site-why-mascot" aria-hidden="true">
           <div className="site-why-orbit orbit-one" /><div className="site-why-orbit orbit-two" />
-          <CareerMascot />
+          <CareerMascot pose="reviewing" />
         </div>
         <div className="site-why-copy">
           <span className="site-eyebrow">A MORE THOUGHTFUL SEARCH</span>
