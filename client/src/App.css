@@ -1262,6 +1262,47 @@ button:disabled { opacity: .65; cursor: wait; }
 .auth-page .auth-card form { margin-top: 26px; gap: 16px; }
 .auth-page .auth-card .switch { align-self: center; }
 
+/* Recovery pages swap the career milestones for password-reset cues. */
+.recovery-card .recovery-lock-icon {
+  width: 27px;
+  height: 27px;
+  margin: 0 auto 4px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9d0ff;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #f0edff, #d8d0ff);
+  box-shadow: inset 0 1px 2px #fff;
+}
+.recovery-lock-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke: #6551ce;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.recovery-card .calendar-top { margin: 1px 0 5px; font-size: 8px; }
+.recovery-card-line {
+  height: 5px;
+  margin: 0 2px 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #d8d0ff, #a99af1 72%, #e9e5ff 72%);
+}
+.recovery-card > span {
+  display: block;
+  color: #51418f;
+  font-size: 8px;
+  font-weight: 750;
+  text-align: center;
+}
+.recovery-document .document-icon {
+  color: #5646bc;
+  background: linear-gradient(135deg, #e3ddff, #b9aaff);
+  font-size: 19px;
+  line-height: 1;
+}
+
 /* Welcome hierarchy and ambient companion motion */
 .auth-page .auth-card h2 {
   font-size: clamp(23px, 3vw, 30px);

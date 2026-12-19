@@ -216,9 +216,11 @@ function App() {
 
   if (user) return <Dashboard user={user} onLogout={logout} onGoogleLinked={setUser} />;
 
+  const recoveryMode = mode === "forgot" || mode === "reset";
+
   return (
     <main className="auth-page">
-      <section className="career-art scene" aria-hidden="true">
+      <section className={`career-art scene${recoveryMode ? " recovery-scene" : ""}`} aria-hidden="true">
         <div className="scene-aura" />
         
         
@@ -228,17 +230,32 @@ function App() {
         <div className="scene-pearl pearl-a" />
         <div className="scene-pearl pearl-b" />
         <div className="scene-platform" />
-        <div className="scene-calendar">
-  <div className="calendar-rings"><i /><i /></div>
-  <div className="calendar-top">Interview</div>
-  <div className="calendar-grid">
-    {Array.from({ length: 9 }, (_, i) => <i key={i} className={i === 4 ? "scene-selected-day" : ""} />)}
-  </div>
-</div>
-        <div className="scene-document">
-          <div className="document-icon">✓</div>
+        {recoveryMode ? (
+          <div className="scene-calendar recovery-card">
+            <div className="recovery-lock-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="3" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                <circle cx="12" cy="15" r="1" />
+              </svg>
+            </div>
+            <div className="calendar-top">Secure access</div>
+            <div className="recovery-card-line" />
+            <span>Password reset</span>
+          </div>
+        ) : (
+          <div className="scene-calendar">
+            <div className="calendar-rings"><i /><i /></div>
+            <div className="calendar-top">Interview</div>
+            <div className="calendar-grid">
+              {Array.from({ length: 9 }, (_, i) => <i key={i} className={i === 4 ? "scene-selected-day" : ""} />)}
+            </div>
+          </div>
+        )}
+        <div className={`scene-document${recoveryMode ? " recovery-document" : ""}`}>
+          <div className="document-icon">{recoveryMode ? "↻" : "✓"}</div>
           <div className="document-lines"><i /><i /><i /></div>
-          <span>Application</span>
+          <span>{recoveryMode ? "Reset link" : "Application"}</span>
         </div>
         <CareerMascot />
       </section>
