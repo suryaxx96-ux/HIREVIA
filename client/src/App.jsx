@@ -324,7 +324,7 @@ function App() {
             <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
               {mode === "register" && (
                 <div className="auth-input-field">
-                  <label htmlFor="auth-name">Full name</label>
+                  <label htmlFor="auth-name">Full Name</label>
                   <input id="auth-name" name="name" value={form.name} autoComplete="name"
                     onChange={handleChange} required aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "auth-name-error" : undefined} />
