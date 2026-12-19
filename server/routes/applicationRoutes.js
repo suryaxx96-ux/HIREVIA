@@ -73,7 +73,7 @@ router.patch("/:id", validateApplication, validateResumeOwnership, async (req, r
     const item = await Application.findOneAndUpdate(
       { _id: req.params.id, user: req.userId },
       { $set: allowedFields(req.body || {}) },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
     if (!item) return res.status(404).json({ message: "Application not found" });
     return res.json({ success: true, application: item });

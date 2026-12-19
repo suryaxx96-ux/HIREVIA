@@ -26,7 +26,7 @@ router.post("/forgot-password", limiter, (req, res) => {
     const { token, hash } = createResetToken();
     const user = await User.findOneAndUpdate({ email }, {
       $set: { resetTokenHash: hash, resetExpiresAt: new Date(Date.now() + RESET_LIFETIME_MS) }
-    }, { new: true }).select("email");
+    }, { returnDocument: "after" }).select("email");
     if (user) await sendResetEmail(config, user.email, token);
   })().catch(error => console.error("Password recovery delivery failed:", error.name));
 });

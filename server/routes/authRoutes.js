@@ -120,7 +120,7 @@ router.post("/verify-email", verificationLimiter, async (req, res) => {
     }, {
       $set: { emailVerified: true },
       $unset: { emailVerificationTokenHash: 1, emailVerificationExpiresAt: 1 }
-    }, { new: true });
+    }, { returnDocument: "after" });
     if (!user) return res.status(400).json({ success: false, message: "This verification link is invalid or expired." });
     return res.json({ success: true, message: "Email verified. You can now sign in." });
   } catch {
@@ -143,7 +143,7 @@ router.post("/resend-verification", verificationLimiter, async (req, res) => {
         emailVerificationTokenHash: verification.hash,
         emailVerificationExpiresAt: new Date(Date.now() + VERIFICATION_LIFETIME_MS)
       }
-    }, { new: true }).select("email");
+    }, { returnDocument: "after" }).select("email");
     if (user) await sendVerificationEmail(mailConfig, user.email, verification.token);
   })().catch(error => console.error("Verification email resend failed:", error.name));
 });

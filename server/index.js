@@ -10,6 +10,9 @@ const User = require("./models/User");
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
+// Render terminates TLS at its trusted ingress proxy and forwards client IPs.
+// Trust the single proxy hop so rate limiting can safely use req.ip.
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5000;
 
 app.use(helmet({

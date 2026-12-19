@@ -61,7 +61,7 @@ router.patch("/:id", async (req, res) => {
     const resume = await Resume.findOneAndUpdate(
       { _id: req.params.id, user: req.userId },
       { $set: { content: content.trim() } },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
     if (!resume) return res.status(404).json({ message: "Resume not found" });
     return res.json({ success: true, resume });

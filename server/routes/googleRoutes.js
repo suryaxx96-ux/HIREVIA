@@ -54,7 +54,7 @@ router.post("/google/link", limiter, requireBrowserOrigin, authenticate, async (
     const user = await User.findOneAndUpdate({
       _id: req.userId, email: identity.email,
       $or: [{ googleSubject: { $exists: false } }, { googleSubject: null }, { googleSubject: identity.subject }]
-    }, { $set: { googleSubject: identity.subject } }, { new: true });
+    }, { $set: { googleSubject: identity.subject } }, { returnDocument: "after" });
     if (!user) return res.status(409).json({ success: false,
       message: "Use the Google account matching your HIREVIA email." });
     return res.json({ success: true, user: publicUser(user) });
