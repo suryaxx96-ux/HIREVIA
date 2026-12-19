@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0eaff"/><stop offset="1" stop-color="#a58af5"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5a5ff"/><stop offset=".55" stop-color="#7963f0"/><stop offset="1" stop-color="#5140cb"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8c73fa"/><stop offset="1" stop-color="#39258f"/></linearGradient>
+  </defs>
+  <rect x="7" y="10" width="50" height="51" rx="15" fill="url(#tile)" stroke="#b4a5ff" stroke-width="1.5"/>
+  <rect x="14" y="28" width="36" height="29" rx="11" fill="url(#face)" stroke="#a899ff"/>
+  <path d="M11 15 32 5l21 10-21 11z" fill="url(#cap)"/>
+  <path d="M18 17v5c7 7 21 7 28 0v-5L32 24z" fill="#392590"/>
+  <path d="M52 15v16" stroke="#eaa849" stroke-width="2"/><circle cx="52" cy="33" r="3" fill="#ffc965"/>
+  <ellipse cx="25" cy="42" rx="2.6" ry="4" fill="#302153"/><ellipse cx="39" cy="42" rx="2.6" ry="4" fill="#302153"/>
+  <circle cx="24.5" cy="40.8" r=".8" fill="#fff"/><circle cx="38.5" cy="40.8" r=".8" fill="#fff"/>
+  <ellipse cx="19" cy="49" rx="3" ry="1.6" fill="#ffb0c8"/><ellipse cx="45" cy="49" rx="3" ry="1.6" fill="#ffb0c8"/>
+  <path d="M29 50q3 4 6 0" fill="none" stroke="#392157" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
