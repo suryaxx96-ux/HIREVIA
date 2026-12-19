@@ -48,6 +48,23 @@
   background: #ddd8e9;
 }
 .password-strength-bars i.is-filled { background: var(--strength-color); }
+.password-requirements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.password-requirements li {
+  padding: 3px 7px;
+  border: 1px solid #ecd8ad;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: #865820;
+  font-size: 11px;
+  line-height: 1.35;
+}
 .auth-page .auth-card form .auth-form-error {
   margin: 0;
   padding: 10px 12px;

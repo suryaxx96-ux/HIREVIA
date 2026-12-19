@@ -5,11 +5,23 @@ export function getPasswordStrength(password) {
     /\d/.test(password),
     /[^A-Za-z0-9]/.test(password)
   ].filter(Boolean).length;
-  return { score, label: ["", "Weak", "Fair", "Good", "Strong"][score] };
+  const tooLong = new TextEncoder().encode(password).length > 72;
+  return { score, label: tooLong ? "Too long" : ["", "Weak", "Fair", "Good", "Strong"][score] };
+}
+
+export function getMissingPasswordRequirements(password) {
+  const missing = [];
+  if (Array.from(password).length < 12) missing.push("Use at least 12 characters");
+  if (!/[A-Z]/.test(password)) missing.push("Add an uppercase letter");
+  if (!/[a-z]/.test(password)) missing.push("Add a lowercase letter");
+  if (!/\d/.test(password)) missing.push("Add a number");
+  if (!/[^A-Za-z0-9]/.test(password)) missing.push("Add a symbol");
+  if (new TextEncoder().encode(password).length > 72) missing.push("Keep it within 72 UTF-8 bytes");
+  return missing;
 }
 
 export function isStrongPassword(password) {
-  return getPasswordStrength(password).score === 4;
+  return getMissingPasswordRequirements(password).length === 0;
 }
 
 export function validateAuthForm(form, mode) {

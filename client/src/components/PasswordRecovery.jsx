@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getPasswordStrength, isStrongPassword } from "../authValidation";
+import { getMissingPasswordRequirements, getPasswordStrength, isStrongPassword } from "../authValidation";
 
 export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
   const [email, setEmail] = useState("");
@@ -10,6 +10,7 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
   const [loading, setLoading] = useState(false);
   const reset = mode === "reset";
   const passwordStrength = reset && password ? getPasswordStrength(password) : null;
+  const passwordRequirements = reset && password ? getMissingPasswordRequirements(password) : [];
 
   async function submit(event) {
     event.preventDefault();
@@ -60,7 +61,6 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
                 <label htmlFor="recovery-password">New password</label>
                 <input id="recovery-password" type="password" autoComplete="new-password" value={password}
                   onChange={event => setPassword(event.target.value)} required />
-                <span className="auth-field-hint">Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.</span>
                 {passwordStrength && (
                   <div className={`password-strength strength-${passwordStrength.score}`} role="status" aria-live="polite">
                     <span className="password-strength-label">Password strength: {passwordStrength.label}</span>
@@ -68,6 +68,11 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
                       {[1, 2, 3, 4].map(level => <i key={level} className={level <= passwordStrength.score ? "is-filled" : ""} />)}
                     </span>
                   </div>
+                )}
+                {passwordRequirements.length > 0 && (
+                  <ul className="password-requirements" role="status" aria-live="polite">
+                    {passwordRequirements.map(requirement => <li key={requirement}>{requirement}</li>)}
+                  </ul>
                 )}
               </div>
               <div className="auth-input-field">

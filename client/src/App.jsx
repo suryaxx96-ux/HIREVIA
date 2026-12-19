@@ -5,7 +5,7 @@ import EmailVerification from "./components/EmailVerification";
 import GoogleSignIn from "./components/GoogleSignIn";
 import { useState, useEffect } from "react";
 import "./App.css";
-import { getPasswordStrength, validateAuthForm } from "./authValidation";
+import { getMissingPasswordRequirements, getPasswordStrength, validateAuthForm } from "./authValidation";
 import "./auth-form.css";
 
 const API_URL = "/api/auth";
@@ -81,6 +81,9 @@ function App() {
   const passwordStrength = mode === "register" && form.password
     ? getPasswordStrength(form.password)
     : null;
+  const passwordRequirements = mode === "register" && form.password
+    ? getMissingPasswordRequirements(form.password)
+    : [];
 
   const [restoring, setRestoring] = useState(
     () => !resetToken && !verificationToken && Boolean(sessionStorage.getItem("hirevia_token"))
@@ -361,7 +364,7 @@ function App() {
                     autoComplete={mode === "login" ? "current-password" : "new-password"}
                       placeholder="Enter your password" required
                     aria-invalid={Boolean(errors.password)}
-                    aria-describedby={errors.password ? "auth-password-error" : mode === "register" ? "auth-password-hint" : undefined} />
+                    aria-describedby={errors.password ? "auth-password-error" : passwordRequirements.length ? "auth-password-requirements" : undefined} />
                   <button type="button" className="password-toggle"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>
@@ -375,7 +378,7 @@ function App() {
                   </button>
                 </span>
                 {errors.password ? <span id="auth-password-error" className="auth-field-error">{errors.password}</span>
-                  : mode === "register" && <span id="auth-password-hint" className="auth-field-hint">Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.</span>}
+                  : null}
                 {passwordStrength && (
                   <div className={`password-strength strength-${passwordStrength.score}`} role="status" aria-live="polite">
                     <span className="password-strength-label">Password strength: {passwordStrength.label}</span>
@@ -383,6 +386,11 @@ function App() {
                       {[1, 2, 3, 4].map(level => <i key={level} className={level <= passwordStrength.score ? "is-filled" : ""} />)}
                     </span>
                   </div>
+                )}
+                {passwordRequirements.length > 0 && (
+                  <ul id="auth-password-requirements" className="password-requirements" role="status" aria-live="polite">
+                    {passwordRequirements.map(requirement => <li key={requirement}>{requirement}</li>)}
+                  </ul>
                 )}
               </div>
 
