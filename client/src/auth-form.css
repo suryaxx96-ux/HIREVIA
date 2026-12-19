@@ -35,10 +35,10 @@
   gap: 12px;
   min-height: 18px;
 }
-.password-strength.strength-1 { --strength-color: #c6535b; }
-.password-strength.strength-2 { --strength-color: #d58a2c; }
-.password-strength.strength-3 { --strength-color: #6983d5; }
-.password-strength.strength-4 { --strength-color: #318c6b; }
+.password-strength.strength-0, .password-strength.strength-1 { --strength-color: #a3414d; }
+.password-strength.strength-2 { --strength-color: #885400; }
+.password-strength.strength-3 { --strength-color: #4c5e9e; }
+.password-strength.strength-4 { --strength-color: #23734f; }
 .password-strength-label { color: var(--strength-color); font-size: 12px; font-weight: 700; }
 .password-strength-bars { display: flex; gap: 4px; width: 96px; }
 .password-strength-bars i {
@@ -110,6 +110,13 @@
   background: transparent;
   color: #5140ce;
   font-size: 13px;
+}
+.auth-page .auth-card .password-toggle { min-width: 44px; min-height: 44px; }
+.auth-page .auth-card .recovery-link { display: inline-flex; min-height: 40px; align-items: center; }
+.auth-page .auth-card :is(input, button, a, [role="button"]):focus-visible {
+  outline: 3px solid #5234c5;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .auth-page .auth-card .recovery-link:hover { text-decoration: underline; }
 .auth-page .auth-card .recovery-notice {

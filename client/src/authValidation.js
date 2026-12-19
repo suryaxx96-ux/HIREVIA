@@ -6,7 +6,7 @@ export function getPasswordStrength(password) {
     /[^A-Za-z0-9]/.test(password)
   ].filter(Boolean).length;
   const tooLong = new TextEncoder().encode(password).length > 72;
-  return { score, label: tooLong ? "Too long" : ["", "Weak", "Fair", "Good", "Strong"][score] };
+  return { score, label: tooLong ? "Too long" : ["Weak", "Weak", "Fair", "Good", "Strong"][score] };
 }
 
 export function getMissingPasswordRequirements(password) {
