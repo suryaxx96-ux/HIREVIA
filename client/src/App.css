@@ -1936,6 +1936,11 @@ button:disabled { opacity: .65; cursor: wait; }
   letter-spacing: -.045em;
   line-height: 1.2;
 }
+.auth-page .auth-card[data-mode="register"] h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
 .auth-page .auth-card[data-mode="login"] h2 { color: #30205d; }
 .auth-page .auth-card form > button,
 .auth-page .auth-card .switch { font-weight: 700; letter-spacing: -.01em; }
