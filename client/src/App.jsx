@@ -84,20 +84,19 @@ function PublicHome({ onLogin, onRegister }) {
             <span>Application</span>
           </div>
           <CareerMascot />
-          <div className="landing-floating-label">Your journey, thoughtfully organized</div>
         </div>
       </section>
 
       <section className="site-why" id="why-hirevia" aria-labelledby="site-why-title">
         <div className="site-why-mascot" aria-hidden="true">
           <div className="site-why-orbit orbit-one" /><div className="site-why-orbit orbit-two" />
-          <div className="site-why-note">Career, in focus</div>
+          <div className="site-why-note"><i aria-hidden="true">✓</i><span><b>Next step ready</b><small>Your path, in view</small></span></div>
           <CareerMascot signup />
         </div>
         <div className="site-why-copy">
           <span className="site-eyebrow">A MORE THOUGHTFUL SEARCH</span>
-          <h2 id="site-why-title">Your ambitions deserve a workspace as thoughtful as you are.</h2>
-          <p>A career search is made of meaningful moments: the role worth pursuing, the message to send, the conversation to prepare for. HIREVIA gives every step a place, bringing your efforts into focus while leaving you free to move at your own pace.</p>
+          <h2 id="site-why-title">A clearer way to move toward work that matters.</h2>
+          <p>A career journey unfolds one decision at a time. HIREVIA brings each role, conversation, and next step into focus, so you can give your attention to the opportunity in front of you.</p>
           <a href="#workspace" className="site-text-link">Discover your workspace <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -105,8 +104,8 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-workspace" id="workspace" aria-labelledby="site-workspace-title">
         <div className="site-section-heading site-section-heading-left">
           <span className="site-eyebrow">DESIGNED AROUND YOUR CAREER JOURNEY</span>
-          <h2 id="site-workspace-title">Every detail, considered. Every opportunity, in reach.</h2>
-          <p>Move from first interest to final conversation with the details, preparation, and next steps close at hand.</p>
+          <h2 id="site-workspace-title">A calmer way to keep your search in motion.</h2>
+          <p>Keep roles, interviews, and preparation together—from your first interest to the conversation that matters.</p>
         </div>
         <div className="site-work-grid">
           <article className="site-work-card site-work-card-wide">
@@ -143,7 +142,7 @@ function PublicHome({ onLogin, onRegister }) {
       </section>
 
       <section className="site-faq" aria-labelledby="site-faq-title">
-        <div className="site-faq-intro"><span className="site-eyebrow">HERE WHEN YOU NEED US</span><h2 id="site-faq-title">A little more clarity before you begin.</h2></div>
+        <div className="site-faq-intro"><span className="site-eyebrow">HERE WHEN YOU NEED US</span><h2 id="site-faq-title">Answers for a more confident start.</h2></div>
         <div className="site-faq-list">
           <details><summary>Can I use my Google account?</summary><p>Yes. Choose Google authentication from the sign-in form, or connect Google after you enter your workspace.</p></details>
           <details><summary>How do I recover access to my account?</summary><p>Request a secure password reset link using the email address associated with your HIREVIA account.</p></details>
@@ -155,7 +154,7 @@ function PublicHome({ onLogin, onRegister }) {
         <div className="site-final-cta-art" aria-hidden="true"><img src="/hirevia-favicon.svg" alt="" /><strong>HIREVIA</strong></div>
         <span className="site-eyebrow">YOUR NEXT CHAPTER STARTS WITH ONE STEP</span>
         <h2>Bring your career search into focus.</h2>
-        <p>Give your ambitions a home, and make your next move with confidence.</p>
+        <p>A thoughtful home for every application, conversation, and next step.</p>
       </section>
 
       <footer className="site-footer">
@@ -194,7 +193,10 @@ function App() {
   const [verificationToken, setVerificationToken] = useState(
     () => new URLSearchParams(window.location.search).get("verify") || ""
   );
-  const [mode, setMode] = useState(resetToken ? "reset" : verificationToken ? "verify" : "home");
+  const [mode, setMode] = useState(() => {
+    const page = new URLSearchParams(window.location.search).get("page");
+    return resetToken ? "reset" : verificationToken ? "verify" : ["login", "register"].includes(page) ? page : "home";
+  });
   useEffect(() => {
     if (!resetToken && !verificationToken) return;
     const url = new URL(window.location.href);
@@ -224,6 +226,38 @@ function App() {
   const passwordRequirements = mode === "register" && form.password
     ? getMissingPasswordRequirements(form.password)
     : [];
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const nextMode = params.get("reset") ? "reset" : params.get("verify") ? "verify" : ["login", "register"].includes(params.get("page")) ? params.get("page") : "home";
+      setMode(nextMode);
+      setMessage("");
+      setFormError("");
+      setErrors({});
+      setShowPassword(false);
+      setForm(current => ({ ...current, password: "" }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigateToAuthPage = nextMode => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("reset");
+    url.searchParams.delete("verify");
+    if (nextMode === "home") url.searchParams.delete("page");
+    else url.searchParams.set("page", nextMode);
+    window.history.pushState({ hireviaPage: nextMode }, "", url.pathname + url.search + url.hash);
+    setMode(nextMode);
+    setMessage("");
+    setFormError("");
+    setErrors({});
+    setShowPassword(false);
+    setForm(current => ({ ...current, password: "" }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const [restoring, setRestoring] = useState(
     () => !resetToken && !verificationToken && Boolean(sessionStorage.getItem("hirevia_token"))
@@ -408,8 +442,8 @@ function App() {
 
   if (user) return <Dashboard user={user} onLogout={logout} onGoogleLinked={setUser} />;
   if (mode === "home") return <PublicHome
-    onLogin={() => { setMode("login"); setMessage(""); setFormError(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-    onRegister={() => { setMode("register"); setMessage(""); setFormError(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+    onLogin={() => navigateToAuthPage("login")}
+    onRegister={() => navigateToAuthPage("register")}
   />;
 
   const recoveryMode = mode === "forgot" || mode === "reset";
@@ -478,7 +512,7 @@ function App() {
           </>
         ) : (
           <>
-            <a href="/" className="auth-brand auth-brand-link" aria-label="HIREVIA home"><div className="graduate-mark" aria-hidden="true">
+            <a href="/" className="auth-brand auth-brand-link" aria-label="Back to HIREVIA home" title="Back to HIREVIA home"><div className="graduate-mark" aria-hidden="true">
               <div className="graduate-face">
                 <i className="graduate-eye graduate-eye-left" />
                 <i className="graduate-eye graduate-eye-right" />
@@ -637,18 +671,10 @@ function App() {
               </div>
             )}
 
-            <button type="button" className="switch" disabled={loading} onClick={() => {
-              setMode(mode === "login" ? "register" : "login");
-              setMessage("");
-              setErrors({});
-              setFormError("");
-              setShowPassword(false);
-              setForm(current => ({ ...current, password: "" }));
-            }}>
-              {mode === "login"
-                ? "Create An Account"
-                : "Sign in"}
-            </button>
+            {mode === "register" && <button type="button" className="switch" disabled={loading}
+              onClick={() => navigateToAuthPage("login")}>
+              Already have an account? Sign in
+            </button>}
             </>}
           </>
         )}
