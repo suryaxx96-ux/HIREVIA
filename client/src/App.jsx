@@ -315,7 +315,7 @@ function App() {
         ) : (
           <div className={`scene-calendar${signupMode ? " signup-calendar" : ""}`}>
             <div className="calendar-rings"><i /><i /></div>
-            <div className="calendar-top">{signupMode ? "Welcome" : "Interview"}</div>
+            <div className="calendar-top">{signupMode ? "Create Profile" : "Interview"}</div>
             <div className="calendar-grid">
               {Array.from({ length: 9 }, (_, i) => <i key={i} className={i === 4 ? "scene-selected-day" : ""} />)}
             </div>
@@ -326,7 +326,6 @@ function App() {
           <div className="document-lines"><i /><i /><i /></div>
           <span>{signupMode ? "Profile Ready" : "Application"}</span>
         </div>}
-        {signupMode && <div className="signup-welcome-bubble"><span>Let’s get started!</span><i /><i /><i /></div>}
         <CareerMascot signup={signupMode} />
       </section>
 

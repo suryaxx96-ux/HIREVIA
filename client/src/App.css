@@ -2007,43 +2007,12 @@ button:disabled { opacity: .65; cursor: wait; }
 }
 .signup-document .document-icon { box-shadow: inset 1px 2px 3px #ffffffb0, 0 2px 4px #48a98f36; }
 .signup-document span { color: #5140a2; font-size: 10px; letter-spacing: .015em; }
-.signup-welcome-bubble {
-  position: absolute;
-  z-index: 4;
-  top: 111px;
-  left: 0;
-  min-width: 125px;
-  padding: 9px 10px;
-  border: 1px solid #ded5ff;
-  border-radius: 15px 15px 15px 5px;
-  background: linear-gradient(145deg, #fff, #f5f1ff);
-  box-shadow: 0 9px 19px #5744a32b, inset 0 2px 3px #fff;
-  color: #5c49c1;
-  font-size: 10px;
-  font-weight: 750;
-  text-align: center;
-}
-.signup-welcome-bubble i {
-  position: absolute;
-  right: 15px;
-  bottom: -14px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid #ded5ff;
-  border-top: 0;
-  border-left: 0;
-  background: #f5f1ff;
-  transform: rotate(45deg);
-}
-.signup-welcome-bubble i:nth-of-type(2),
-.signup-welcome-bubble i:nth-of-type(3) { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .signup-character { animation-name: signup-mascot-float; animation-duration: 5.4s; }
   .signup-character .scene-wave { animation-name: signup-wave; animation-duration: 3.2s; }
   .signup-character .scene-right-arm { animation: signup-present 3.8s ease-in-out infinite; }
   .signup-calendar { animation: signup-card-float 5s ease-in-out infinite; }
   .signup-document { animation: signup-card-float 5.6s ease-in-out infinite reverse; }
-  .signup-welcome-bubble { animation: signup-bubble-float 4.5s ease-in-out infinite; }
   @keyframes signup-mascot-float {
     0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
     50% { transform: translate(-50%, calc(-50% - 7px)) rotate(-1deg); }
@@ -2061,12 +2030,8 @@ button:disabled { opacity: .65; cursor: wait; }
     0%, 100% { translate: 0 0; }
     50% { translate: 0 -5px; }
   }
-  @keyframes signup-bubble-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -4px; }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .signup-character, .signup-character .scene-wave, .signup-character .scene-right-arm,
-  .signup-calendar, .signup-document, .signup-welcome-bubble { animation: none; }
+  .signup-calendar, .signup-document { animation: none; }
 }
