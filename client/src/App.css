@@ -1262,45 +1262,133 @@ button:disabled { opacity: .65; cursor: wait; }
 .auth-page .auth-card form { margin-top: 26px; gap: 16px; }
 .auth-page .auth-card .switch { align-self: center; }
 
-/* Recovery pages swap the career milestones for password-reset cues. */
-.recovery-card .recovery-lock-icon {
-  width: 27px;
-  height: 27px;
-  margin: 0 auto 4px;
+/* Password recovery scene: a puzzled companion beside a secure phone. */
+.recovery-scene .scene-wave {
+  left: -19px;
+  top: -8px;
+  transform: rotate(17deg);
+  transform-origin: 78% 92%;
+  animation: none;
+}
+.recovery-scene .scene-wave .scene-glove {
+  transform: rotate(24deg);
+  transform-origin: 70% 85%;
+}
+.recovery-scene .brow-left { transform: rotate(14deg); }
+.recovery-scene .brow-right { transform: rotate(-14deg); }
+.recovery-scene .scene-mouth {
+  left: 70px;
+  top: 44px;
+  width: 15px;
+  height: 17px;
+  border-radius: 50%;
+}
+.recovery-scene .scene-mouth::after { display: none; }
+.recovery-phone {
+  position: absolute;
+  z-index: 2;
+  top: 61px;
+  right: 4%;
+  width: 112px;
+  height: 197px;
+  padding: 8px;
+  border: 2px solid #c8bdff;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #fbfaff, #d8d0ff);
+  box-shadow: 0 12px 24px #45379833, inset 1px 2px 3px #fff;
+  transform: rotate(4deg);
+}
+.recovery-phone-camera {
+  width: 25px;
+  height: 4px;
+  margin: 0 auto 6px;
+  border-radius: 5px;
+  background: #a89bee;
+}
+.recovery-phone-screen {
+  height: calc(100% - 10px);
+  padding: 11px 7px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #826ff1, #5945d2 75%, #4935bf);
+  box-shadow: inset 0 1px 4px #ffffff65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.recovery-phone-screen > span {
+  color: #f7f4ff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.recovery-phone-lock {
+  width: 42px;
+  height: 42px;
+  margin-top: 17px;
   display: grid;
   place-items: center;
-  border: 1px solid #d9d0ff;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #f0edff, #d8d0ff);
-  box-shadow: inset 0 1px 2px #fff;
+  border: 1px solid #e0dcff;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #fff, #eeeaff);
+  box-shadow: 0 3px 8px #30238155;
 }
-.recovery-lock-icon svg {
-  width: 17px;
-  height: 17px;
-  stroke: #6551ce;
+.recovery-phone-lock svg {
+  width: 24px;
+  height: 24px;
+  stroke: #6652cf;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.recovery-card .calendar-top { margin: 1px 0 5px; font-size: 8px; }
-.recovery-card-line {
-  height: 5px;
-  margin: 0 2px 4px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #d8d0ff, #a99af1 72%, #e9e5ff 72%);
+.recovery-phone-dots { display: flex; gap: 4px; margin-top: 12px; }
+.recovery-phone-dots i { width: 4px; height: 4px; border-radius: 50%; background: #d9d2ff; }
+.recovery-phone-button {
+  width: 48px;
+  height: 10px;
+  margin-top: auto;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e2dcff, #b7aaff);
 }
-.recovery-card > span {
-  display: block;
-  color: #51418f;
-  font-size: 8px;
-  font-weight: 750;
-  text-align: center;
+.recovery-hint-bubble {
+  position: absolute;
+  z-index: 4;
+  top: 102px;
+  left: 1%;
+  width: 80px;
+  height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #ded8ff;
+  border-radius: 18px 18px 18px 6px;
+  background: linear-gradient(145deg, #fff, #f3f0ff);
+  box-shadow: 0 7px 16px #51449726;
+  transform: rotate(-7deg);
 }
-.recovery-document .document-icon {
-  color: #5646bc;
-  background: linear-gradient(135deg, #e3ddff, #b9aaff);
-  font-size: 19px;
-  line-height: 1;
+.recovery-hint-bubble::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  border-left: 1px solid #ded8ff;
+  background: #f4f1ff;
+  transform: skewY(-34deg) rotate(-16deg);
+}
+.recovery-hint-bubble span {
+  color: #8c7be0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.recovery-hint-bubble svg {
+  width: 29px;
+  height: 29px;
+  stroke: #348df3;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Welcome hierarchy and ambient companion motion */
@@ -1819,3 +1907,8 @@ button:disabled { opacity: .65; cursor: wait; }
 .auth-page .auth-card[data-mode="login"] h2 { color: #30205d; }
 .auth-page .auth-card form > button,
 .auth-page .auth-card .switch { font-weight: 700; letter-spacing: -.01em; }
+
+.recovery-scene .scene-wave {
+  animation: none;
+  transform: rotate(17deg);
+}

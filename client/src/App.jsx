@@ -231,18 +231,30 @@ function App() {
         <div className="scene-pearl pearl-b" />
         <div className="scene-platform" />
         {recoveryMode ? (
-          <div className="scene-calendar recovery-card">
-            <div className="recovery-lock-icon">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="5" y="10" width="14" height="11" rx="3" />
-                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                <circle cx="12" cy="15" r="1" />
+          <>
+            <div className="recovery-phone">
+              <div className="recovery-phone-camera" />
+              <div className="recovery-phone-screen">
+                <span>Reset access</span>
+                <div className="recovery-phone-lock">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="11" rx="3" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                    <circle cx="12" cy="15" r="1" />
+                  </svg>
+                </div>
+                <div className="recovery-phone-dots"><i /><i /><i /><i /></div>
+                <div className="recovery-phone-button" />
+              </div>
+            </div>
+            <div className="recovery-hint-bubble">
+              <span>?</span>
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="10" cy="16" r="5" />
+                <path d="M15 16h13l-3 3 3 3h-5l-2-3h-6M10 13v6" />
               </svg>
             </div>
-            <div className="calendar-top">Secure access</div>
-            <div className="recovery-card-line" />
-            <span>Password reset</span>
-          </div>
+          </>
         ) : (
           <div className="scene-calendar">
             <div className="calendar-rings"><i /><i /></div>
@@ -252,11 +264,11 @@ function App() {
             </div>
           </div>
         )}
-        <div className={`scene-document${recoveryMode ? " recovery-document" : ""}`}>
-          <div className="document-icon">{recoveryMode ? "↻" : "✓"}</div>
+        {!recoveryMode && <div className="scene-document">
+          <div className="document-icon">✓</div>
           <div className="document-lines"><i /><i /><i /></div>
-          <span>{recoveryMode ? "Reset link" : "Application"}</span>
-        </div>
+          <span>Application</span>
+        </div>}
         <CareerMascot />
       </section>
 
