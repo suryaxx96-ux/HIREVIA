@@ -43,7 +43,7 @@ function PublicHome({ onLogin, onRegister }) {
     <main className="site-home">
       <header className="site-nav">
         <a className="site-brand" href="/" aria-label="HIREVIA home">
-          <img src="/hirevia-logo.png" alt="" />
+          <img src="/hirevia-favicon.svg" alt="" />
           <span>HIREVIA</span>
         </a>
         <nav aria-label="Main navigation">
@@ -153,14 +153,23 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-final-cta">
         <div className="site-final-cta-art" aria-hidden="true"><CareerMascot /></div>
-        <div><span className="site-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Make room for the opportunity ahead.</h2><p>Create your account and bring your search into focus.</p></div>
-        <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">↗</span></button>
+        <span className="site-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>Make room for the opportunity ahead.</h2>
+        <p>Create your account and bring your search into focus.</p>
+        <button type="button" className="site-register" onClick={onRegister}>Get started <span aria-hidden="true">↗</span></button>
       </section>
 
       <footer className="site-footer">
-        <a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-logo.png" alt="" /><span>HIREVIA</span></a>
-        <div className="site-footer-links"><a href="#why-hirevia">About</a><a href="#workspace">Features</a><button type="button" onClick={onLogin}>Sign in</button></div>
-        <span>Keep your next move in view.</span>
+        <div className="site-footer-main">
+          <div className="site-footer-brand">
+            <a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-favicon.svg" alt="" /><span>HIREVIA</span></a>
+            <p>Keep your next move in view.</p>
+          </div>
+          <div className="site-footer-column"><h3>Workspace</h3><a href="#workspace">Applications</a><a href="#workspace">Calendar</a><a href="#workspace">Resumes &amp; prep</a><a href="#workspace">Progress</a></div>
+          <div className="site-footer-column"><h3>Your search</h3><a href="#method">How it works</a><a href="#why-hirevia">Why HIREVIA</a><a href="#workspace">Features</a></div>
+          <div className="site-footer-column"><h3>Account</h3><button type="button" onClick={onLogin}>Sign in</button><button type="button" onClick={onRegister}>Create an account</button></div>
+        </div>
+        <div className="site-footer-bottom"><span>© {new Date().getFullYear()} HIREVIA</span><span>Built to help you move forward.</span></div>
       </footer>
     </main>
   );

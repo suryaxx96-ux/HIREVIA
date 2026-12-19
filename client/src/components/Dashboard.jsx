@@ -227,7 +227,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   return (
     <main className="dashboard">
       <header className="dash-header">
-        <strong className="dashboard-brand"><img src="/hirevia-logo.png" alt="" />HIREVIA</strong>
+        <strong className="dashboard-brand"><img src="/hirevia-favicon.svg" alt="" />HIREVIA</strong>
         <div className="dash-account-actions">
           {!user.googleConnected && <GoogleSignIn purpose="link" hideWhenUnavailable
             onSuccess={data => onGoogleLinked(data.user)} />}
