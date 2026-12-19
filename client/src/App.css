@@ -2994,3 +2994,32 @@ button:disabled { opacity: .65; cursor: wait; }
 
 /* User preference: present all homepage wording in Title Case. */
 .site-home { text-transform: capitalize; }
+
+/* At laptop widths, give feature copy the full card width so it never feels cramped. */
+@media (max-width: 1100px) {
+  .site-work-card,
+  .site-work-card-wide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    min-height: 420px;
+  }
+  .site-work-card-copy { width: 100%; }
+  .site-work-card-copy h3 { min-height: 0; max-width: 28ch; }
+  .site-work-card-copy p { max-width: 54ch; }
+  .pipeline-preview,
+  .agenda-preview,
+  .prep-preview,
+  .momentum-preview {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+    margin: 0;
+  }
+  .pipeline-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .site-work-card,
+  .site-work-card-wide { min-height: 0; }
+  .site-work-card-copy p { max-width: 45ch; }
+}
