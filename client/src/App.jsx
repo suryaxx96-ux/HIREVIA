@@ -401,8 +401,9 @@ function App() {
               </div>
 
               {formError && <p role="alert" className="auth-form-error">{formError}</p>}
-              <button type="submit" disabled={loading}>
-                {loading ? "Please wait..." :
+              <button type="submit" className="auth-submit-button" disabled={loading} aria-busy={loading}>
+                {loading ? <><span className="auth-loading-spinner" aria-hidden="true" />
+                  <span>{mode === "login" ? "Signing in..." : "Creating your account..."}</span></> :
                   mode === "login" ? "Login Now" : "Register"}
               </button>
             </form>
