@@ -2919,3 +2919,56 @@ button:disabled { opacity: .65; cursor: wait; }
   .landing-art .mascot-guiding,
   .site-why-mascot .scene-character.mascot-reviewing { animation: none; }
 }
+
+/* Consistent editorial alignment across each homepage section. */
+.site-home :is(.site-hero-copy, .site-why-copy, .site-section-heading-left,
+  .site-method-heading, .site-faq-intro, .site-work-card-copy) {
+  text-align: left;
+}
+.site-home :is(.site-hero h1, .site-why-copy h2, .site-section-heading-left h2,
+  .site-method-heading h2, .site-faq-intro h2, .site-work-card-copy h3,
+  .site-final-cta h2) {
+  text-wrap: balance;
+  hyphens: none;
+}
+.site-home :is(.site-hero-copy > p, .site-why-copy p, .site-section-heading-left p,
+  .site-work-card-copy p, .site-method-grid p, .site-faq-list details p,
+  .site-final-cta p) {
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: none;
+}
+.site-hero-copy > p { max-width: 54ch; line-height: 1.72; }
+.site-why-copy h2 { max-width: 15ch; }
+.site-why-copy p { max-width: 58ch; margin: 0; line-height: 1.76; }
+.site-section-heading-left h2 { max-width: 20ch; line-height: 1.08; }
+.site-section-heading-left p { max-width: 62ch; margin: 0; line-height: 1.72; }
+.site-work-card-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.site-work-card-copy h3 { min-height: 2.26em; }
+.site-work-card-copy p { line-height: 1.7; }
+.site-method-grid article { display: flex; flex-direction: column; align-items: flex-start; }
+.site-method-grid h3 { max-width: 24ch; line-height: 1.35; }
+.site-method-grid p { max-width: 38ch; line-height: 1.7; }
+.site-faq { align-items: start; }
+.site-faq-intro h2 { max-width: 13ch; text-wrap: balance; }
+.site-faq-list summary { line-height: 1.5; text-wrap: pretty; }
+.site-faq-list details p { max-width: 60ch; }
+.site-final-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+.site-final-cta-art { margin-bottom: 12px; }
+.site-final-cta h2 { max-width: 22ch; margin: 12px 0 8px; text-align: center; }
+.site-final-cta p { max-width: 58ch; text-align: center; line-height: 1.7; }
+.site-footer-main { align-items: start; }
+.site-footer-column { align-content: start; }
+@media (max-width: 700px) {
+  .site-home :is(.site-hero-copy, .site-why-copy, .site-section-heading-left,
+    .site-method-heading, .site-faq-intro, .site-work-card-copy) { text-align: left; }
+  .site-work-card-copy h3 { min-height: 0; }
+  .site-final-cta { text-align: center; }
+  .site-final-cta h2, .site-final-cta p { text-align: center; }
+}
