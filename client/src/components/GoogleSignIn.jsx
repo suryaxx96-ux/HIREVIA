@@ -66,7 +66,7 @@ export default function GoogleSignIn({ purpose = "login", onSuccess, hideWhenUna
         });
         container.replaceChildren();
         window.google.accounts.id.renderButton(container, {
-          theme: "outline", size: "large", shape: "pill", text: "continue_with", width: 240
+          type: "icon", theme: "outline", size: "large", shape: "circle", text: "continue_with"
         });
         setStatus("ready");
       } catch (err) {

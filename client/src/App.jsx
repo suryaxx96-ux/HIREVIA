@@ -175,7 +175,12 @@ function App() {
         setVerificationEmail(form.email.trim());
         setVerificationPending(true);
       }
-      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : error.message);
+      const message = error.message === "Email already registered"
+        ? "Email Already Registered"
+        : error.code === "EMAIL_NOT_VERIFIED" || error.code === "VERIFICATION_EMAIL_FAILED"
+          ? "Verify your email to sign in."
+          : error.message;
+      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
     } finally {
       setLoading(false);
     }
@@ -190,6 +195,7 @@ function App() {
     }
     setVerificationSending(true);
     setFormError("");
+    setMessage("");
     try {
       const response = await fetch(API_URL + "/resend-verification", {
         method: "POST",
@@ -198,9 +204,10 @@ function App() {
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.message || "Could not resend the verification email.");
-      setMessage(data.message);
+      // Keep the verification resend response private and avoid a persistent page notice.
+      setMessage("");
     } catch (error) {
-      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : error.message);
+      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
     } finally {
       setVerificationSending(false);
     }
@@ -383,11 +390,11 @@ function App() {
                 setMessage("");
                 setShowPassword(false);
                 setForm(current => ({ ...current, password: "" }));
-              }}>Forgot password?</button>
+              }}>Forgot Password?</button>
             )}
             {mode === "login" && verificationPending && (
               <button type="button" className="recovery-link" disabled={verificationSending} onClick={resendVerification}>
-                {verificationSending ? "Sending verification email…" : "Resend verification email"}
+                {verificationSending ? "Sending verification email…" : "Resend Verification Email"}
               </button>
             )}
             {mode === "login" && (

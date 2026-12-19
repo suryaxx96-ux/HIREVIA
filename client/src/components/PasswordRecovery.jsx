@@ -37,7 +37,7 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
 
   return (
     <>
-      <h2>{reset ? "Reset password" : "Forgot password?"}</h2>
+      <h2>{reset ? "Reset Password" : "Forgot Password?"}</h2>
       <p>{reset ? "Choose a new password for your HIREVIA account." :
         "Enter your account email to request a reset link."}</p>
       {sent ? (
@@ -67,11 +67,11 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
           )}
           {error && <p role="alert" className="auth-form-error">{error}</p>}
           <button type="submit" disabled={loading}>
-            {loading ? "Please wait..." : reset ? "Update password" : "Send reset link"}
+            {loading ? "Please wait..." : reset ? "Update Password" : "Send Reset Link"}
           </button>
         </form>
       )}
-      <button type="button" className="switch" disabled={loading} onClick={onBack}>Back to sign in</button>
+      <button type="button" className="switch" disabled={loading} onClick={onBack}>Back To Sign In</button>
     </>
   );
 }

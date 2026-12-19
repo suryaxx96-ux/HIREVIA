@@ -179,7 +179,7 @@ router.post("/login", async (req, res) => {
 
     if (!user.emailVerified) {
       return res.status(403).json({ success: false, code: "EMAIL_NOT_VERIFIED",
-        message: "Verify your email using the link we sent before signing in." });
+        message: "Verify your email to sign in." });
     }
 
     const token = jwt.sign({ v: user.tokenVersion || 0 }, process.env.JWT_SECRET, {
