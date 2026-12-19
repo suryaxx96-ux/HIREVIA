@@ -2234,7 +2234,12 @@ button:disabled { opacity: .65; cursor: wait; }
   background: #211b36;
   color: #fff;
 }
-.site-why-mark { color: #8d7af1; font-size: clamp(120px, 20vw, 250px); font-weight: 650; letter-spacing: -.12em; line-height: .8; opacity: .78; }
+.site-why-mascot { position: relative; width: min(100%, 315px); height: 300px; justify-self: center; overflow: hidden; border: 1px solid #b8a8ff3d; border-radius: 48% 52% 45% 55%; background: radial-gradient(ellipse at 50% 44%, #846fe847, #604f9b1c 53%, transparent 74%); box-shadow: inset 0 1px 0 #ffffff20; }
+.site-why-mascot .scene-character { left: 50%; top: 51%; transform: translate(-50%, -50%) rotate(-3deg) scale(1.02); animation: none; filter: drop-shadow(9px 18px 13px #100a304d); }
+.site-why-orbit { position: absolute; left: 50%; top: 53%; width: 94%; height: 38%; border: 1px solid #b5a3ff55; border-radius: 50%; transform: translate(-50%, -50%) rotate(-18deg); }
+.site-why-orbit.orbit-two { width: 78%; height: 57%; transform: translate(-50%, -50%) rotate(29deg); border-color: #ffffff25; }
+.site-why-note { position: absolute; z-index: 4; right: 7px; bottom: 19px; padding: 9px 13px; border: 1px solid #b6a7ee62; border-radius: 5px; background: #33294fb8; color: #e9e2ff; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.site-why-mascot .site-why-note { box-shadow: 0 8px 20px #120c2b30; }
 .site-why-copy { max-width: 690px; }
 .site-why .site-eyebrow { color: #b9aaff; }
 .site-why-copy h2 { margin: 17px 0; color: #fff; font-size: clamp(35px, 5vw, 58px); font-weight: 520; letter-spacing: -.06em; line-height: 1.05; }
@@ -2493,4 +2498,41 @@ button:disabled { opacity: .65; cursor: wait; }
   .site-footer-bottom { margin-inline: -20px; padding-inline: 20px; }
   .site-final-cta { padding: 32px 20px 39px; }
   .site-final-cta > button { grid-column: auto; }
+}
+
+
+/* Alternate raised-hand mascot vignette and clearer mobile layout */
+@media (max-width: 700px) {
+  .site-why-mascot { width: min(100%, 260px); height: 245px; }
+  .site-why-mascot .scene-character { transform: translate(-50%, -50%) rotate(-3deg) scale(.84); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-why-mascot .scene-character { animation: none; }
+}
+
+/* Give the closing brand mark a clear, readable mascot wordmark. */
+.site-final-cta-art {
+  display: flex;
+  width: auto;
+  height: auto;
+  align-items: center;
+  gap: 13px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
+.site-final-cta-art img {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 7px 10px #5741b82a);
+}
+.site-final-cta-art strong {
+  color: #5140cc;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+@media (max-width: 700px) {
+  .site-final-cta-art img { width: 45px; height: 45px; }
+  .site-final-cta-art strong { font-size: 18px; }
 }
