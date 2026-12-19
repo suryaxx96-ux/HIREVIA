@@ -119,6 +119,27 @@
   box-shadow: 0 0 0 3px #fff;
 }
 .auth-page .auth-card .recovery-link:hover { text-decoration: underline; }
+
+.auth-page .remember-email-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin: 2px 0 16px;
+  color: #3d365d;
+  font-size: 14px;
+  cursor: pointer;
+}
+.auth-page .remember-email-option input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #5948e8;
+}
+.auth-page .remember-email-option input:focus-visible {
+  outline: 3px solid #7467f0;
+  outline-offset: 3px;
+}
 .auth-page .auth-card .recovery-notice {
   padding: 12px;
   border: 1px solid #c8bdf2;
