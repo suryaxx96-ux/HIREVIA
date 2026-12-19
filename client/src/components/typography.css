@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GFS Didot";
+  src: url("/fonts/gfs-didot-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html[data-font-style="signature"] {
+  --type-body: "Manrope", "Segoe UI", sans-serif;
+  --type-display: "Poppins", "Segoe UI", sans-serif;
+  --type-display-weight: 600;
+}
+html[data-font-style="editorial"] {
+  --type-body: "Manrope", "Segoe UI", sans-serif;
+  --type-display: "Source Serif 4", Georgia, serif;
+  --type-display-weight: 600;
+}
+html[data-font-style="modern"] {
+  --type-body: "Work Sans", "Segoe UI", sans-serif;
+  --type-display: "Work Sans", "Segoe UI", sans-serif;
+  --type-display-weight: 700;
+}
+html[data-font-style="classic"] {
+  --type-body: "Manrope", "Segoe UI", sans-serif;
+  --type-display: "GFS Didot", Georgia, serif;
+  --type-display-weight: 400;
+}
+
+html[data-font-style] :is(.auth-page, .dashboard) {
+  font-family: var(--type-body);
+}
+html[data-font-style] .auth-page .auth-brand > span,
+html[data-font-style] .auth-page .auth-card[data-mode] h2,
+html[data-font-style] .dashboard :is(h1, h2, h3, .dashboard-brand) {
+  font-family: var(--type-display);
+  font-weight: var(--type-display-weight);
+  font-synthesis: none;
+}
+html[data-font-style] .auth-page .auth-card :is(input, button),
+html[data-font-style] .dashboard :is(input, button, select, textarea) {
+  font-family: var(--type-body);
+}
+

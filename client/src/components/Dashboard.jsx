@@ -1,0 +1,353 @@
+import GoogleSignIn from "./GoogleSignIn";
+import ApplicationWorkspace from "./ApplicationWorkspace";
+import Resumes from "./Resumes";
+import SkillGap from "./SkillGap";
+import Analytics from "./Analytics";
+import Schedule from "./Schedule";
+import { useEffect, useState, useRef } from "react";
+import "./Dashboard.css";
+
+const emptyForm = {
+  company: "",
+  role: "",
+  status: "Saved",
+  notes: "",
+  interviewAt: "",
+  followUpAt: "",
+  resumeVersion: "",
+  jobDescription: ""
+};
+
+const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+
+export default function Dashboard({ user, onLogout, onGoogleLinked }) {
+  const [applications, setApplications] = useState([]);
+  const [form, setForm] = useState(emptyForm);
+  const [editing, setEditing] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const [resumeOptions, setResumeOptions] = useState([]);
+  const [resumeLoading, setResumeLoading] = useState(false);
+  const [resumeError, setResumeError] = useState("");
+  const [page, setPage] = useState("Applications");
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (!showForm) return;
+
+    const dialog = dialogRef.current;
+    const previousFocus = document.activeElement;
+
+    dialog.showModal();
+
+    return () => {
+      if (dialog.open) dialog.close();
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [showForm]);
+
+  async function request(path = "", options = {}) {
+    const token = sessionStorage.getItem("hirevia_token");
+
+    if (!token) throw new Error("Please sign in again.");
+
+    const response = await fetch("/api/applications" + path, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      }
+    });
+
+    if (response.status === 401) {
+      throw new Error("Session expired. Sign out and sign in again.");
+    }
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Request failed");
+    return data;
+  }
+
+  useEffect(() => {
+    let active = true;
+    request()
+      .then(data => {
+        if (active) setApplications(data.applications);
+      })
+      .catch(err => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!showForm) return;
+
+    const controller = new AbortController();
+
+    async function loadResumes() {
+      try {
+        const token = sessionStorage.getItem("hirevia_token");
+        if (!token) throw new Error("Please sign in again.");
+
+        const response = await fetch("/api/resumes", {
+          headers: { Authorization: "Bearer " + token },
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error("Could not load saved resumes.");
+        }
+
+        const data = await response.json();
+        setResumeOptions(data.resumes);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setResumeOptions([]);
+          setResumeError(error.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) setResumeLoading(false);
+      }
+    }
+
+    loadResumes();
+    return () => controller.abort();
+  }, [showForm]);
+  async function quickStatusUpdate(id, status) {
+    const data = await request("/" + id, {
+      method: "PATCH",
+      body: JSON.stringify({ status })
+    });
+
+    setApplications(current =>
+      current.map(item => item._id === id ? data.application : item)
+    );
+  }
+  async function updateFollowUp(id, followUpAt) {
+    const data = await request("/" + id, {
+      method: "PATCH",
+      body: JSON.stringify({ followUpAt })
+    });
+
+    setApplications(current =>
+      current.map(item => item._id === id ? data.application : item)
+    );
+  }
+  function addNew() {
+    setEditing(null);
+    setForm({ ...emptyForm });
+    setError("");
+    setResumeLoading(true);
+    setResumeError("");
+    setShowForm(true);
+  }
+
+  function edit(item) {
+    setEditing(item._id);
+    setForm({
+      company: item.company || "",
+      role: item.role || "",
+      status: item.status || "Saved",
+      notes: item.notes || "",
+      interviewAt: item.interviewAt ? toLocal(item.interviewAt) : "",
+      followUpAt: item.followUpAt ? toLocal(item.followUpAt) : "",
+      resumeVersion: item.resumeVersion || "",
+      jobDescription: item.jobDescription || ""
+    });
+    setError("");
+    setResumeLoading(true);
+    setResumeError("");
+    setShowForm(true);
+  }
+
+  function toLocal(value) {
+    const date = new Date(value);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 16);
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+
+    const body = {
+      ...form,
+      interviewAt: form.interviewAt ? new Date(form.interviewAt).toISOString() : null,
+      followUpAt: form.followUpAt ? new Date(form.followUpAt).toISOString() : null
+    };
+
+    try {
+      const data = await request(editing ? "/" + editing : "", {
+        method: editing ? "PATCH" : "POST",
+        body: JSON.stringify(body)
+      });
+
+      setApplications(current => editing
+        ? current.map(item => item._id === editing ? data.application : item)
+        : [data.application, ...current]);
+      setShowForm(false);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove(id) {
+    if (!window.confirm("Delete this application permanently?")) return;
+
+    setError("");
+    try {
+      await request("/" + id, { method: "DELETE" });
+      setApplications(current => current.filter(item => item._id !== id));
+      setShowForm(false);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  const metrics = [
+    ["Total applications", applications.length],
+    ["In interview", applications.filter(a => a.status === "Interview").length],
+    ["Offers", applications.filter(a => a.status === "Offer").length],
+    ["Applied", applications.filter(a => a.status === "Applied").length]
+  ];
+
+
+
+  return (
+    <main className="dashboard">
+      <header className="dash-header">
+        <strong className="dashboard-brand"><img src="/hirevia-logo.png" alt="" />HIREVIA</strong>
+        <div className="dash-account-actions">
+          {!user.googleConnected && <GoogleSignIn purpose="link" hideWhenUnavailable
+            onSuccess={data => onGoogleLinked(data.user)} />}
+          <button onClick={onLogout}>Sign out</button>
+        </div>
+      </header>
+
+      <section className="dash-content">
+        <div className="dash-title">
+          <div>
+            <h1>Career dashboard</h1>
+            <p>Welcome, {user.name}. Manage your job search here.</p>
+          </div>
+          <button onClick={addNew}>+ Add application</button>
+        </div>
+
+        <div className="metric-grid">
+          {metrics.map(([label, value]) => (
+            <article className="metric-card" key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </article>
+          ))}
+        </div>
+
+        <nav className="dashboard-navigation" aria-label="Dashboard sections">
+  {["Applications", "Calendar", "Analytics", "Skill Gap", "Resumes"].map(item => (
+    <button
+      key={item}
+      type="button"
+      aria-pressed={page === item}
+      className={page === item ? "selected" : ""}
+      onClick={() => setPage(item)}
+    >
+      {item}
+    </button>
+  ))}
+</nav>
+{page === "Calendar" && <Schedule applications={applications} onEdit={edit} />}
+{page === "Analytics" && <Analytics applications={applications} />}
+
+{page === "Skill Gap" && <SkillGap applications={applications} />}
+{page === "Resumes" && <Resumes />}
+{page === "Applications" && <>
+<ApplicationWorkspace
+  applications={applications}
+  loading={loading}
+  error={error}
+  onEdit={edit}
+  onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
+/>
+        </>}
+      </section>
+
+      {showForm && (
+        <dialog ref={dialogRef} className="dash-dialog" aria-label="Application details" onCancel={e => { e.preventDefault(); setShowForm(false); }}>
+            <h2>{editing ? "Edit application" : "Add application"}</h2>
+            <form onSubmit={save}>
+              {[
+                ["company", "Company", "text"],
+                ["role", "Job role", "text"],
+
+                ["interviewAt", "Interview date", "datetime-local"],
+                ["followUpAt", "Follow-up date", "datetime-local"]
+              ].map(([key, label, type]) => (
+                <label key={key}>
+                  {label}
+                  <input type={type} required={key === "company" || key === "role"}
+                    value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />
+                </label>
+              ))}
+
+              <label>
+                Resume version
+                <select
+                  value={form.resumeVersion}
+                  disabled={resumeLoading}
+                  onChange={e => setForm({ ...form, resumeVersion: e.target.value })}
+                >
+                  <option value="">
+                    {resumeLoading ? "Loading resumes..." : "Select a resume"}
+                  </option>
+
+                  {form.resumeVersion &&
+                    !resumeOptions.some(r => r.title === form.resumeVersion) && (
+                      <option value={form.resumeVersion}>
+                        {form.resumeVersion} (existing value)
+                      </option>
+                  )}
+
+                  {resumeOptions.map(resume => (
+                    <option key={resume._id} value={resume.title}>
+                      {resume.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {resumeError && <p role="alert">{resumeError}</p>}
+
+              <label>Status
+                <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
+                  {statuses.map(s => <option key={s}>{s}</option>)}
+                </select>
+              </label>
+
+              {["jobDescription", "notes"].map(key => (
+                <label key={key}>
+                  {key === "notes" ? "Interview notes" : "Job description"}
+                  <textarea value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} />
+                </label>
+              ))}
+
+              {error && <p role="alert" className="dash-error">{error}</p>}
+              <div className="dialog-actions">
+                <button disabled={saving}>{saving ? "Saving..." : "Save"}</button>
+                <button type="button" onClick={() => setShowForm(false)}>Cancel</button>
+                {editing && <button type="button" className="delete-button" onClick={() => remove(editing)}>Delete</button>}
+              </div>
+            </form>
+        </dialog>
+      )}
+    </main>
+  );
+}

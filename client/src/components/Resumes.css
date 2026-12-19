@@ -1,0 +1,45 @@
+﻿.resumes-panel {
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.resumes-heading, .resume-row, .resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resumes-heading, .resume-row {
+  justify-content: space-between;
+}
+
+.resumes-panel h2, .resume-row h3 { margin: 0; }
+.resumes-panel p, .resume-row small { color: #63718a; }
+
+.resume-form {
+  padding: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  background: #f7f9fd;
+}
+
+.resume-form input, .resume-form textarea {
+  width: 100%;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+.resume-form textarea { resize: vertical; }
+
+.resume-row {
+  border-top: 1px solid #dce4f0;
+  padding: 16px 0;
+}
+
+.resume-actions .delete-button { background: #b42318; }

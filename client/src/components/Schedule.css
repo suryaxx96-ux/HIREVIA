@@ -1,0 +1,67 @@
+﻿.schedule-panel {
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 24px 0;
+}
+
+.schedule-heading, .schedule-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.schedule-controls button { padding: 8px 12px; }
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #dce4f0;
+  border-left: 1px solid #dce4f0;
+  overflow: hidden;
+}
+
+.weekday, .calendar-day {
+  border-right: 1px solid #dce4f0;
+  border-bottom: 1px solid #dce4f0;
+  padding: 8px;
+}
+
+.weekday { background: #f3f6fc; font-weight: 600; }
+.calendar-day { min-height: 85px; }
+.calendar-day.blank { background: #f8f9fc; }
+
+.calendar-event {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 5px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  background: #e8edff;
+  color: #3859d9;
+}
+
+.calendar-event.follow {
+  background: #e0f5ec;
+  color: #167653;
+}
+
+.reminder-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #f3f6fc;
+  color: #17243b;
+  margin: 8px 0;
+}
+
+@media (max-width: 700px) {
+  .schedule-heading { flex-wrap: wrap; }
+  .calendar-day, .weekday { padding: 3px; }
+  .calendar-day { min-height: 55px; }
+}

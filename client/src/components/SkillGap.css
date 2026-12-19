@@ -1,0 +1,39 @@
+﻿.skill-panel {
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.skill-panel h2, .skill-panel h3 { margin: 0; }
+.skill-panel p { color: #63718a; }
+
+.skill-panel form {
+  display: grid;
+  gap: 14px;
+}
+
+.skill-panel input, .skill-panel select {
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  background: white;
+  color: #17243b;
+}
+
+.skill-panel button { justify-self: start; }
+
+.skill-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.skill-results > div {
+  background: #eef2ff;
+  border-radius: 12px;
+  padding: 16px;
+}

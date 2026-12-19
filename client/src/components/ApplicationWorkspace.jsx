@@ -1,0 +1,181 @@
+import ApplicationPipeline from "./ApplicationPipeline";
+import FollowUpActions from "./FollowUpActions";
+import { useState, useEffect } from "react";
+import "./ApplicationWorkspace.css";
+
+const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+
+function exportCSV(items) {
+  const rows = [
+    ["Company", "Role", "Status", "Resume", "Interview", "Follow-up"],
+    ...items.map(a => [
+      a.company, a.role, a.status, a.resumeVersion,
+      a.interviewAt, a.followUpAt
+    ])
+  ];
+
+  function escapeCell(value) {
+    let text = String(value ?? "");
+
+    // Prevent spreadsheet formula interpretation.
+    if (/^[\s]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  const csv = rows.map(row => row.map(escapeCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(
+    new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" })
+  );
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "hirevia-applications.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export default function ApplicationWorkspace({
+  applications, loading, error, onEdit, onStatusChange, onReminderChange
+}) {
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState("list");
+  const [filter, setFilter] = useState("All");
+  const [sort, setSort] = useState("Newest");
+  const [pending, setPending] = useState("");
+  const [notice, setNotice] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const term = query.trim().toLowerCase();
+
+  const visible = applications.filter(item => {
+    const matchesText = [
+      item.company, item.role, item.resumeVersion
+    ].some(value => (value || "").toLowerCase().includes(term));
+
+    return matchesText && (filter === "All" || item.status === filter);
+  }).sort((a, b) => {
+    if (sort === "Company") {
+      return a.company.localeCompare(b.company);
+    }
+
+    const difference = new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+    return sort === "Oldest" ? -difference : difference;
+  });
+
+
+  const reminders = applications
+    .filter(a =>
+      a.followUpAt &&
+      !["Offer", "Rejected"].includes(a.status) &&
+      new Date(a.followUpAt).getTime() <= now + 7 * 86400000
+    )
+    .sort((a, b) => new Date(a.followUpAt) - new Date(b.followUpAt));
+
+  async function changeStatus(item, status) {
+    setPending(item._id);
+    setNotice("");
+
+    try {
+      await onStatusChange(item._id, status);
+      setNotice("Status updated for " + item.company + ".");
+    } catch (err) {
+      setNotice(err.message);
+    } finally {
+      setPending("");
+    }
+  }
+
+  return (
+    <div className="workspace-tools">
+      <section className="workspace-reminders">
+        <h2>Follow-up priorities</h2>
+        {reminders.length === 0 ? (
+          <p>No overdue or upcoming follow-ups in the next 7 days.</p>
+        ) : reminders.map(item => (
+          <FollowUpActions
+  key={item._id}
+  item={item}
+  now={now}
+  onEdit={onEdit}
+  onUpdate={onReminderChange}
+/>
+        ))}
+      </section>
+
+      <section className="applications-panel">
+        <div className="workspace-heading">
+          <h2>Applications</h2>
+          <button disabled={!visible.length} onClick={() => exportCSV(visible)}>
+            Export CSV
+          </button>
+        </div>
+
+        <div className="workspace-view-toggle" role="group" aria-label="Application view">
+          {["list", "board"].map(option => (
+            <button type="button" key={option} aria-pressed={view === option}
+              onClick={() => setView(option)}>
+              {option === "list" ? "List view" : "Pipeline board"}
+            </button>
+          ))}
+        </div>
+        <div className="workspace-filters">
+          <label>
+            Search
+            <input value={query} onChange={e => setQuery(e.target.value)}
+              placeholder="Company, role or resume" />
+          </label>
+
+          <label>
+            Status
+            <select value={filter} onChange={e => setFilter(e.target.value)}>
+              {["All", ...statuses].map(s => <option key={s}>{s}</option>)}
+            </select>
+          </label>
+
+          <label>
+            Sort by
+            <select value={sort} onChange={e => setSort(e.target.value)}>
+              {["Newest", "Oldest", "Company"].map(s => <option key={s}>{s}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <p>{visible.length} of {applications.length} applications</p>
+        {notice && <p role="status">{notice}</p>}
+        {error && <p role="alert" className="dash-error">{error}</p>}
+        {loading && <p>Loading applications...</p>}
+        {!loading && !visible.length && <p>No matching applications.</p>}
+
+        {view === "board" ? (
+          <ApplicationPipeline applications={visible} pending={pending}
+            onEdit={onEdit} onStatusChange={changeStatus} />
+        ) : visible.map(item => (
+          <article className="application-row" key={item._id}>
+            <div>
+              <h3>{item.company}</h3>
+              <p>{item.role}</p>
+            </div>
+
+            <select aria-label={"Status for " + item.company}
+              value={item.status} disabled={Boolean(pending)}
+              onChange={e => changeStatus(item, e.target.value)}>
+              {statuses.map(s => <option key={s}>{s}</option>)}
+            </select>
+
+            <button onClick={() => onEdit(item)}>Edit</button>
+          </article>
+        ))}
+      </section>
+    </div>
+  );
+}

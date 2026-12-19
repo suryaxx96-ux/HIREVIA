@@ -1,0 +1,46 @@
+﻿.analytics-panel {
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.analytics-panel h2 { margin: 0; }
+.analytics-panel p { color: #63718a; }
+
+.analytics-summary {
+  background: #eef2ff;
+  color: #3859d9;
+  padding: 16px;
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  margin: 18px 0;
+}
+
+.analytics-summary strong { font-size: 32px; }
+
+.analytics-row { margin: 16px 0; }
+
+.analytics-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.analytics-track {
+  height: 10px;
+  background: #edf1f7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.analytics-fill { height: 100%; border-radius: 10px; }
+.analytics-fill.saved { background: #94a3b8; }
+.analytics-fill.applied { background: #3859d9; }
+.analytics-fill.interview { background: #8757df; }
+.analytics-fill.offer { background: #169873; }
+.analytics-fill.rejected { background: #d65b69; }

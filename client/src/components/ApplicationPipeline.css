@@ -1,0 +1,78 @@
+.pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(190px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 3px 14px;
+  align-items: start;
+}
+.pipeline-board:focus-visible { outline: 2px solid #6255d9; outline-offset: 2px; }
+.pipeline-stage {
+  --stage-color: #6554cf;
+  background: #f3f1fb;
+  border: 1px solid #e2ddf4;
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 124px;
+}
+.pipeline-stage[data-stage="Applied"] { --stage-color: #3267bc; }
+.pipeline-stage[data-stage="Interview"] { --stage-color: #8550b2; }
+.pipeline-stage[data-stage="Offer"] { --stage-color: #197b62; }
+.pipeline-stage[data-stage="Rejected"] { --stage-color: #a54b64; }
+.pipeline-stage-header, .pipeline-stage-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pipeline-stage-header { justify-content: space-between; margin-bottom: 12px; }
+.pipeline-stage-header h3 { margin: 0; font-size: 15px; color: #30254e; }
+.pipeline-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--stage-color); }
+.pipeline-count {
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--stage-color);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pipeline-cards { display: grid; gap: 10px; }
+.pipeline-card {
+  background: #fff;
+  border: 1px solid #e3def2;
+  border-top: 3px solid var(--stage-color);
+  border-radius: 11px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.pipeline-card h4 { margin: 0; color: #30254e; font-size: 16px; }
+.pipeline-card p { margin: 5px 0; }
+.pipeline-role { color: #5f5872; font-size: 13px; }
+.pipeline-date, .pipeline-empty { color: #655d79; font-size: 12px; }
+.pipeline-status { display: grid; gap: 4px; margin-top: 12px; font-size: 12px; }
+.pipeline-status select {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #d8d0ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #30254e;
+  font: inherit;
+}
+.pipeline-card .pipeline-edit {
+  margin-top: 9px;
+  padding: 6px 0;
+  background: transparent;
+  color: #5140ce;
+  font-size: 13px;
+}
+.workspace-view-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 12px;
+  border: 1px solid #ded8ef;
+  border-radius: 11px;
+  background: #f4f1fc;
+}
+.workspace-view-toggle button { padding: 7px 13px; background: transparent; color: #504474; font-size: 13px; }
+.workspace-view-toggle button[aria-pressed="true"] { background: #fff; color: #4935b0; box-shadow: 0 1px 4px #38276d20; }
