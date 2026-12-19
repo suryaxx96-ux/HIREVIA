@@ -1614,6 +1614,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .social-login { display: grid; gap: 9px; margin-top: 18px; }
 .social-login .google-sign-in { justify-items: center; }
 .social-login .google-button-host {
+  position: relative;
   width: 52px;
   height: 52px;
   display: grid;
@@ -1622,6 +1623,26 @@ button:disabled { opacity: .65; cursor: wait; }
   border-radius: 50%;
   background: linear-gradient(145deg, #f5f2ff, #e5defa);
   box-shadow: inset 0 1px 2px #fff, 0 4px 12px #5c4ac51a;
+}
+/* Keep the Google mark visible above GIS's icon-only iframe. */
+.social-login .google-button-host::before {
+  content: "G";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font: 700 23px/1 Arial, sans-serif;
+  color: #4285f4;
+  background: conic-gradient(from -40deg, #4285f4 0 27%, #34a853 27% 48%, #fbbc05 48% 69%, #ea4335 69% 84%, #4285f4 84%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.social-login .google-button-host iframe {
+  position: relative;
+  z-index: 1;
 }
 .social-divider {
   display: flex;
