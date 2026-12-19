@@ -59,10 +59,10 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-hero" aria-labelledby="site-hero-title">
         <div className="site-hero-copy">
-          <span className="site-eyebrow"><i /> A CLEARER PERSPECTIVE ON YOUR CAREER JOURNEY</span>
-          <h1 id="site-hero-title">Find your next opportunity with <em>clarity and purpose.</em></h1>
-          <p>Bring every application, interview, and next step into a thoughtful workspace, so you can focus on the work that moves you forward.</p>
-          <div className="site-hero-note"><span aria-hidden="true">✦</span> A considered space for the work ahead.</div>
+          <span className="site-eyebrow"><i /> YOUR JOB SEARCH, THOUGHTFULLY ORGANIZED</span>
+          <h1 id="site-hero-title">Make your next career move with <em>clarity.</em></h1>
+          <p>Track applications, prepare for interviews, and keep every follow-up in one calm workspace. HIREVIA helps turn your career goals into confident next steps.</p>
+          <div className="site-hero-note"><span aria-hidden="true">✦</span> A steadier search starts with a clear next step.</div>
         </div>
 
         <div className="landing-art" aria-hidden="true">
@@ -83,20 +83,19 @@ function PublicHome({ onLogin, onRegister }) {
             <div className="document-lines"><i /><i /><i /></div>
             <span>Application</span>
           </div>
-          <CareerMascot />
+          <CareerMascot signup />
         </div>
       </section>
 
       <section className="site-why" id="why-hirevia" aria-labelledby="site-why-title">
         <div className="site-why-mascot" aria-hidden="true">
           <div className="site-why-orbit orbit-one" /><div className="site-why-orbit orbit-two" />
-          <div className="site-why-note"><i aria-hidden="true">✓</i><span><b>Next step ready</b><small>Your path, in view</small></span></div>
-          <CareerMascot signup />
+          <CareerMascot />
         </div>
         <div className="site-why-copy">
           <span className="site-eyebrow">A MORE THOUGHTFUL SEARCH</span>
-          <h2 id="site-why-title">A clearer way to move toward work that matters.</h2>
-          <p>A career journey unfolds one decision at a time. HIREVIA brings each role, conversation, and next step into focus, so you can give your attention to the opportunity in front of you.</p>
+          <h2 id="site-why-title">A thoughtful space to move your career forward.</h2>
+          <p>Your energy belongs in the work ahead—not in searching for scattered details. HIREVIA keeps applications, conversations, and next steps together, so you can make each move with focus.</p>
           <a href="#workspace" className="site-text-link">Discover your workspace <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -104,26 +103,26 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-workspace" id="workspace" aria-labelledby="site-workspace-title">
         <div className="site-section-heading site-section-heading-left">
           <span className="site-eyebrow">DESIGNED AROUND YOUR CAREER JOURNEY</span>
-          <h2 id="site-workspace-title">A calmer way to keep your search in motion.</h2>
-          <p>Keep roles, interviews, and preparation together—from your first interest to the conversation that matters.</p>
+          <h2 id="site-workspace-title">Every part of your job search, in one clear view.</h2>
+          <p>Bring applications, interviews, and preparation into one organized workspace, ready whenever you need it.</p>
         </div>
         <div className="site-work-grid">
           <article className="site-work-card site-work-card-wide">
-            <div className="site-work-card-copy"><span>01 / APPLICATIONS</span><h3>See the story behind every application.</h3><p>Keep roles, conversations, and thoughtful follow-ups together as your search unfolds.</p></div>
+            <div className="site-work-card-copy"><span>01 / APPLICATIONS</span><h3>Keep every opportunity moving forward.</h3><p>Track role details, decisions, and follow-ups from your first application to the final conversation.</p></div>
             <div className="pipeline-preview" aria-hidden="true">
               <div><i /><b>Saved</b><span>Role saved</span></div><div><i /><b>Applied</b><span>Application sent</span></div><div><i /><b>Interview</b><span>Next step ready</span></div>
             </div>
           </article>
           <article className="site-work-card site-work-card-calendar">
-            <div className="site-work-card-copy"><span>02 / CALENDAR</span><h3>Be ready for the moments that matter.</h3><p>Bring interviews and follow-ups into view, with room to prepare for each one.</p></div>
+            <div className="site-work-card-copy"><span>02 / CALENDAR</span><h3>Be ready when opportunity calls.</h3><p>See interviews and follow-ups together, with the context you need to arrive prepared.</p></div>
             <div className="agenda-preview" aria-hidden="true"><span>UP NEXT</span><strong><i>14</i><b>Interview</b></strong><small>Role conversation · 10:30 AM</small><hr /><strong><i>18</i><b>Follow-up</b></strong><small>Check in with the hiring team</small></div>
           </article>
           <article className="site-work-card site-work-card-prep">
-            <div className="site-work-card-copy"><span>03 / PREPARATION</span><h3>Put your strongest story forward.</h3><p>Keep tailored resumes and role notes ready for every new conversation.</p></div>
+            <div className="site-work-card-copy"><span>03 / PREPARATION</span><h3>Bring your experience into focus.</h3><p>Keep tailored resumes and role notes close, so your story is ready when the conversation begins.</p></div>
             <div className="prep-preview" aria-hidden="true"><div className="prep-file"><i>CV</i><span><b>Product Designer</b><small>Resume version · Updated</small></span><em>✓</em></div><div className="prep-lines"><i /><i /><i /></div></div>
           </article>
           <article className="site-work-card site-work-card-skills">
-            <div className="site-work-card-copy"><span>04 / INSIGHTS</span><h3>Notice the momentum you are creating.</h3><p>Reflect on your progress and choose where your attention can make a difference.</p></div>
+            <div className="site-work-card-copy"><span>04 / INSIGHTS</span><h3>Make progress you can see.</h3><p>Review applications, interviews, and offers to decide where to focus your energy next.</p></div>
             <div className="momentum-preview" aria-hidden="true"><span>YOUR SEARCH</span><strong>Progress, made visible</strong><div><i /><i /><i /><i /><i /><i /><i /></div><small>Applications · Interviews · Offers</small></div>
           </article>
         </div>
@@ -152,8 +151,8 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-final-cta">
         <div className="site-final-cta-art" aria-hidden="true"><img src="/hirevia-favicon.svg" alt="" /><strong>HIREVIA</strong></div>
-        <span className="site-eyebrow">YOUR NEXT CHAPTER STARTS WITH ONE STEP</span>
-        <h2>Bring your career search into focus.</h2>
+        <span className="site-eyebrow">A CLEARER WAY FORWARD</span>
+        <h2>Start your next chapter with confidence.</h2>
         <p>A thoughtful home for every application, conversation, and next step.</p>
       </section>
 

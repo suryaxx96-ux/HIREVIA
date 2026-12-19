@@ -2669,3 +2669,119 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (prefers-reduced-motion: reduce) {
   .site-why-mascot .signup-character { animation: none; }
 }
+
+/* Landing page finish: clean typography, confident contrast and even feature rhythm. */
+.site-home {
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #fbfaff;
+  background-image:
+    radial-gradient(ellipse at 12% 9%, #ded5ff72, transparent 28%),
+    radial-gradient(ellipse at 87% 18%, #d8f5f044, transparent 24%),
+    radial-gradient(#6251ad17 .65px, transparent .9px);
+  background-size: auto, auto, 9px 9px;
+}
+.site-hero h1 {
+  max-width: 650px;
+  font-family: inherit;
+  font-size: clamp(46px, 5.4vw, 70px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.site-hero-copy > p,
+.site-section-heading-left p,
+.site-work-card-copy p,
+.site-faq-list details p { color: #494357; }
+.site-hero-note { color: #514a61; }
+.landing-art .signup-character {
+  animation: hero-mascot-present 5.4s ease-in-out infinite;
+  filter: drop-shadow(10px 23px 17px #38228935);
+}
+@keyframes hero-mascot-present {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(1.18); }
+  50% { transform: translate(-50%, calc(-50% - 9px)) rotate(1deg) scale(1.205); }
+}
+.site-why-mascot .scene-character:not(.signup-character) {
+  animation: why-mascot-wave 5.8s ease-in-out infinite;
+  filter: drop-shadow(10px 18px 14px #100a304d);
+}
+.site-why-mascot .scene-folder-front {
+  border-radius: 48% 46% 43% 45%;
+  background:
+    radial-gradient(ellipse at 16% 5%, #fff0ff 0%, transparent 34%),
+    radial-gradient(ellipse at 100% 104%, #302080 0%, transparent 57%),
+    linear-gradient(145deg, #d3c9ff, #987ef7 46%, #563bd1 90%);
+  box-shadow: inset 7px 8px 14px #ffffffc2, inset -9px -12px 19px #35208c91,
+    4px 7px 0 #513bb9, 0 19px 28px #120b2b42;
+  transform: perspective(650px) rotateY(-9deg) rotateX(3deg);
+}
+.site-why-note { display: none; }
+@keyframes why-mascot-wave {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.02); }
+  50% { transform: translate(-50%, calc(-50% - 8px)) rotate(2deg) scale(1.04); }
+}
+.site-work-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+.site-work-card,
+.site-work-card-wide {
+  grid-column: auto;
+  grid-template-columns: minmax(0, .94fr) minmax(180px, 1fr);
+  min-height: 340px;
+  padding: clamp(22px, 3vw, 36px);
+  overflow: hidden;
+  border: 1px solid #ddd6f0;
+  border-radius: 14px;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, #d6ccff73, transparent 43%),
+    radial-gradient(#6657b218 .7px, transparent .9px),
+    linear-gradient(145deg, #fff, #f0edfa);
+  background-size: auto, 8px 8px, auto;
+  box-shadow: 0 20px 42px #38275214, inset 0 1px 0 #fff;
+}
+.site-work-card:nth-child(2) { background-color: #f4f1ff; }
+.site-work-card:nth-child(3) { background-image: radial-gradient(ellipse at 100% 0%, #d8f7f074, transparent 43%), radial-gradient(#6657b218 .7px, transparent .9px), linear-gradient(145deg, #fff, #f0edfa); }
+.site-work-card-copy > span { color: #4e3caa; }
+.site-work-card-copy h3 { max-width: 19ch; color: #29223c; line-height: 1.13; text-wrap: balance; }
+.site-work-card-copy p { color: #494357; line-height: 1.7; }
+.pipeline-preview,
+.agenda-preview,
+.prep-preview,
+.momentum-preview { align-self: center; }
+@media (max-width: 900px) {
+  .landing-art .signup-character { animation-name: hero-mascot-present-tablet; }
+  @keyframes hero-mascot-present-tablet {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(.98); }
+    50% { transform: translate(-50%, calc(-50% - 8px)) rotate(1deg) scale(1.005); }
+  }
+  .site-work-grid { gap: 16px; }
+  .site-work-card,
+  .site-work-card-wide { grid-template-columns: minmax(0, 1fr); min-height: 365px; }
+}
+@media (max-width: 700px) {
+  .site-hero h1 { font-size: clamp(40px, 10vw, 54px); line-height: 1.06; }
+  .landing-art .signup-character { animation-name: hero-mascot-present-mobile; }
+  @keyframes hero-mascot-present-mobile {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(.86); }
+    50% { transform: translate(-50%, calc(-50% - 7px)) rotate(1deg) scale(.88); }
+  }
+  .site-work-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .site-work-card,
+  .site-work-card-wide { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .pipeline-preview,
+  .agenda-preview,
+  .prep-preview,
+  .momentum-preview { margin-top: 12px; }
+  .site-why-mascot .scene-character:not(.signup-character) { animation-name: why-wave-mobile; }
+  @keyframes why-wave-mobile {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(.84); }
+    50% { transform: translate(-50%, calc(-50% - 7px)) rotate(2deg) scale(.86); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-art .signup-character,
+  .site-why-mascot .scene-character:not(.signup-character) { animation: none; }
+}
