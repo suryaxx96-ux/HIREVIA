@@ -234,10 +234,11 @@ function App() {
   if (user) return <Dashboard user={user} onLogout={logout} onGoogleLinked={setUser} />;
 
   const recoveryMode = mode === "forgot" || mode === "reset";
+  const registerMode = mode === "register";
 
   return (
     <main className="auth-page">
-      <section className={`career-art scene${recoveryMode ? " recovery-scene" : ""}`} aria-hidden="true">
+      <section className={`career-art scene${recoveryMode ? " recovery-scene" : registerMode ? " register-scene" : ""}`} aria-hidden="true">
         <div className="scene-aura" />
         
         
@@ -247,7 +248,25 @@ function App() {
         <div className="scene-pearl pearl-a" />
         <div className="scene-pearl pearl-b" />
         <div className="scene-platform" />
-        {recoveryMode ? (
+        {registerMode ? (
+          <div className="register-illustration">
+            <div className="register-speech"><i /><i /><i /></div>
+            <div className="register-person">
+              <div className="register-hair" />
+              <div className="register-head"><i /></div>
+              <div className="register-neck" />
+              <div className="register-shirt" />
+              <div className="register-arm register-arm-back" />
+              <div className="register-arm register-arm-front" />
+              <div className="register-laptop"><i /><b /></div>
+              <div className="register-leg register-leg-left" />
+              <div className="register-leg register-leg-right" />
+              <div className="register-shoe register-shoe-left" />
+              <div className="register-shoe register-shoe-right" />
+            </div>
+            <div className="register-plant"><i /><i /><i /><b /></div>
+          </div>
+        ) : recoveryMode ? (
           <>
             <div className="recovery-phone">
               <div className="recovery-phone-camera" />
@@ -281,12 +300,12 @@ function App() {
             </div>
           </div>
         )}
-        {!recoveryMode && <div className="scene-document">
+        {!recoveryMode && !registerMode && <div className="scene-document">
           <div className="document-icon">✓</div>
           <div className="document-lines"><i /><i /><i /></div>
           <span>Application</span>
         </div>}
-        <CareerMascot />
+        {!registerMode && <CareerMascot />}
       </section>
 
       <section className="auth-card" data-mode={mode}>
