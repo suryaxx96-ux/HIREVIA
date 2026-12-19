@@ -1,5 +1,4 @@
 const crypto = require("node:crypto");
-const nodemailer = require("nodemailer");
 const { recoveryConfig } = require("./passwordRecovery");
 
 const VERIFICATION_LIFETIME_MS = 24 * 60 * 60 * 1000;
@@ -16,23 +15,27 @@ function createVerificationToken() {
 async function sendVerificationEmail(config, email, token) {
   const link = new URL(config.appUrl);
   link.searchParams.set("verify", token);
-  const transport = nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure,
-    requireTLS: !config.secure && !["localhost", "127.0.0.1", "::1"].includes(config.host),
-    ...(config.user ? { auth: { user: config.user, pass: config.pass } } : {})
-  });
-  try {
-    await transport.sendMail({
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
       from: config.from,
-      to: email,
+      to: [email],
       subject: "Verify your HIREVIA email",
-      text: "Verify your email address within 24 hours to finish creating your HIREVIA account:\n\n" +
-        link.href + "\n\nIf you did not create this account, you can ignore this email."
-    });
-  } finally {
-    transport.close();
+      text:
+        "Verify your email address within 24 hours to finish creating your HIREVIA account:\n\n" +
+        link.href +
+        "\n\nIf you did not create this account, you can ignore this email."
+    })
+  });
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.message || "Could not send the verification email.");
   }
 }
 

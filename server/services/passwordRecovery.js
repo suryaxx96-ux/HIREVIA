@@ -1,5 +1,4 @@
 const crypto = require("node:crypto");
-const nodemailer = require("nodemailer");
 
 const RESET_LIFETIME_MS = 20 * 60 * 1000;
 
@@ -13,41 +12,64 @@ function createResetToken() {
 }
 
 function recoveryConfig(env = process.env) {
-  if (!env.SMTP_HOST || !env.MAIL_FROM || !env.APP_URL) return null;
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.APP_URL) return null;
+
   let appUrl;
   try {
     appUrl = new URL(env.APP_URL);
   } catch {
     return null;
   }
+
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(appUrl.hostname);
-  if ((appUrl.protocol !== "https:" && !(local && appUrl.protocol === "http:")) ||
-      appUrl.username || appUrl.password || appUrl.search || appUrl.hash) return null;
-  const port = Number(env.SMTP_PORT || 587);
-  if (!Number.isInteger(port) || port < 1 || port > 65535 ||
-      Boolean(env.SMTP_USER) !== Boolean(env.SMTP_PASS)) return null;
-  return { appUrl: appUrl.href, host: env.SMTP_HOST, port,
-    secure: env.SMTP_SECURE === "true" || port === 465,
-    from: env.MAIL_FROM, user: env.SMTP_USER, pass: env.SMTP_PASS };
+  if (
+    (appUrl.protocol !== "https:" && !(local && appUrl.protocol === "http:")) ||
+    appUrl.username ||
+    appUrl.password ||
+    appUrl.search ||
+    appUrl.hash
+  ) {
+    return null;
+  }
+
+  return {
+    appUrl: appUrl.href,
+    from: env.MAIL_FROM,
+    apiKey: env.RESEND_API_KEY
+  };
 }
 
 async function sendResetEmail(config, email, token) {
   const link = new URL(config.appUrl);
   link.searchParams.set("reset", token);
-  const transport = nodemailer.createTransport({
-    host: config.host, port: config.port, secure: config.secure,
-    requireTLS: !config.secure && !["localhost", "127.0.0.1", "::1"].includes(config.host),
-    ...(config.user ? { auth: { user: config.user, pass: config.pass } } : {})
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: config.from,
+      to: [email],
+      subject: "Reset your HIREVIA password",
+      text:
+        "Use this link to reset your HIREVIA password within 20 minutes:\n\n" +
+        link.href +
+        "\n\nIf you did not request this, you can ignore this email."
+    })
   });
-  try {
-    await transport.sendMail({
-      from: config.from, to: email, subject: "Reset your HIREVIA password",
-      text: "Use this link to reset your HIREVIA password within 20 minutes:\n\n" +
-        link.href + "\n\nIf you did not request this, you can ignore this email."
-    });
-  } finally {
-    transport.close();
+
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.message || "Could not send the password reset email.");
   }
 }
 
-module.exports = { RESET_LIFETIME_MS, hashResetToken, createResetToken, recoveryConfig, sendResetEmail };
+module.exports = {
+  RESET_LIFETIME_MS,
+  hashResetToken,
+  createResetToken,
+  recoveryConfig,
+  sendResetEmail
+};
