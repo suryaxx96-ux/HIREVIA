@@ -89,7 +89,6 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-why" id="why-hirevia" aria-labelledby="site-why-title">
         <div className="site-why-mascot" aria-hidden="true">
-          <div className="site-why-orbit orbit-one" /><div className="site-why-orbit orbit-two" />
           <CareerMascot pose="reviewing" />
         </div>
         <div className="site-why-copy">
@@ -131,7 +130,6 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-method" id="method" aria-labelledby="site-method-title">
         <div className="site-method-heading">
           <div><span className="site-eyebrow">A RHYTHM THAT MOVES YOU FORWARD</span><h2 id="site-method-title">Make meaningful progress, one thoughtful step at a time.</h2></div>
-          <p>A clear, repeatable process gives you space to stay organized and bring your best to each opportunity.</p>
         </div>
         <div className="site-method-grid">
           <article><span>01</span><h3>Give each opportunity a place</h3><p>Save the role, your first impressions, and the details you want to remember.</p></article>
