@@ -1,6 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
+const { isStrongPassword } = require("../services/passwordPolicy");
 const { rateLimit } = require("express-rate-limit");
 const {
   VERIFICATION_LIFETIME_MS,
@@ -28,14 +29,18 @@ router.post("/register", async (req, res) => {
       name.trim().length < 2 ||
       name.trim().length > 80 ||
       typeof email !== "string" ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-      typeof password !== "string" ||
-      password.length < 8 ||
-      Buffer.byteLength(password, "utf8") > 72
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
     ) {
       return res.status(400).json({
         success: false,
-        message: "Enter a valid name, email and password (8 characters minimum, 72 bytes maximum)."
+        message: "Enter a valid name and email address."
+      });
+    }
+
+    if (!isStrongPassword(password) || Buffer.byteLength(password, "utf8") > 72) {
+      return res.status(400).json({
+        success: false,
+        message: "Use a password with 12+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)."
       });
     }
 

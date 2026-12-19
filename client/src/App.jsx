@@ -5,20 +5,10 @@ import EmailVerification from "./components/EmailVerification";
 import GoogleSignIn from "./components/GoogleSignIn";
 import { useState, useEffect } from "react";
 import "./App.css";
-import { validateAuthForm } from "./authValidation";
+import { getPasswordStrength, validateAuthForm } from "./authValidation";
 import "./auth-form.css";
 
 const API_URL = "/api/auth";
-
-function getPasswordStrength(password) {
-  const score = [
-    password.length >= 8,
-    /[a-z]/.test(password) && /[A-Z]/.test(password),
-    /\d/.test(password),
-    /[^A-Za-z0-9]/.test(password)
-  ].filter(Boolean).length;
-  return { score, label: ["", "Weak", "Fair", "Good", "Strong"][score] };
-}
 
 function CareerMascot() {
   return (
@@ -385,7 +375,7 @@ function App() {
                   </button>
                 </span>
                 {errors.password ? <span id="auth-password-error" className="auth-field-error">{errors.password}</span>
-                  : mode === "register" && <span id="auth-password-hint" className="auth-field-hint">Use at least 8 characters.</span>}
+                  : mode === "register" && <span id="auth-password-hint" className="auth-field-hint">Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.</span>}
                 {passwordStrength && (
                   <div className={`password-strength strength-${passwordStrength.score}`} role="status" aria-live="polite">
                     <span className="password-strength-label">Password strength: {passwordStrength.label}</span>

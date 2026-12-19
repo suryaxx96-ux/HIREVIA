@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const { rateLimit } = require("express-rate-limit");
 const User = require("../models/User");
+const { isStrongPassword } = require("../services/passwordPolicy");
 const { RESET_LIFETIME_MS, hashResetToken, createResetToken, recoveryConfig, sendResetEmail } = require("../services/passwordRecovery");
 
 const router = express.Router();
@@ -33,9 +34,11 @@ router.post("/forgot-password", limiter, (req, res) => {
 
 router.post("/reset-password", limiter, async (req, res) => {
   const { token, password } = req.body || {};
-  if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token) ||
-      typeof password !== "string" || password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
-    return res.status(400).json({ success: false, message: "Enter a valid reset link and a password of at least 8 characters (maximum 72 bytes)." });
+  if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) {
+    return res.status(400).json({ success: false, message: "This reset link is invalid or expired. Request a new one." });
+  }
+  if (!isStrongPassword(password) || Buffer.byteLength(password, "utf8") > 72) {
+    return res.status(400).json({ success: false, message: "Use a password with 12+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)." });
   }
   try {
     const match = { resetTokenHash: hashResetToken(token), resetExpiresAt: { $gt: new Date() } };

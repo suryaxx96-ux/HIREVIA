@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getPasswordStrength, isStrongPassword } from "../authValidation";
 
 export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
   const [email, setEmail] = useState("");
@@ -8,13 +9,18 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const reset = mode === "reset";
+  const passwordStrength = reset && password ? getPasswordStrength(password) : null;
 
   async function submit(event) {
     event.preventDefault();
     setError("");
-    if (reset && (!token || password.length < 8 ||
-        new TextEncoder().encode(password).length > 72 || password !== confirm)) {
-      setError("Use 8 to 72 UTF-8 bytes and make sure both passwords match.");
+    if (reset && (!token || !isStrongPassword(password) ||
+        new TextEncoder().encode(password).length > 72)) {
+      setError("Use 12+ characters with uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes).");
+      return;
+    }
+    if (reset && password !== confirm) {
+      setError("Make sure both passwords match.");
       return;
     }
     setLoading(true);
@@ -50,14 +56,25 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
         <form onSubmit={submit} aria-busy={loading}>
           {reset ? (
             <>
-              <label>New password
-                <input type="password" autoComplete="new-password" value={password}
-                  onChange={event => setPassword(event.target.value)} required minLength={8} />
-              </label>
-              <label>Confirm password
-                <input type="password" autoComplete="new-password" value={confirm}
+              <div className="auth-input-field">
+                <label htmlFor="recovery-password">New password</label>
+                <input id="recovery-password" type="password" autoComplete="new-password" value={password}
+                  onChange={event => setPassword(event.target.value)} required />
+                <span className="auth-field-hint">Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.</span>
+                {passwordStrength && (
+                  <div className={`password-strength strength-${passwordStrength.score}`} role="status" aria-live="polite">
+                    <span className="password-strength-label">Password strength: {passwordStrength.label}</span>
+                    <span className="password-strength-bars" aria-hidden="true">
+                      {[1, 2, 3, 4].map(level => <i key={level} className={level <= passwordStrength.score ? "is-filled" : ""} />)}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="auth-input-field">
+                <label htmlFor="recovery-confirm-password">Confirm password</label>
+                <input id="recovery-confirm-password" type="password" autoComplete="new-password" value={confirm}
                   onChange={event => setConfirm(event.target.value)} required />
-              </label>
+              </div>
             </>
           ) : (
             <label>Email
