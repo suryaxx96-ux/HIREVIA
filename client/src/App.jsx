@@ -181,12 +181,15 @@ function App() {
         setVerificationEmail(form.email.trim());
         setVerificationPending(true);
       }
-      const message = error.message === "Email already registered"
-        ? "Email Already Registered"
-        : error.code === "EMAIL_NOT_VERIFIED" || error.code === "VERIFICATION_EMAIL_FAILED"
-          ? "Verify your email to sign in."
-          : error.message;
-      setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
+      if (error.message === "Email already registered") {
+        setErrors(current => ({ ...current, email: "This email is already registered. Sign in or use another email." }));
+        document.getElementById("auth-email")?.focus();
+      } else {
+        const message = error.code === "EMAIL_NOT_VERIFIED" || error.code === "VERIFICATION_EMAIL_FAILED"
+          ? "Verify your email before signing in."
+          : error.message || "We couldn't complete your request. Please try again.";
+        setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
+      }
     } finally {
       setLoading(false);
     }
@@ -213,6 +216,7 @@ function App() {
       // Keep the verification resend response private and avoid a persistent page notice.
       setMessage("");
     } catch (error) {
+      const message = error.message || "Could not resend the verification email. Please try again.";
       setFormError(error instanceof TypeError ? "Unable to connect. Check your connection and try again." : message);
     } finally {
       setVerificationSending(false);
