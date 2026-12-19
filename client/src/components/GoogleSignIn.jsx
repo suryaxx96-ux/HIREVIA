@@ -84,12 +84,10 @@ export default function GoogleSignIn({ purpose = "login", onSuccess, hideWhenUna
   return (
     <div className="google-sign-in" hidden={hideWhenUnavailable && status !== "ready"}>
       {purpose === "link" && status === "ready" && <span>Link Google account</span>}
-      <div ref={button} className="google-button-host" />
-      {status !== "ready" && !hideWhenUnavailable && (
-        <>
-          <button type="button" disabled><span className="provider-google" aria-hidden="true">G</span> Login with Google</button>
-          <small>{status === "loading" ? "Loading Google sign-in…" : "Google sign-in is not configured or unavailable."}</small>
-        </>
+      <div ref={button} className="google-button-host" hidden={status === "unavailable"}
+        role="group" aria-label="Continue with Google" aria-busy={status === "loading"} />
+      {status === "unavailable" && !hideWhenUnavailable && (
+        <small role="status">Google sign-in is currently unavailable.</small>
       )}
       {error && <p role="alert" className="auth-field-error">{error}</p>}
     </div>

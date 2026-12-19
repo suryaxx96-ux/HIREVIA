@@ -136,7 +136,6 @@
 .google-sign-in { display: grid; justify-items: center; gap: 6px; }
 .google-sign-in[hidden] { display: none; }
 .google-sign-in small { color: #675e78; font-size: 11px; text-align: center; }
-.google-button-host:empty { display: none; }
 .dash-account-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .dash-account-actions .google-sign-in > span { font-size: 12px; color: #504474; }
 @media (max-width: 600px) {
