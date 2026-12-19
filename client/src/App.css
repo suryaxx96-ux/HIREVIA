@@ -2965,6 +2965,25 @@ button:disabled { opacity: .65; cursor: wait; }
 .site-final-cta p { max-width: 58ch; text-align: center; line-height: 1.7; }
 .site-footer-main { align-items: start; }
 .site-footer-column { align-content: start; }
+.pipeline-preview {
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, .7vw, 9px);
+  padding: clamp(8px, 1.2vw, 16px);
+}
+.pipeline-preview > div {
+  min-width: 0;
+  padding: clamp(6px, .85vw, 11px);
+}
+.pipeline-preview span { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .pipeline-preview { gap: 7px; padding: 12px; }
+  .pipeline-preview > div { padding: 9px; }
+}
+@media (max-width: 700px) {
+  .pipeline-preview { gap: 9px; padding: 10px; }
+  .pipeline-preview > div { padding: 8px; }
+}
 @media (max-width: 700px) {
   .site-home :is(.site-hero-copy, .site-why-copy, .site-section-heading-left,
     .site-method-heading, .site-faq-intro, .site-work-card-copy) { text-align: left; }
