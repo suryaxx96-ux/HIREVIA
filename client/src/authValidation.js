@@ -1,6 +1,6 @@
 export function getPasswordStrength(password) {
   const score = [
-    Array.from(password).length >= 12,
+    Array.from(password).length >= 8,
     /[a-z]/.test(password) && /[A-Z]/.test(password),
     /\d/.test(password),
     /[^A-Za-z0-9]/.test(password)
@@ -11,7 +11,7 @@ export function getPasswordStrength(password) {
 
 export function getMissingPasswordRequirements(password) {
   const missing = [];
-  if (Array.from(password).length < 12) missing.push("Use at least 12 characters");
+  if (Array.from(password).length < 8) missing.push("Use at least 8 characters");
   if (!/[A-Z]/.test(password)) missing.push("Add an uppercase letter");
   if (!/[a-z]/.test(password)) missing.push("Add a lowercase letter");
   if (!/\d/.test(password)) missing.push("Add a number");
@@ -38,7 +38,7 @@ export function validateAuthForm(form, mode) {
   } else if (new TextEncoder().encode(form.password).length > 72) {
     errors.password = "Use a password of at most 72 UTF-8 bytes.";
   } else if (mode === "register" && !isStrongPassword(form.password)) {
-    errors.password = "Use 12+ characters with uppercase and lowercase letters, a number, and a symbol.";
+    errors.password = "Use 8+ characters with uppercase and lowercase letters, a number, and a symbol.";
   }
   return errors;
 }

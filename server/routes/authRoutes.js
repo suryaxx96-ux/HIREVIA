@@ -40,7 +40,7 @@ router.post("/register", async (req, res) => {
     if (!isStrongPassword(password) || Buffer.byteLength(password, "utf8") > 72) {
       return res.status(400).json({
         success: false,
-        message: "Use a password with 12+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)."
+        message: "Use a password with 8+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)."
       });
     }
 

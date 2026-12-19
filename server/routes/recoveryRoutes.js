@@ -38,7 +38,7 @@ router.post("/reset-password", limiter, async (req, res) => {
     return res.status(400).json({ success: false, message: "This reset link is invalid or expired. Request a new one." });
   }
   if (!isStrongPassword(password) || Buffer.byteLength(password, "utf8") > 72) {
-    return res.status(400).json({ success: false, message: "Use a password with 12+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)." });
+    return res.status(400).json({ success: false, message: "Use a password with 8+ characters, uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes)." });
   }
   try {
     const match = { resetTokenHash: hashResetToken(token), resetExpiresAt: { $gt: new Date() } };

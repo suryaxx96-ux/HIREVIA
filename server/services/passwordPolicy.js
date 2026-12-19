@@ -1,6 +1,6 @@
 function isStrongPassword(password) {
   return typeof password === "string" &&
-    Array.from(password).length >= 12 &&
+    Array.from(password).length >= 8 &&
     /[a-z]/.test(password) &&
     /[A-Z]/.test(password) &&
     /\d/.test(password) &&

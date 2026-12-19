@@ -17,7 +17,7 @@ export default function PasswordRecovery({ mode, token, onBack, onComplete }) {
     setError("");
     if (reset && (!token || !isStrongPassword(password) ||
         new TextEncoder().encode(password).length > 72)) {
-      setError("Use 12+ characters with uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes).");
+      setError("Use 8+ characters with uppercase and lowercase letters, a number, and a symbol (maximum 72 UTF-8 bytes).");
       return;
     }
     if (reset && password !== confirm) {
