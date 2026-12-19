@@ -254,6 +254,13 @@ function App() {
   }
 
   function logout() {
+    const token = sessionStorage.getItem("hirevia_token");
+    if (token) {
+      fetch("/api/auth/sessions/sign-out-current", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token }
+      }).catch(() => {});
+    }
     sessionStorage.removeItem("hirevia_token");
     setUser(null);
     setMessage("");

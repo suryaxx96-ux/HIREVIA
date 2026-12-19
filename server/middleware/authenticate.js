@@ -46,7 +46,11 @@ async function authenticate(req, res, next) {
     if ((payload.v ?? 0) !== (exists.tokenVersion || 0)) {
       return res.status(401).json({ success: false, message: "Session expired" });
     }
+    if (payload.sid && !(exists.activeSessions || []).some(session => session.id === payload.sid)) {
+      return res.status(401).json({ success: false, message: "This session has been signed out." });
+    }
     req.userId = payload.sub;
+    req.sessionId = typeof payload.sid === "string" ? payload.sid : null;
   } catch {
     return res.status(503).json({
       success: false,

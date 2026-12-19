@@ -10,6 +10,10 @@ export default function SecuritySettings({ onLogout }) {
   const [backupSaved, setBackupSaved] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [sessions, setSessions] = useState([]);
+  const [currentSessionTracked, setCurrentSessionTracked] = useState(true);
+  const [sessionsLoading, setSessionsLoading] = useState(true);
+  const [revoking, setRevoking] = useState(false);
 
   async function request(path, body) {
     const token = sessionStorage.getItem("hirevia_token");
@@ -25,12 +29,43 @@ export default function SecuritySettings({ onLogout }) {
 
   useEffect(() => {
     let active = true;
-    request("status")
-      .then(data => { if (active) setEnabled(data.enabled); })
+    Promise.all([request("status"), loadSessions()])
+      .then(([status]) => { if (active) setEnabled(status.enabled); })
       .catch(err => { if (active) setError(err.message); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => { if (active) { setLoading(false); setSessionsLoading(false); } });
     return () => { active = false; };
   }, []);
+
+  async function loadSessions() {
+    const token = sessionStorage.getItem("hirevia_token");
+    const response = await fetch("/api/auth/sessions", {
+      headers: { Authorization: "Bearer " + token }
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) throw new Error(data?.message || "Could not load active sessions.");
+    setSessions(data.sessions || []);
+    setCurrentSessionTracked(Boolean(data.currentSessionTracked));
+    return data;
+  }
+
+  async function signOutOthers() {
+    if (!window.confirm("Sign out all other devices? You will stay signed in on this device.")) return;
+    setRevoking(true); setError(""); setNotice("");
+    try {
+      const token = sessionStorage.getItem("hirevia_token");
+      const response = await fetch("/api/auth/sessions/sign-out-others", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: "{}"
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.token) throw new Error(data?.message || "Could not sign out other sessions.");
+      sessionStorage.setItem("hirevia_token", data.token);
+      setNotice(data.message || "Other sessions have been signed out.");
+      await loadSessions();
+    } catch (err) { setError(err.message); }
+    finally { setRevoking(false); }
+  }
 
   async function startSetup() {
     setWorking(true); setError(""); setNotice("");
@@ -134,6 +169,32 @@ export default function SecuritySettings({ onLogout }) {
           autoComplete="one-time-code" autoCapitalize="characters" required />
         <button className="security-danger" type="submit" disabled={working}>{working ? "Turning off…" : "Turn off two-factor authentication"}</button>
       </form>}
+
+      <section className="active-sessions" aria-labelledby="active-sessions-title">
+        <div className="sessions-heading">
+          <div>
+            <h3 id="active-sessions-title">Active sessions</h3>
+            <p>Review devices that have signed in to your account.</p>
+          </div>
+          <button type="button" className="security-danger" onClick={signOutOthers} disabled={revoking || sessionsLoading}>
+            {revoking ? "Signing out…" : "Sign out other devices"}
+          </button>
+        </div>
+        {sessionsLoading ? <p role="status">Loading sessions…</p> : sessions.length ? (
+          <ul className="session-list">
+            {sessions.map(session => <li key={session.id}>
+              <div>
+                <strong>{session.current ? "This device (current)" : "Signed-in device"}</strong>
+                <span>{session.device}</span>
+                <time dateTime={session.createdAt}>Signed in {new Date(session.createdAt).toLocaleString()}</time>
+              </div>
+              {session.current && <span className="security-status is-enabled">Current</span>}
+            </li>)}
+          </ul>
+        ) : <p>No tracked sessions found.</p>}
+        {!currentSessionTracked && <p className="security-small-note">This sign-in started before session tracking. Signing out other devices will also refresh this session.</p>}
+        <p className="security-small-note">Signing out other devices also invalidates older sessions that aren’t listed yet.</p>
+      </section>
     </section>
   );
 }

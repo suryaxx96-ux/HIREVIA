@@ -128,8 +128,18 @@ async function createLoginChallenge(user) {
   return { success: true, requiresTwoFactor: true, challengeToken };
 }
 
-function createSessionToken(user) {
-  return jwt.sign({ v: user.tokenVersion || 0 }, process.env.JWT_SECRET, {
+async function createSessionToken(user, userAgent = "") {
+  const sessionId = crypto.randomBytes(24).toString("base64url");
+  const session = {
+    id: sessionId,
+    createdAt: new Date(),
+    userAgent: typeof userAgent === "string" ? userAgent.slice(0, 300) : ""
+  };
+  const saved = await User.updateOne({ _id: user._id }, {
+    $push: { activeSessions: { $each: [session], $slice: -20 } }
+  });
+  if (!saved.matchedCount) throw new Error("Unable to create a sign-in session.");
+  return jwt.sign({ v: user.tokenVersion || 0, sid: sessionId }, process.env.JWT_SECRET, {
     subject: user.id,
     expiresIn: "1h",
     algorithm: "HS256"

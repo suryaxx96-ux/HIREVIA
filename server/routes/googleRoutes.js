@@ -39,7 +39,7 @@ router.post("/google", limiter, requireBrowserOrigin, async (req, res) => {
         email: identity.email, googleSubject: identity.subject });
     }
     if (user.twoFactorEnabled) return res.json(await createLoginChallenge(user));
-    const token = createSessionToken(user);
+    const token = await createSessionToken(user, req.get("user-agent"));
     return res.json({ success: true, token, user: publicUser(user) });
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ success: false, message: "Account already exists. Please try signing in again." });

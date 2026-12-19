@@ -4,7 +4,7 @@ const User = require("../models/User");
 const authenticate = require("../middleware/authenticate");
 const {
   encryptSecret, decryptSecret, generateSecret, verifyTotp, authenticatorUri,
-  createBackupCodes, hashBackupCode
+  createBackupCodes, hashBackupCode, createSessionToken
 } = require("../services/twoFactor");
 
 const router = express.Router();
@@ -23,6 +23,49 @@ router.get("/2fa/status", authenticate, async (req, res) => {
     return res.json({ success: true, enabled: Boolean(user.twoFactorEnabled) });
   } catch {
     return res.status(503).json({ success: false, message: "Security settings are temporarily unavailable." });
+  }
+});
+
+router.get("/sessions", authenticate, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select("activeSessions").lean();
+    if (!user) return res.status(401).json({ success: false, message: "Sign in again to manage sessions." });
+    const sessions = (user.activeSessions || []).map(session => ({
+      id: session.id,
+      createdAt: session.createdAt,
+      device: session.userAgent || "Unknown device",
+      current: Boolean(req.sessionId && session.id === req.sessionId)
+    }));
+    return res.json({ success: true, sessions, currentSessionTracked: Boolean(req.sessionId) });
+  } catch {
+    return res.status(503).json({ success: false, message: "Sessions are temporarily unavailable." });
+  }
+});
+
+router.post("/sessions/sign-out-current", authenticate, async (req, res) => {
+  try {
+    if (req.sessionId) await User.updateOne({ _id: req.userId }, { $pull: { activeSessions: { id: req.sessionId } } });
+    return res.json({ success: true });
+  } catch {
+    return res.status(503).json({ success: false, message: "Could not close this session." });
+  }
+});
+
+router.post("/sessions/sign-out-others", authenticate, manageLimiter, async (req, res) => {
+  try {
+    const current = await User.findById(req.userId).select("+tokenVersion").lean();
+    if (!current) return res.status(401).json({ success: false, message: "Sign in again to manage sessions." });
+    const user = await User.findOneAndUpdate({ _id: req.userId, $or: [
+      { tokenVersion: current.tokenVersion || 0 }, { tokenVersion: { $exists: false } }
+    ] }, {
+      $inc: { tokenVersion: 1 },
+      $set: { activeSessions: [] }
+    }, { returnDocument: "after" }).select("+tokenVersion");
+    if (!user) return res.status(409).json({ success: false, message: "Your session changed. Refresh and try again." });
+    const token = await createSessionToken(user, req.get("user-agent"));
+    return res.json({ success: true, token, message: "Other sessions have been signed out." });
+  } catch {
+    return res.status(503).json({ success: false, message: "Could not sign out other sessions. Please try again." });
   }
 });
 

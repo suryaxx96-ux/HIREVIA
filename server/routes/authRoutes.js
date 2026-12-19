@@ -198,7 +198,7 @@ router.post("/login", async (req, res) => {
 
     if (user.twoFactorEnabled) return res.json(await createLoginChallenge(user));
 
-    const token = createSessionToken(user);
+    const token = await createSessionToken(user, req.get("user-agent"));
 
     return res.json({
       success: true,
@@ -263,7 +263,7 @@ router.post("/login/2fa", twoFactorLoginLimiter, async (req, res) => {
 
     return res.json({
       success: true,
-      token: createSessionToken(user),
+      token: await createSessionToken(user, req.get("user-agent")),
       user: { id: user.id, name: user.name, email: user.email, googleConnected: Boolean(user.googleSubject) }
     });
   } catch {
