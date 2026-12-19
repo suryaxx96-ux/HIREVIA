@@ -47,25 +47,26 @@ function PublicHome({ onLogin, onRegister }) {
           <span>HIREVIA</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
+          <a href="#why-hirevia">Why HIREVIA</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#method">How it works</a>
         </nav>
         <div className="site-nav-actions">
           <button type="button" className="site-login" onClick={onLogin}>Sign in</button>
-          <button type="button" className="site-register" onClick={onRegister}>Create account</button>
+          <button type="button" className="site-register" onClick={onRegister}>Get started <span aria-hidden="true">↗</span></button>
         </div>
       </header>
 
       <section className="site-hero" aria-labelledby="site-hero-title">
         <div className="site-hero-copy">
           <span className="site-eyebrow"><i /> YOUR CAREER SEARCH, IN ONE PLACE</span>
-          <h1 id="site-hero-title">Make your next career move with <em>confidence.</em></h1>
-          <p>Keep your applications, follow-ups, interviews, and resumes organized in one calm workspace.</p>
+          <h1 id="site-hero-title">Your next move deserves a <em>clearer path.</em></h1>
+          <p>HIREVIA brings your job applications, interviews, follow-ups, and preparation into one focused workspace.</p>
           <div className="site-hero-actions">
-            <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">→</span></button>
+            <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">↗</span></button>
             <button type="button" className="site-login" onClick={onLogin}>I already have an account</button>
           </div>
-          <div className="site-hero-note"><span aria-hidden="true">✓</span> A clearer view of every opportunity you’re pursuing.</div>
+          <div className="site-hero-note"><span aria-hidden="true">✓</span> One steady place to keep every opportunity moving.</div>
         </div>
 
         <div className="landing-art" aria-hidden="true">
@@ -87,40 +88,80 @@ function PublicHome({ onLogin, onRegister }) {
             <span>Application</span>
           </div>
           <CareerMascot />
-          <div className="landing-floating-label">Your next step, organized</div>
+          <div className="landing-floating-label">Every opportunity, in view</div>
         </div>
       </section>
 
-      <section className="site-features" id="features" aria-labelledby="site-features-title">
-        <div className="site-section-heading">
-          <span className="site-eyebrow">A WORKSPACE THAT KEEPS UP</span>
-          <h2 id="site-features-title">Everything for your search, together.</h2>
-          <p>Spend less time keeping track and more time preparing for what’s next.</p>
-        </div>
-        <div className="site-feature-grid">
-          <article className="site-feature-card"><span className="site-feature-icon">01</span><h3>Track every application</h3><p>See where each opportunity stands and keep the important details close.</p></article>
-          <article className="site-feature-card"><span className="site-feature-icon">02</span><h3>Stay on top of follow-ups</h3><p>Keep interview dates and next steps visible so nothing slips through the cracks.</p></article>
-          <article className="site-feature-card"><span className="site-feature-icon">03</span><h3>Prepare with purpose</h3><p>Bring your resumes, role notes, and interview preparation into one workspace.</p></article>
+      <section className="site-why" id="why-hirevia" aria-labelledby="site-why-title">
+        <div className="site-why-mark" aria-hidden="true">H.</div>
+        <div className="site-why-copy">
+          <span className="site-eyebrow">WHY HIREVIA</span>
+          <h2 id="site-why-title">The search is easier when the next step is clear.</h2>
+          <p>Applications spread across notes, inboxes, calendars, and files can make it hard to see where you stand. HIREVIA brings the moving pieces together, so you can focus on the opportunity in front of you.</p>
+          <a href="#workspace" className="site-text-link">Explore the workspace <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
-      <section className="site-workflow" id="how-it-works" aria-labelledby="site-workflow-title">
-        <div className="site-section-heading">
-          <span className="site-eyebrow">A SIMPLE ROUTINE</span>
-          <h2 id="site-workflow-title">From first application to next opportunity.</h2>
+      <section className="site-workspace" id="workspace" aria-labelledby="site-workspace-title">
+        <div className="site-section-heading site-section-heading-left">
+          <span className="site-eyebrow">ACROSS EVERY TOUCHPOINT</span>
+          <h2 id="site-workspace-title">Your career search, all in one view.</h2>
+          <p>From the first saved role to the final interview, keep the details and next steps connected.</p>
         </div>
-        <ol className="site-steps">
-          <li><span>1</span><div><h3>Save the role</h3><p>Add a company, position, and the details you want to remember.</p></div></li>
-          <li><span>2</span><div><h3>Keep your progress current</h3><p>Update your status and note upcoming interviews or follow-ups.</p></div></li>
-          <li><span>3</span><div><h3>Get ready for what’s next</h3><p>Keep your preparation and resume versions easy to find.</p></div></li>
-        </ol>
-        <div className="site-bottom-cta">
-          <div><h2>Make space for your next opportunity.</h2><p>Start organizing your career search with HIREVIA.</p></div>
-          <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">→</span></button>
+        <div className="site-work-grid">
+          <article className="site-work-card site-work-card-wide">
+            <div className="site-work-card-copy"><span>01 / APPLICATIONS</span><h3>Know where every opportunity stands.</h3><p>Track companies, roles, status, notes, and follow-ups in one pipeline.</p></div>
+            <div className="pipeline-preview" aria-hidden="true">
+              <div><i /><b>Saved</b><span>Role saved</span></div><div><i /><b>Applied</b><span>Application sent</span></div><div><i /><b>Interview</b><span>Next step ready</span></div>
+            </div>
+          </article>
+          <article className="site-work-card site-work-card-calendar">
+            <div className="site-work-card-copy"><span>02 / CALENDAR</span><h3>Keep the important dates close.</h3><p>See interviews and follow-ups alongside your application progress.</p></div>
+            <div className="agenda-preview" aria-hidden="true"><span>UP NEXT</span><strong><i>14</i><b>Interview</b></strong><small>Role conversation · 10:30 AM</small><hr /><strong><i>18</i><b>Follow-up</b></strong><small>Check in with the hiring team</small></div>
+          </article>
+          <article className="site-work-card site-work-card-prep">
+            <div className="site-work-card-copy"><span>03 / PREPARATION</span><h3>Walk into each conversation ready.</h3><p>Keep resume versions, role notes, and preparation together.</p></div>
+            <div className="prep-preview" aria-hidden="true"><div className="prep-file"><i>CV</i><span><b>Product Designer</b><small>Resume version · Updated</small></span><em>✓</em></div><div className="prep-lines"><i /><i /><i /></div></div>
+          </article>
+          <article className="site-work-card site-work-card-skills">
+            <div className="site-work-card-copy"><span>04 / INSIGHTS</span><h3>See your momentum at a glance.</h3><p>Review your application activity and spot where to focus next.</p></div>
+            <div className="momentum-preview" aria-hidden="true"><span>YOUR SEARCH</span><strong>Progress, made visible</strong><div><i /><i /><i /><i /><i /><i /><i /></div><small>Applications · Interviews · Offers</small></div>
+          </article>
         </div>
       </section>
 
-      <footer className="site-footer"><a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-logo.png" alt="" /><span>HIREVIA</span></a><span>Keep your next move in view.</span></footer>
+      <section className="site-method" id="method" aria-labelledby="site-method-title">
+        <div className="site-method-heading">
+          <div><span className="site-eyebrow">THE HIREVIA METHOD</span><h2 id="site-method-title">Turn a busy search into a steady rhythm.</h2></div>
+          <p>A simple loop helps you stay organized without losing sight of the person behind every application.</p>
+        </div>
+        <div className="site-method-grid">
+          <article><span>01</span><h3>Capture the opportunity</h3><p>Save the role and the details you’ll want at hand later.</p></article>
+          <article><span>02</span><h3>Keep your next step visible</h3><p>Update progress, schedule a follow-up, and keep moving.</p></article>
+          <article><span>03</span><h3>Prepare with confidence</h3><p>Bring your notes and materials into the next conversation.</p></article>
+        </div>
+      </section>
+
+      <section className="site-faq" aria-labelledby="site-faq-title">
+        <div className="site-faq-intro"><span className="site-eyebrow">GOOD TO KNOW</span><h2 id="site-faq-title">A few things before you begin.</h2></div>
+        <div className="site-faq-list">
+          <details><summary>Can I sign in with Google?</summary><p>Yes. Use Continue with Google on the sign-in screen, or connect Google from your account.</p></details>
+          <details><summary>What if I forget my password?</summary><p>Request a secure reset link from the sign-in page using your account email.</p></details>
+          <details><summary>Can I keep track of interviews and follow-ups?</summary><p>Yes. Add interview and follow-up dates to applications and view your upcoming schedule in the dashboard.</p></details>
+        </div>
+      </section>
+
+      <section className="site-final-cta">
+        <div className="site-final-cta-art" aria-hidden="true"><CareerMascot /></div>
+        <div><span className="site-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Make room for the opportunity ahead.</h2><p>Create your account and bring your search into focus.</p></div>
+        <button type="button" className="site-register" onClick={onRegister}>Create your account <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <footer className="site-footer">
+        <a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-logo.png" alt="" /><span>HIREVIA</span></a>
+        <div className="site-footer-links"><a href="#why-hirevia">About</a><a href="#workspace">Features</a><button type="button" onClick={onLogin}>Sign in</button></div>
+        <span>Keep your next move in view.</span>
+      </footer>
     </main>
   );
 }
