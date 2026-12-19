@@ -1941,221 +1941,6 @@ button:disabled { opacity: .65; cursor: wait; }
   letter-spacing: -.055em;
   white-space: nowrap;
 }
-.register-scene .scene-aura {
-  inset: 8% 2% 10%;
-  background: radial-gradient(ellipse, #d3f1f7 0%, #e4f3fb 44%, transparent 74%);
-}
-.register-scene .scene-platform {
-  left: 8%;
-  right: 8%;
-  bottom: 28px;
-  height: 32px;
-  background: linear-gradient(180deg, #d8f0f5, #a7dce7 70%, #83c8d7);
-  box-shadow: 0 7px 0 -3px #a1d6e2, 0 14px 22px #3e82933b, inset 0 2px 3px #fff;
-  transform: none;
-}
-.register-illustration { position: absolute; inset: 0; overflow: hidden; }
-.register-speech {
-  position: absolute;
-  top: 45px;
-  left: 12%;
-  width: 78px;
-  height: 47px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid #c5e7f0;
-  border-radius: 16px 16px 16px 4px;
-  background: #fff;
-  box-shadow: 0 8px 20px #51899a20;
-  transform: rotate(-7deg);
-}
-.register-speech i { width: 6px; height: 6px; border-radius: 50%; background: #58b7cb; }
-.register-person { position: absolute; left: 50%; top: 23px; width: 220px; height: 355px; transform: translateX(-43%); }
-.register-head {
-  position: absolute;
-  z-index: 4;
-  left: 83px;
-  top: 7px;
-  width: 58px;
-  height: 72px;
-  border-radius: 46% 48% 45% 48%;
-  background: linear-gradient(145deg, #f2b9a7, #d98580);
-  box-shadow: inset 5px 3px 0 #ffd4bd;
-  transform: rotate(-7deg);
-}
-.register-head i {
-  position: absolute;
-  top: 37px;
-  right: -10px;
-  width: 23px;
-  height: 20px;
-  border-radius: 0 0 18px 5px;
-  background: #d98a83;
-  transform: rotate(-30deg);
-}
-.register-hair {
-  position: absolute;
-  z-index: 5;
-  left: 76px;
-  top: 0;
-  width: 67px;
-  height: 35px;
-  border-radius: 45px 42px 6px 18px;
-  background: #392b61;
-  transform: rotate(-8deg);
-}
-.register-hair::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  top: 17px;
-  width: 22px;
-  height: 54px;
-  border-radius: 14px 3px 14px 16px;
-  background: #392b61;
-  transform: rotate(8deg);
-}
-.register-neck { position: absolute; z-index: 3; left: 96px; top: 65px; width: 29px; height: 32px; background: #d98a83; }
-.register-shirt {
-  position: absolute;
-  z-index: 2;
-  left: 53px;
-  top: 82px;
-  width: 112px;
-  height: 135px;
-  border-radius: 45px 42px 18px 20px;
-  background: linear-gradient(145deg, #44c6d1, #16a9bb 72%, #087f9e);
-  clip-path: polygon(27% 0, 69% 0, 91% 13%, 100% 69%, 80% 82%, 78% 100%, 12% 100%, 18% 72%, 0 45%, 13% 17%);
-}
-.register-arm {
-  position: absolute;
-  z-index: 3;
-  height: 23px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #edaa9a, #cf7d77);
-}
-.register-arm-back { left: 26px; top: 151px; width: 92px; transform: rotate(29deg); }
-.register-arm-front { left: 111px; top: 148px; width: 82px; transform: rotate(-11deg); }
-.register-laptop {
-  position: absolute;
-  z-index: 6;
-  left: 12px;
-  top: 131px;
-  width: 102px;
-  height: 70px;
-  border: 5px solid #8ab6c7;
-  border-bottom-width: 8px;
-  border-radius: 5px;
-  background: linear-gradient(145deg, #e9f9fb, #b9e5ec);
-  transform: skewY(7deg) rotate(-3deg);
-  box-shadow: 0 8px 12px #376c7830;
-}
-.register-laptop i { position: absolute; left: 45%; top: 45%; width: 13px; height: 17px; border-radius: 3px 9px 5px 9px; background: #fff; transform: rotate(-35deg); }
-.register-laptop b { position: absolute; left: -9px; bottom: -15px; width: 112px; height: 8px; border-radius: 0 0 8px 8px; background: #739eb2; }
-.register-leg { position: absolute; z-index: 1; top: 198px; width: 44px; height: 139px; border-radius: 12px 14px 8px 8px; background: linear-gradient(90deg, #44337c, #36235f); }
-.register-leg-left { left: 69px; transform: rotate(1deg); }
-.register-leg-right { left: 119px; height: 136px; transform: rotate(-13deg); }
-.register-shoe { position: absolute; z-index: 2; top: 326px; width: 58px; height: 15px; border-radius: 17px 6px 7px 9px; background: #31214f; }
-.register-shoe-left { left: 56px; }
-.register-shoe-right { left: 121px; transform: rotate(-12deg); }
-.register-plant { position: absolute; z-index: 2; right: 11%; bottom: 57px; width: 43px; height: 77px; }
-.register-plant::before { content: ""; position: absolute; left: 20px; top: 10px; width: 3px; height: 48px; background: #39a99f; }
-.register-plant i { position: absolute; z-index: 1; width: 15px; height: 29px; border-radius: 100% 0 100% 0; background: linear-gradient(145deg, #66d1b5, #219f9b); }
-.register-plant i:nth-child(1) { left: 2px; top: 13px; transform: rotate(-39deg); }
-.register-plant i:nth-child(2) { right: 2px; top: 2px; transform: rotate(28deg) scaleX(-1); }
-.register-plant i:nth-child(3) { right: 6px; top: 31px; transform: rotate(33deg) scaleX(-1); }
-.register-plant b { position: absolute; left: 7px; bottom: 0; width: 31px; height: 21px; border-radius: 3px 3px 10px 10px; background: linear-gradient(90deg, #6545a6, #8a68c5); }
-.register-person { filter: drop-shadow(7px 12px 9px #30245632); transform-style: preserve-3d; }
-.register-head {
-  background: radial-gradient(ellipse at 28% 22%, #ffd2bd 0%, #efaa9a 47%, #c96c73 100%);
-  box-shadow: inset 6px 4px 9px #fff0d66b, inset -5px -5px 9px #a54c674c, 2px 4px 5px #583b5c28;
-}
-.register-head::after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 13px;
-  width: 23px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff6df9c;
-  filter: blur(3px);
-}
-.register-hair {
-  background: linear-gradient(145deg, #51417e 0%, #342454 58%, #241a46 100%);
-  box-shadow: inset 6px 3px 8px #b19be02a, 3px 5px 6px #30204c44;
-}
-.register-hair::before {
-  content: "";
-  position: absolute;
-  left: 13px;
-  top: 5px;
-  width: 35px;
-  height: 5px;
-  border-radius: 50%;
-  background: #9b8acb61;
-  filter: blur(2px);
-}
-.register-shirt {
-  background: linear-gradient(115deg, #64d8dc 0%, #25b9c8 34%, #1194ad 72%, #08758f 100%);
-  box-shadow: inset 8px 5px 13px #e2ffff40, inset -8px -10px 14px #075d774d, 5px 9px 13px #246e8530;
-}
-.register-shirt::before {
-  content: "";
-  position: absolute;
-  left: 28px;
-  top: 8px;
-  width: 27px;
-  height: 89px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, #ffffff26, transparent);
-  transform: rotate(14deg);
-}
-.register-arm {
-  background: linear-gradient(180deg, #ffd0b5 0%, #e8a08d 42%, #ce7978 100%);
-  box-shadow: inset 0 4px 5px #fff2d566, inset 0 -4px 5px #a9536c4d, 2px 4px 6px #4d395032;
-}
-.register-neck { background: linear-gradient(90deg, #c97879, #f0ad99 48%, #d78780); }
-.register-laptop {
-  border-color: #80b3c3;
-  background: linear-gradient(145deg, #fbffff 0%, #d8f5f7 38%, #a6dce7 100%);
-  box-shadow: inset 5px 4px 8px #fff, inset -5px -5px 9px #71aaba55, 0 10px 15px #376c7840;
-}
-.register-laptop::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 2px;
-  background: linear-gradient(125deg, #fff7 0%, transparent 40%);
-  pointer-events: none;
-}
-.register-laptop b { background: linear-gradient(180deg, #9fc8d2, #628fa4); box-shadow: 0 3px 4px #34566942; }
-.register-leg { background: linear-gradient(90deg, #514184 0%, #3a2a6e 43%, #2b2058 100%); box-shadow: inset 5px 0 8px #cab8ff26, inset -5px -2px 8px #20164455; }
-.register-shoe { background: linear-gradient(180deg, #59467f, #30204f 72%); box-shadow: inset 2px 3px 4px #eee1ff45, 0 5px 5px #32204942; }
-.register-plant b { background: linear-gradient(90deg, #513685, #9474c9 55%, #60418e); box-shadow: inset 3px 2px 4px #f2dfff55, 0 4px 6px #5b438044; }
-.register-speech { box-shadow: inset 0 2px 4px #fff, 0 10px 22px #51899a2e; }
-@media (prefers-reduced-motion: no-preference) {
-  .register-person { animation: register-float 5.4s ease-in-out infinite; }
-  .register-laptop { animation: register-laptop-tilt 5.4s ease-in-out infinite; }
-  .register-speech { animation: register-speech-float 4.8s ease-in-out infinite; }
-  @keyframes register-float {
-    0%, 100% { transform: translate(-43%, 0) rotate(-1deg); }
-    50% { transform: translate(-43%, -6px) rotate(1deg); }
-  }
-  @keyframes register-laptop-tilt {
-    0%, 100% { transform: skewY(7deg) rotate(-3deg); }
-    50% { transform: skewY(7deg) rotate(-1deg) translateY(-2px); }
-  }
-  @keyframes register-speech-float {
-    0%, 100% { transform: rotate(-7deg) translateY(0); }
-    50% { transform: rotate(-4deg) translateY(-5px); }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .register-person, .register-laptop, .register-speech { animation: none; }
-}
 .auth-page .auth-card[data-mode="login"] h2 { color: #30205d; }
 .auth-page .auth-card form > button,
 .auth-page .auth-card .switch { font-weight: 700; letter-spacing: -.01em; }
@@ -2163,4 +1948,125 @@ button:disabled { opacity: .65; cursor: wait; }
 .recovery-scene .scene-wave {
   animation: none;
   transform: rotate(17deg);
+}
+
+/* A welcoming, account-creation variation of the familiar purple mascot. */
+.signup-scene .scene-aura {
+  inset: 1% -2% 5%;
+  background: radial-gradient(ellipse, #c8baff9c 0%, #e3dfff7d 48%, transparent 74%);
+}
+.signup-scene .scene-platform {
+  left: 11%;
+  right: 9%;
+  bottom: 37px;
+  height: 42px;
+  background: linear-gradient(180deg, #f3eaff 0%, #cbbaff 42%, #9c83ef 78%, #775dd8);
+  box-shadow: 0 8px 0 -3px #a28be9, 0 18px 27px #5943a63d, inset 0 2px 4px #fff;
+  transform: rotate(-1deg);
+}
+.signup-character {
+  top: 44%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  filter: drop-shadow(9px 18px 13px #4933a846);
+}
+.signup-character .scene-folder-front {
+  background:
+    radial-gradient(ellipse at 18% 4%, #e5ddff 0%, transparent 41%),
+    radial-gradient(ellipse at 87% 105%, #3e25b0 0%, transparent 58%),
+    linear-gradient(140deg, #b0a0ff 0%, #806af0 44%, #583ed2 88%);
+  box-shadow: inset 5px 6px 11px #f8f3ffb0, inset -7px -9px 15px #351d9c66, 3px 5px 0 #5840c8;
+}
+.signup-character .scene-wave { transform: rotate(-18deg); }
+.signup-character .scene-right-arm {
+  right: -26px;
+  top: 97px;
+  transform: rotate(-21deg);
+  transform-origin: 10% 12%;
+}
+.signup-calendar {
+  top: 25px;
+  right: 3%;
+  width: 96px;
+  height: 98px;
+  padding: 11px 10px;
+  transform: rotate(9deg);
+  box-shadow: 0 13px 25px #54409b30, inset 0 2px 2px #fff;
+}
+.signup-calendar .calendar-top { font-size: 10px; letter-spacing: .015em; }
+.signup-calendar .calendar-grid { gap: 5px; }
+.signup-calendar .calendar-grid i { height: 10px; background: #ddd5fb; }
+.signup-calendar .calendar-grid .scene-selected-day { background: linear-gradient(145deg, #9b82ff, #6348de); box-shadow: 0 2px 4px #4e38c455; }
+.signup-document {
+  left: 2%;
+  bottom: 65px;
+  width: 112px;
+  height: 80px;
+  padding: 10px 11px;
+  transform: rotate(-8deg);
+  box-shadow: 0 12px 24px #51449730, inset 0 2px 2px #fff;
+}
+.signup-document .document-icon { box-shadow: inset 1px 2px 3px #ffffffb0, 0 2px 4px #48a98f36; }
+.signup-document span { color: #5140a2; font-size: 10px; letter-spacing: .015em; }
+.signup-welcome-bubble {
+  position: absolute;
+  z-index: 4;
+  top: 111px;
+  left: 0;
+  min-width: 125px;
+  padding: 9px 10px;
+  border: 1px solid #ded5ff;
+  border-radius: 15px 15px 15px 5px;
+  background: linear-gradient(145deg, #fff, #f5f1ff);
+  box-shadow: 0 9px 19px #5744a32b, inset 0 2px 3px #fff;
+  color: #5c49c1;
+  font-size: 10px;
+  font-weight: 750;
+  text-align: center;
+}
+.signup-welcome-bubble i {
+  position: absolute;
+  right: 15px;
+  bottom: -14px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #ded5ff;
+  border-top: 0;
+  border-left: 0;
+  background: #f5f1ff;
+  transform: rotate(45deg);
+}
+.signup-welcome-bubble i:nth-of-type(2),
+.signup-welcome-bubble i:nth-of-type(3) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .signup-character { animation-name: signup-mascot-float; animation-duration: 5.4s; }
+  .signup-character .scene-wave { animation-name: signup-wave; animation-duration: 3.2s; }
+  .signup-character .scene-right-arm { animation: signup-present 3.8s ease-in-out infinite; }
+  .signup-calendar { animation: signup-card-float 5s ease-in-out infinite; }
+  .signup-document { animation: signup-card-float 5.6s ease-in-out infinite reverse; }
+  .signup-welcome-bubble { animation: signup-bubble-float 4.5s ease-in-out infinite; }
+  @keyframes signup-mascot-float {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+    50% { transform: translate(-50%, calc(-50% - 7px)) rotate(-1deg); }
+  }
+  @keyframes signup-wave {
+    0%, 55%, 100% { transform: rotate(-18deg); }
+    68%, 86% { transform: rotate(-11deg); }
+    77% { transform: rotate(-25deg); }
+  }
+  @keyframes signup-present {
+    0%, 100% { transform: rotate(-21deg); }
+    50% { transform: rotate(-7deg); }
+  }
+  @keyframes signup-card-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -5px; }
+  }
+  @keyframes signup-bubble-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signup-character, .signup-character .scene-wave, .signup-character .scene-right-arm,
+  .signup-calendar, .signup-document, .signup-welcome-bubble { animation: none; }
 }

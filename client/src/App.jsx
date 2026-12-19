@@ -10,9 +10,9 @@ import "./auth-form.css";
 
 const API_URL = "/api/auth";
 
-function CareerMascot() {
+function CareerMascot({ signup = false }) {
   return (
-<div className="scene-character">
+<div className={`scene-character${signup ? " signup-character" : ""}`}>
           <div className="scene-wave">
             <div className="scene-wave-arm" />
             <div className="scene-glove"><i /><i /><i /><i /><i /></div>
@@ -234,10 +234,11 @@ function App() {
   if (user) return <Dashboard user={user} onLogout={logout} onGoogleLinked={setUser} />;
 
   const recoveryMode = mode === "forgot" || mode === "reset";
+  const signupMode = mode === "register";
 
   return (
     <main className="auth-page">
-      <section className={`career-art scene${recoveryMode ? " recovery-scene" : ""}`} aria-hidden="true">
+      <section className={`career-art scene${recoveryMode ? " recovery-scene" : signupMode ? " signup-scene" : ""}`} aria-hidden="true">
         <div className="scene-aura" />
         
         
@@ -273,20 +274,21 @@ function App() {
             </div>
           </>
         ) : (
-          <div className="scene-calendar">
+          <div className={`scene-calendar${signupMode ? " signup-calendar" : ""}`}>
             <div className="calendar-rings"><i /><i /></div>
-            <div className="calendar-top">Interview</div>
+            <div className="calendar-top">{signupMode ? "Welcome" : "Interview"}</div>
             <div className="calendar-grid">
               {Array.from({ length: 9 }, (_, i) => <i key={i} className={i === 4 ? "scene-selected-day" : ""} />)}
             </div>
           </div>
         )}
-        {!recoveryMode && <div className="scene-document">
+        {!recoveryMode && <div className={`scene-document${signupMode ? " signup-document" : ""}`}>
           <div className="document-icon">✓</div>
           <div className="document-lines"><i /><i /><i /></div>
-          <span>Application</span>
+          <span>{signupMode ? "Profile Ready" : "Application"}</span>
         </div>}
-        <CareerMascot />
+        {signupMode && <div className="signup-welcome-bubble"><span>Let’s get started!</span><i /><i /><i /></div>}
+        <CareerMascot signup={signupMode} />
       </section>
 
       <section className="auth-card" data-mode={mode}>
