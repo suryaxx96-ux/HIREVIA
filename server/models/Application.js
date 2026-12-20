@@ -24,6 +24,10 @@ const applicationSchema = new mongoose.Schema({
     enum: ["Saved", "Applied", "Interview", "Offer", "Rejected"],
     default: "Saved"
   },
+  statusHistory: [{
+    status: { type: String, enum: ["Saved", "Applied", "Interview", "Offer", "Rejected"], required: true },
+    changedAt: { type: Date, required: true }
+  }],
   appliedAt: Date,
   interviewAt: Date,
   followUpAt: Date,

@@ -259,6 +259,13 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
   ).slice(0, 4);
 
+  const editedApplication = editing ? applications.find(item => item._id === editing) : null;
+  const statusTimeline = editedApplication
+    ? (editedApplication.statusHistory?.length
+      ? [...editedApplication.statusHistory].sort((a, b) => new Date(a.changedAt) - new Date(b.changedAt))
+      : [{ status: editedApplication.status || "Saved", changedAt: editedApplication.createdAt }])
+    : [];
+
   const navItems = [
     ["Home", "⌂"], ["Applications", "▣"], ["Analytics", "◔"],
     ["Skill Gap", "✧"], ["Resumes", "▤"], ["Security", "⚙"]
@@ -429,6 +436,14 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
                   {statuses.map(s => <option key={s}>{s}</option>)}
                 </select>
               </label>
+
+              {editing && <section className="application-status-history" aria-label="Application status history">
+                <div><h3>Application Progress</h3><span>{statusTimeline.length} {statusTimeline.length === 1 ? "Stage" : "Stages"}</span></div>
+                <ol>{statusTimeline.map((entry, index) => <li className={index === statusTimeline.length - 1 ? "current" : ""} key={`${entry.status}-${entry.changedAt || index}`}>
+                  <span aria-hidden="true" />
+                  <div><strong>{entry.status}</strong><small>{entry.changedAt ? new Date(entry.changedAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Date Not Recorded"}</small></div>
+                </li>)}</ol>
+              </section>}
 
               {["jobDescription", "notes"].map(key => (
                 <label key={key}>

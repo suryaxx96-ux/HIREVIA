@@ -38,8 +38,11 @@ function handleError(res, error) {
 
 router.post("/", validateApplication, validateResumeOwnership, async (req, res) => {
   try {
+    const fields = allowedFields(req.body || {});
+    const initialStatus = fields.status || "Saved";
     const item = await Application.create({
-      ...allowedFields(req.body || {}),
+      ...fields,
+      statusHistory: [{ status: initialStatus, changedAt: new Date() }],
       user: req.userId
     });
     return res.status(201).json({ success: true, application: item });
@@ -67,10 +70,15 @@ router.post("/import", async (req, res) => {
   }
 
   try {
-    const items = await Application.insertMany(rows.map(row => ({
-      ...allowedFields(row),
-      user: req.userId
-    })));
+    const importedAt = new Date();
+    const items = await Application.insertMany(rows.map(row => {
+      const fields = allowedFields(row);
+      return {
+        ...fields,
+        statusHistory: [{ status: fields.status || "Saved", changedAt: importedAt }],
+        user: req.userId
+      };
+    }));
     return res.status(201).json({ success: true, imported: items.length, applications: items });
   } catch (error) {
     return handleError(res, error);
@@ -101,9 +109,24 @@ router.get("/:id", async (req, res) => {
 
 router.patch("/:id", validateApplication, validateResumeOwnership, async (req, res) => {
   try {
+    const fields = allowedFields(req.body || {});
+    const update = { $set: fields };
+    if (Object.hasOwn(fields, "status")) {
+      const current = await Application.findOne({ _id: req.params.id, user: req.userId })
+        .select("status statusHistory createdAt");
+      if (!current) return res.status(404).json({ message: "Application not found" });
+      if (current.status !== fields.status) {
+        const history = [];
+        if (!current.statusHistory?.length && current.status) {
+          history.push({ status: current.status, changedAt: current.createdAt || new Date() });
+        }
+        history.push({ status: fields.status, changedAt: new Date() });
+        update.$push = { statusHistory: { $each: history } };
+      }
+    }
     const item = await Application.findOneAndUpdate(
       { _id: req.params.id, user: req.userId },
-      { $set: allowedFields(req.body || {}) },
+      update,
       { returnDocument: "after", runValidators: true }
     );
     if (!item) return res.status(404).json({ message: "Application not found" });
