@@ -120,9 +120,9 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
               const percentage = total ? Math.round((counts[status] / total) * 100) : 0;
               return <button type="button" className="analytics-row analytics-row-button" key={status}
                 disabled={!counts[status] || !onSelectStatus} onClick={() => onSelectStatus(status)}
-                aria-label={`View ${counts[status]} ${status} applications`}>
+                aria-label={`View ${counts[status]} ${status} applications, ${percentage}% of the total`}>
                 <span className="analytics-label"><span className={`analytics-status-dot ${status.toLowerCase()}`} />
-                  <span className="analytics-status-name">{status}</span><strong>{percentage}%</strong><span className="analytics-view-cue" aria-hidden="true">View →</span></span>
+                  <span className="analytics-status-name">{status}</span><strong>{counts[status]}</strong><span className="analytics-view-cue" aria-hidden="true">View →</span></span>
                 <span className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
                   aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>
                   <span className={`analytics-fill ${status.toLowerCase()}`} style={{ width: `${percentage}%` }} />
