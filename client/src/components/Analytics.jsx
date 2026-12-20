@@ -1,54 +1,90 @@
-﻿import "./Analytics.css";
+import "./Analytics.css";
 
 const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+const weekMilliseconds = 7 * 24 * 60 * 60 * 1000;
+
+function buildWeeklyActivity(applications) {
+  const currentWeek = new Date();
+  currentWeek.setHours(0, 0, 0, 0);
+  const dayOffset = (currentWeek.getDay() + 6) % 7;
+  currentWeek.setDate(currentWeek.getDate() - dayOffset);
+
+  return Array.from({ length: 8 }, (_, index) => {
+    const start = new Date(currentWeek.getTime() - (7 - index) * weekMilliseconds);
+    const end = new Date(start.getTime() + weekMilliseconds);
+    const count = applications.filter(application => {
+      const date = new Date(application.createdAt || application.appliedAt || 0);
+      return !Number.isNaN(date.getTime()) && date >= start && date < end;
+    }).length;
+    return {
+      label: start.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      count,
+      current: index === 7
+    };
+  });
+}
 
 export default function Analytics({ applications }) {
   const total = applications.length;
-  const counts = Object.fromEntries(
-    statuses.map(status => [
-      status,
-      applications.filter(app => app.status === status).length
-    ])
-  );
-
-  const offerRate = total
-    ? Math.round((counts.Offer / total) * 100)
-    : 0;
+  const counts = Object.fromEntries(statuses.map(status => [
+    status, applications.filter(application => application.status === status).length
+  ]));
+  const interviewRate = total ? Math.round((counts.Interview / total) * 100) : 0;
+  const offerRate = total ? Math.round((counts.Offer / total) * 100) : 0;
+  const weeklyActivity = buildWeeklyActivity(applications);
+  const maxWeekly = Math.max(1, ...weeklyActivity.map(week => week.count));
 
   return (
     <section className="analytics-panel">
       <div className="analytics-heading">
         <div><span className="analytics-kicker">APPLICATION INSIGHTS</span><h2>Analytics</h2>
-          <p>See How Your Applications Are Progressing Through Each Stage</p>
+          <p>See Where Your Search Stands And How It Is Moving Forward</p>
         </div>
       </div>
 
       <div className="analytics-summary">
-        <div><span>Tracked Applications</span><strong>{total}</strong></div>
-        <div><span>Offer Rate</span><strong>{offerRate}%</strong></div>
+        <div><span>Tracked Applications</span><strong>{total}</strong><small>Across All Stages</small></div>
+        <div><span>Interview Rate</span><strong>{interviewRate}%</strong><small>Of Tracked Applications</small></div>
+        <div><span>Offer Rate</span><strong>{offerRate}%</strong><small>Of Tracked Applications</small></div>
       </div>
 
-      {statuses.map(status => {
-        const percentage = total
-          ? Math.round((counts[status] / total) * 100)
-          : 0;
+      <div className="analytics-detail-grid">
+        <section className="analytics-detail-card" aria-labelledby="analytics-stage-title">
+          <div className="analytics-card-heading"><div><span className="analytics-section-kicker">PIPELINE HEALTH</span><h3 id="analytics-stage-title">Current Application Status</h3></div>
+            <span className="analytics-card-icon" aria-hidden="true">◉</span></div>
+          <p className="analytics-card-description">A Clear View Of How Your Opportunities Are Distributed</p>
+          <div className="analytics-status-list">
+            {statuses.map(status => {
+              const percentage = total ? Math.round((counts[status] / total) * 100) : 0;
+              return <div className="analytics-row" key={status}>
+                <div className="analytics-label"><span className={`analytics-status-dot ${status.toLowerCase()}`} />
+                  <span className="analytics-status-name">{status}</span><strong>{percentage}%</strong></div>
+                <div className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
+                  aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>
+                  <div className={`analytics-fill ${status.toLowerCase()}`} style={{ width: `${percentage}%` }} />
+                </div>
+              </div>;
+            })}
+          </div>
+        </section>
 
-        return (
-          <div className="analytics-row" key={status}>
-            <div className="analytics-label">
-              <span>{status}</span>
-              <strong>{percentage}%</strong>
-            </div>
-            <div className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
-              aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>
-              <div
-                className={"analytics-fill " + status.toLowerCase()}
-                style={{ width: percentage + "%" }}
-              />
+        <section className="analytics-detail-card analytics-activity-card" aria-labelledby="analytics-activity-title">
+          <div className="analytics-card-heading"><div><span className="analytics-section-kicker">RECENT MOMENTUM</span><h3 id="analytics-activity-title">Applications Added</h3></div>
+            <span className="analytics-card-icon" aria-hidden="true">↗</span></div>
+          <p className="analytics-card-description">New Applications Tracked Each Week</p>
+          <div className="activity-chart" role="img" aria-label={`Weekly application additions: ${weeklyActivity.map(week => `${week.label}: ${week.count}`).join(", ")}`}>
+            <div className="activity-chart-grid"><span>Applications</span><span>Weekly Activity</span></div>
+            <div className="activity-bars">
+              {weeklyActivity.map(week => <div className={`activity-week${week.current ? " current" : ""}`} key={week.label}>
+                <span className="activity-bar-value">{week.count}</span>
+                <div className="activity-bar-track"><span style={{ height: `${week.count ? Math.max(8, (week.count / maxWeekly) * 100) : 3}%` }} /></div>
+                <small>{week.label}</small>
+              </div>)}
             </div>
           </div>
-        );
-      })}
+          <p className="activity-chart-note">Based On When Each Application Was Added</p>
+        </section>
+      </div>
     </section>
   );
 }
