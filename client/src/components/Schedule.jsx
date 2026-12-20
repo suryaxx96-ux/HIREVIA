@@ -14,6 +14,7 @@ export default function Schedule({ applications, onEdit }) {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
+  const [selectedDate, setSelectedDate] = useState(() => dateKey(new Date()));
 
   const events = applications.flatMap(item =>
     [
@@ -32,14 +33,16 @@ export default function Schedule({ applications, onEdit }) {
   ).getDate();
 
   function moveMonth(offset) {
-    setMonth(new Date(
-      month.getFullYear(), month.getMonth() + offset, 1
-    ));
+    const nextMonth = new Date(month.getFullYear(), month.getMonth() + offset, 1);
+    setMonth(nextMonth);
+    setSelectedDate(dateKey(nextMonth));
   }
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const upcoming = events.filter(event => event.date >= today);
+  const selected = new Date(selectedDate + "T00:00:00");
+  const selectedEvents = events.filter(event => dateKey(event.date) === selectedDate);
 
   return (
     <section className="schedule-panel">
@@ -69,24 +72,34 @@ export default function Schedule({ applications, onEdit }) {
           ));
 
           return (
-            <div className={"calendar-day" + (key === dateKey(new Date()) ? " is-today" : "")} key={key}>
+            <button type="button" className={`calendar-day${key === dateKey(new Date()) ? " is-today" : ""}${key === selectedDate ? " is-selected" : ""}`}
+              key={key} aria-pressed={key === selectedDate}
+              aria-label={`${new Date(key + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}${events.some(event => dateKey(event.date) === key) ? ", has scheduled events" : ""}`}
+              onClick={() => setSelectedDate(key)}>
               <span>{i + 1}</span>
-              {events.filter(event => dateKey(event.date) === key).slice(0, 1)
-                .map(event => (
-                  <button
-                    className={"calendar-event " + (event.type === "Follow-up" ? "follow" : "")}
-                    key={event.item._id + event.type}
-                    onClick={() => onEdit(event.item)}
-                    aria-label={`${event.type} for ${event.item.company}`}
-                    title={`${event.type} · ${event.item.company}`}
-                  >
-                    {event.type} · {event.item.company}
-                  </button>
-                ))}
-            </div>
+              {events.filter(event => dateKey(event.date) === key).slice(0, 1).map(event => (
+                <span className={`calendar-event ${event.type === "Follow-up" ? "follow" : "interview"}`}
+                  key={event.item._id + event.type} title={`${event.type} · ${event.item.company}`}>
+                  {event.type === "Interview" ? "Interview" : "Follow-Up"}
+                </span>
+              ))}
+              {events.filter(event => dateKey(event.date) === key).length > 1 && <span className="calendar-more">+{events.filter(event => dateKey(event.date) === key).length - 1}</span>}
+            </button>
           );
         })}
       </div>
+
+      <div className="schedule-legend" aria-label="Calendar event key">
+        <span><i className="interview" />Interview</span><span><i className="follow" />Follow-Up</span>
+      </div>
+      <section className="selected-day" aria-live="polite">
+        <div className="selected-day-heading"><h3>{selected.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h3><span>{selectedEvents.length} {selectedEvents.length === 1 ? "Event" : "Events"}</span></div>
+        {selectedEvents.length ? selectedEvents.map(event => <button className="selected-day-event" key={event.item._id + event.type} onClick={() => onEdit(event.item)}>
+          <i className={event.type === "Follow-up" ? "follow" : "interview"} />
+          <span><strong>{event.type}</strong><small>{event.item.company} · {event.item.role}</small></span>
+          <time dateTime={event.date.toISOString()}>{event.date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</time>
+        </button>) : <p className="selected-day-empty">Nothing Planned On This Day</p>}
+      </section>
 
       <div className="schedule-upcoming-heading"><h3>Coming Up</h3><span>{upcoming.length} {upcoming.length === 1 ? "Event" : "Events"}</span></div>
       {upcoming.length === 0 ? <p className="schedule-empty">Nothing Scheduled Yet. Add An Interview Or Follow-Up To See It Here</p> : <>
