@@ -573,29 +573,6 @@ select:focus-visible, textarea:focus-visible {
   font-weight: 700;
 }
 .dash-getting-started > p { max-width: 54ch; margin: 12px 0 18px; color: #625c6d; font-size: 14px; line-height: 1.65; }
-.dash-start-actions { display: grid; gap: 10px; }
-.dash-start-actions button {
-  position: relative;
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 18px;
-  align-items: center;
-  column-gap: 11px;
-  width: 100%;
-  min-height: 68px;
-  padding: 10px 13px;
-  border: 1px solid #e6e0ec;
-  border-radius: 12px;
-  background: #ffffffeb;
-  color: #302b3e;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
-}
-.dash-start-actions button:hover { transform: translateY(-1px); border-color: #cfc5ed; box-shadow: 0 8px 20px #3827520d; }
-.dash-start-actions button > span { grid-row: span 2; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f0edff; color: #5140c7; font-size: 12px; font-weight: 800; }
-.dash-start-actions strong { align-self: end; font-size: 13px; }
-.dash-start-actions small { align-self: start; color: #696375; font-size: 11px; line-height: 1.4; }
-.dash-start-actions i { grid-column: 3; grid-row: 1 / span 2; color: #5d4bd0; font-size: 19px; font-style: normal; }
 @media (max-width: 1080px) {
   .dashboard { grid-template-columns: 205px minmax(0, 1fr); }
   .dash-home-overview { grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); gap: 12px; }
@@ -622,8 +599,118 @@ select:focus-visible, textarea:focus-visible {
   .dash-title h1 { font-size: 29px; }
   .dash-account-actions > button { font-size: 12px; }
   .dash-getting-heading > button { min-height: 38px; }
-  .dash-start-actions button { grid-template-columns: 32px minmax(0, 1fr) 15px; gap: 8px; padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dash-start-actions button, .dash-sidebar-nav button { transition: none; }
+  .dash-sidebar-nav button { transition: none; }
 }
+.dashboard { text-transform: capitalize; }
+.dashboard :is(input, textarea, select, option) { text-transform: none; }
+.dash-header-context { grid-template-columns: auto auto; align-items: center; gap: 10px; }
+.dash-header-context > span { white-space: nowrap; }
+.dash-header-context strong { padding-left: 10px; border-left: 1px solid #e4def2; white-space: nowrap; }
+.dash-getting-started {
+  background-image:
+    radial-gradient(#5b4b9210 .55px, transparent .8px),
+    linear-gradient(145deg, #fffdf8, #fff 74%);
+  background-size: 11px 11px, auto;
+}
+.dash-recent-applications { display: grid; gap: 9px; margin-top: 20px; }
+.dash-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e9e3ef;
+  border-radius: 11px;
+  background: #ffffffed;
+  color: #302b3e;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.dash-recent-row:hover { transform: translateY(-1px); border-color: #cfc5ed; box-shadow: 0 8px 20px #3827520d; }
+.dash-company-mark { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: #f0edff; color: #5140c7; font-weight: 800; }
+.dash-recent-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.dash-recent-copy strong, .dash-recent-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-recent-copy strong { color: #2b263a; font-size: 13px; }
+.dash-recent-copy small { color: #696375; font-size: 11px; }
+.dash-recent-status { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; background: #f0edff; color: #4838b6; font-size: 10px; font-weight: 750; }
+.dash-recent-status.status-applied { background: #eaf1ff; color: #3157ad; }
+.dash-recent-status.status-interview { background: #f2eaff; color: #7036a9; }
+.dash-recent-status.status-offer { background: #e4f6ee; color: #176943; }
+.dash-recent-status.status-rejected { background: #fff0f0; color: #a52635; }
+.dash-empty-state { display: grid; justify-items: start; gap: 8px; padding: 22px 16px; border: 1px dashed #dcd4ed; border-radius: 12px; background: #ffffffb8; }
+.dash-empty-state > span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f0edff; color: #5441c6; }
+.dash-empty-state strong { color: #302b3e; font-size: 14px; }
+.dash-empty-state p { margin: 0; color: #696375; font-size: 12px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .dash-recent-row { transition: none; } }
+.security-panel { padding: 27px; }
+.security-panel-heading {
+  margin: -27px -27px 22px;
+  padding: 24px 27px 20px;
+  border-bottom: 1px solid #ece7f4;
+  background: linear-gradient(120deg, #f7f4ff, #fff 72%);
+}
+.security-panel-heading h2 { color: #241d38; font-size: 23px; letter-spacing: -.035em; }
+.security-panel-heading p { max-width: 58ch; color: #5d5870; line-height: 1.6; }
+.security-status { border: 1px solid #e3deec; background: #f3f1f7; color: #49435b; }
+.security-status.is-enabled { border-color: #bfe5d2; background: #e7f7ef; color: #176943; }
+.security-primary { background: linear-gradient(135deg, #6654e9, #4938c9); box-shadow: 0 7px 17px #4c3acb22; }
+.security-secondary { border: 1px solid #ded7ef; background: #f6f4fc; color: #4939b5; }
+.security-danger { border: 1px solid #f1d7dc; background: #fff3f4; color: #a52635; }
+.security-secret-row { border-color: #e2dcf0; background: #f8f6fd; }
+.security-code-form input { border-color: #d9d1ec; border-radius: 9px; }
+.backup-codes-panel { border-color: #e2dcf0; background: #faf9ff; }
+.active-sessions { border-top-color: #e9e4f0; }
+.active-sessions h3 { color: #302a43; }
+.active-sessions p { color: #5d5870; }
+.session-list li { border-top-color: #eeeaf4; }
+@media (max-width: 600px) {
+  .security-panel { padding: 18px 14px; }
+  .security-panel-heading { margin: -18px -14px 18px; padding: 18px 14px 14px; }
+}
+.dashboard { text-transform: capitalize; }
+.dashboard :is(input, textarea, select, option) { text-transform: none; }
+.dash-header-context { grid-template-columns: auto auto; align-items: center; gap: 10px; }
+.dash-header-context > span { white-space: nowrap; }
+.dash-header-context strong { padding-left: 10px; border-left: 1px solid #e4def2; white-space: nowrap; }
+.dash-getting-started {
+  background-image:
+    radial-gradient(#5b4b9210 .55px, transparent .8px),
+    linear-gradient(145deg, #fffdf8, #fff 74%);
+  background-size: 11px 11px, auto;
+}
+.dash-recent-applications { display: grid; gap: 9px; margin-top: 20px; }
+.dash-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e9e3ef;
+  border-radius: 11px;
+  background: #ffffffed;
+  color: #302b3e;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.dash-recent-row:hover { transform: translateY(-1px); border-color: #cfc5ed; box-shadow: 0 8px 20px #3827520d; }
+.dash-company-mark { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: #f0edff; color: #5140c7; font-weight: 800; }
+.dash-recent-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.dash-recent-copy strong, .dash-recent-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-recent-copy strong { color: #2b263a; font-size: 13px; }
+.dash-recent-copy small { color: #696375; font-size: 11px; }
+.dash-recent-status { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; background: #f0edff; color: #4838b6; font-size: 10px; font-weight: 750; }
+.dash-recent-status.status-applied { background: #eaf1ff; color: #3157ad; }
+.dash-recent-status.status-interview { background: #f2eaff; color: #7036a9; }
+.dash-recent-status.status-offer { background: #e4f6ee; color: #176943; }
+.dash-recent-status.status-rejected { background: #fff0f0; color: #a52635; }
+.dash-empty-state { display: grid; justify-items: start; gap: 8px; padding: 22px 16px; border: 1px dashed #dcd4ed; border-radius: 12px; background: #ffffffb8; }
+.dash-empty-state > span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f0edff; color: #5441c6; }
+.dash-empty-state strong { color: #302b3e; font-size: 14px; }
+.dash-empty-state p { margin: 0; color: #696375; font-size: 12px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .dash-recent-row { transition: none; } }

@@ -52,8 +52,10 @@ export default function SkillGap({ applications }) {
 
   return (
     <section className="skill-panel">
-      <h2>Skill-gap comparison</h2>
-      <p>Compare your skills with a saved job description.</p>
+      <div className="skill-heading">
+        <div><span className="skill-kicker">ROLE PREPARATION</span><h2>Skill Gap Analysis</h2></div>
+        <p>Compare The Skills You List With Skills Named In A Saved Job Description</p>
+      </div>
 
       <form onSubmit={compare} onChange={() => {
         setResult(null);
@@ -73,12 +75,12 @@ export default function SkillGap({ applications }) {
         </label>
 
         <label>
-          Your skills, separated by commas
+          Your Skills
           <input value={skills} onChange={e => setSkills(e.target.value)}
-            placeholder="JavaScript, React, Git" required />
+            placeholder="For Example: JavaScript, React, Git" required />
         </label>
 
-        <button>Compare skills</button>
+        <button>Compare Skills</button>
       </form>
 
       {message && <p role="status">{message}</p>}
@@ -86,11 +88,11 @@ export default function SkillGap({ applications }) {
       {result && (
         <div className="skill-results">
           <div>
-            <h3>Matched skills</h3>
+            <h3>Skills Found In Both</h3>
             <p>{result.matched.join(", ") || "None"}</p>
           </div>
           <div>
-            <h3>Skills to develop</h3>
+            <h3>Skills Not Listed</h3>
             <p>{result.missing.join(", ") || "None detected"}</p>
           </div>
         </div>

@@ -37,12 +37,14 @@ export default function Schedule({ applications, onEdit }) {
     ));
   }
 
-  const upcoming = events.filter(event => event.date >= new Date());
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const upcoming = events.filter(event => event.date >= today);
 
   return (
     <section className="schedule-panel">
       <div className="schedule-heading">
-        <h2>Interview calendar</h2>
+        <h2>Your Calendar</h2>
         <div className="schedule-controls">
           <button onClick={() => moveMonth(-1)} aria-label="Previous month">←</button>
           <strong>{month.toLocaleDateString("en-US", {
@@ -53,11 +55,11 @@ export default function Schedule({ applications, onEdit }) {
       </div>
 
       <div className="schedule-grid">
-        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => (
           <div className="weekday" key={day}>{day}</div>
         ))}
 
-        {Array.from({ length: month.getDay() }, (_, i) => (
+        {Array.from({ length: (month.getDay() + 6) % 7 }, (_, i) => (
           <div className="calendar-day blank" key={"blank" + i} />
         ))}
 
@@ -67,7 +69,7 @@ export default function Schedule({ applications, onEdit }) {
           ));
 
           return (
-            <div className="calendar-day" key={key}>
+            <div className={"calendar-day" + (key === dateKey(new Date()) ? " is-today" : "")} key={key}>
               <span>{i + 1}</span>
               {events.filter(event => dateKey(event.date) === key)
                 .map(event => (
@@ -84,8 +86,8 @@ export default function Schedule({ applications, onEdit }) {
         })}
       </div>
 
-      <h3>Upcoming reminders</h3>
-      {upcoming.length === 0 && <p>No upcoming events scheduled.</p>}
+      <h3>Upcoming Reminders</h3>
+      {upcoming.length === 0 && <p>No Upcoming Events Scheduled. Add Interview Or Follow-Up Dates To Your Applications To See Them Here</p>}
       {upcoming.map(event => (
         <button
           className="reminder-row"

@@ -65,3 +65,78 @@
   .calendar-day, .weekday { padding: 3px; }
   .calendar-day { min-height: 55px; }
 }
+
+.schedule-panel {
+  min-width: 0;
+  padding: 20px;
+  border-color: #e4def2;
+  border-radius: 16px;
+  background: #ffffffef;
+  box-shadow: 0 12px 30px #3827520a;
+}
+.schedule-heading { margin-bottom: 16px; }
+.schedule-heading h2 { margin: 0; color: #241d38; font-size: 20px; letter-spacing: -.03em; }
+.schedule-controls { gap: 9px; }
+.schedule-controls strong { color: #322a49; font-size: 15px; }
+.schedule-controls button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #f0edff;
+  color: #5140c7;
+  font-size: 19px;
+  font-weight: 700;
+}
+.schedule-controls button:hover { background: #e6e0ff; }
+.schedule-grid {
+  gap: 4px;
+  overflow: visible;
+  border: 0;
+}
+.weekday, .calendar-day {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  padding: 7px 4px;
+  background: transparent;
+}
+.weekday { color: #716a80; font-size: 11px; font-weight: 750; }
+.calendar-day { position: relative; min-height: 58px; align-items: flex-start; color: #383247; font-size: 12px; }
+.calendar-day:not(.blank):hover { background: #f7f5fc; }
+.calendar-day.blank { min-height: 58px; background: transparent; }
+.calendar-day.is-today { background: #f0edff; color: #3d2caa; font-weight: 800; }
+.calendar-day.is-today > span { display: grid; width: 26px; height: 26px; margin-top: -3px; place-items: center; border-radius: 9px; background: #5e4cdb; color: white; }
+.calendar-event {
+  align-self: end;
+  max-width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #eeeaff;
+  color: #4434aa;
+  text-align: left;
+}
+.calendar-event.follow { background: #e8f6ef; color: #176943; }
+.schedule-panel > h3 { margin: 18px 0 8px; color: #332b49; font-size: 14px; }
+.schedule-panel > p { color: #5d5870; font-size: 13px; line-height: 1.6; }
+.schedule-panel .reminder-row {
+  padding: 11px 13px;
+  border: 1px solid #ebe6f3;
+  border-radius: 10px;
+  background: #fbfaff;
+  color: #383247;
+  font: inherit;
+  font-size: 12px;
+}
+.schedule-panel .reminder-row:hover { border-color: #d2caed; background: #f7f4ff; }
+.schedule-panel .reminder-row time { color: #625c71; }
+@media (max-width: 700px) {
+  .schedule-panel { padding: 15px; }
+  .schedule-grid { gap: 2px; }
+  .calendar-day { min-height: 48px; }
+  .calendar-day.blank { min-height: 48px; }
+  .calendar-event { font-size: 8px; }
+}

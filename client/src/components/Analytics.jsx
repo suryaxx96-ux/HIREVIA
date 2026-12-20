@@ -17,12 +17,14 @@ export default function Analytics({ applications }) {
 
   return (
     <section className="analytics-panel">
-      <h2>Application analytics</h2>
-      <p>Current status of your tracked applications.</p>
+      <div className="analytics-heading">
+        <div><span className="analytics-kicker">YOUR SEARCH DATA</span><h2>Application Analytics</h2></div>
+        <p>See How Your Tracked Applications Are Distributed By Status</p>
+      </div>
 
       <div className="analytics-summary">
-        <strong>{offerRate}%</strong>
-        <span>Offer rate across {total} applications</span>
+        <div><span>Tracked Applications</span><strong>{total}</strong></div>
+        <div><span>Offer Rate</span><strong>{offerRate}%</strong></div>
       </div>
 
       {statuses.map(status => {
@@ -36,7 +38,8 @@ export default function Analytics({ applications }) {
               <span>{status}</span>
               <strong>{counts[status]} ({percentage}%)</strong>
             </div>
-            <div className="analytics-track">
+            <div className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>
               <div
                 className={"analytics-fill " + status.toLowerCase()}
                 style={{ width: percentage + "%" }}

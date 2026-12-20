@@ -248,7 +248,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
 
       <div className="dash-main">
       <header className="dash-header">
-        <div className="dash-header-context"><span>HIREVIA WORKSPACE</span><strong>{user.name}</strong></div>
+        <div className="dash-header-context"><span>YOUR WORKSPACE</span><strong>{user.name}</strong></div>
         <div className="dash-account-actions">
           {!user.googleConnected && <GoogleSignIn purpose="link" hideWhenUnavailable
             onSuccess={data => onGoogleLinked(data.user)} />}
@@ -260,7 +260,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         <div className="dash-title">
           <div>
             <h1>Your Career Dashboard</h1>
-            <p>Welcome Back, {user.name}. Here’s A Clear View Of Your Search</p>
+              <p>Welcome Back, {user.name}. Here’s A Snapshot Of Your Job Search</p>
           </div>
           <button onClick={addNew}>+ Add Application</button>
         </div>
@@ -279,14 +279,24 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             <Schedule applications={applications} onEdit={edit} />
             <section className="dash-getting-started">
               <div className="dash-getting-heading">
-                <div><span className="dash-kicker">A STEADY PLACE FOR YOUR SEARCH</span><h2>Make Your Next Step Easier To Find</h2></div>
-                <button type="button" onClick={addNew}>Add Application</button>
+                <div><span className="dash-kicker">RECENT ACTIVITY</span><h2>Your Search At A Glance</h2></div>
+                <button type="button" onClick={() => setPage("Applications")}>View Applications</button>
               </div>
-              <p>Keep each opportunity, important date, and preparation detail close as your search moves forward</p>
-              <div className="dash-start-actions">
-                <button type="button" onClick={addNew}><span>01</span><strong>Save An Application</strong><small>Keep the company, role, and notes together</small><i aria-hidden="true">→</i></button>
-                <button type="button" onClick={() => setPage("Calendar")}><span>02</span><strong>Review Your Calendar</strong><small>See interviews and follow-ups in one view</small><i aria-hidden="true">→</i></button>
-                <button type="button" onClick={() => setPage("Resumes")}><span>03</span><strong>Prepare Your Resumes</strong><small>Keep resume versions ready for each role</small><i aria-hidden="true">→</i></button>
+              <p>See the roles you’re tracking and their latest status, all in one place</p>
+              <div className="dash-recent-applications">
+                {applications.length === 0 ? (
+                  <div className="dash-empty-state">
+                    <span aria-hidden="true">✦</span>
+                    <strong>No Applications Yet</strong>
+                    <p>Your recent roles will appear here after you add an application</p>
+                  </div>
+                ) : applications.slice(0, 4).map(item => (
+                  <button className="dash-recent-row" key={item._id} type="button" onClick={() => edit(item)}>
+                    <span className="dash-company-mark" aria-hidden="true">{(item.company || "H").trim().charAt(0).toUpperCase()}</span>
+                    <span className="dash-recent-copy"><strong>{item.company}</strong><small>{item.role}</small></span>
+                    <span className={`dash-recent-status status-${(item.status || "saved").toLowerCase()}`}>{item.status}</span>
+                  </button>
+                ))}
               </div>
             </section>
           </div>

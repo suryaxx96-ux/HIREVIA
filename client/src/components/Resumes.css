@@ -43,3 +43,79 @@
 }
 
 .resume-actions .delete-button { background: #b42318; }
+
+.resumes-panel {
+  margin: 0;
+  padding: 26px;
+  border-color: #e4def2;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #fbfaff);
+  box-shadow: 0 12px 32px #3827520c;
+}
+.resumes-heading { padding-bottom: 17px; border-bottom: 1px solid #eeeaf5; }
+.resumes-heading h2 { color: #241d38; font-size: 23px; letter-spacing: -.035em; }
+.resumes-heading p { margin-bottom: 0; color: #5d5870; font-size: 13px; line-height: 1.6; }
+.resumes-heading > button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6654e9, #4938c9);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 7px 17px #4c3acb22;
+}
+.resume-form {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 20px;
+  border-color: #e4def2;
+  border-radius: 13px;
+  background: #f9f7fe;
+}
+.resume-form > label { display: grid; gap: 7px; color: #3d374f; font-size: 13px; font-weight: 700; }
+.resume-form-hint { color: #6a6477; font-size: 12px; font-weight: 400; line-height: 1.55; }
+.resume-form input, .resume-form textarea {
+  border-color: #dcd5eb;
+  border-radius: 9px;
+  background: #fff;
+  color: #29233c;
+}
+.resume-form input { min-height: 43px; }
+.resume-form textarea { min-height: 240px; line-height: 1.65; }
+.resume-form textarea::placeholder { color: #8a8497; }
+.resume-outline-button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4d3bbc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resume-row { margin-top: 10px; padding: 15px; border: 1px solid #ebe6f3; border-radius: 11px; background: #fff; }
+.resume-row h3 { color: #302a42; font-size: 15px; }
+.resume-row small { color: #676174; }
+.resume-actions button:not(.delete-button) {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #5140d2;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+}
+.resume-actions button[type="button"]:not(.delete-button) { border: 1px solid #ded7ef; background: #f6f4fc; color: #4939b5; }
+@media (max-width: 640px) {
+  .resumes-panel { padding: 18px; }
+  .resume-form { padding: 14px; }
+  .resume-form textarea { min-height: 200px; }
+}

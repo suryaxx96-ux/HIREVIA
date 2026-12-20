@@ -79,3 +79,58 @@
 .followup-actions button {
   font-size: 13px;
 }
+
+.workspace-tools { display: grid; gap: 18px; }
+.workspace-reminders {
+  margin: 0;
+  border-color: #e4def2;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fff, #fbfaff);
+  box-shadow: 0 12px 30px #3827520a;
+}
+.workspace-reminders h2, .applications-panel h2 { color: #241d38; letter-spacing: -.03em; }
+.workspace-reminders > p { max-width: 65ch; margin-bottom: 0; color: #5d5870; line-height: 1.65; }
+.followup-card {
+  border-color: #e5def2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 15px #38275208;
+}
+.followup-card p { color: #5d5870; }
+.applications-panel {
+  min-width: 0;
+  border-color: #e4def2;
+  border-radius: 16px;
+  background: #ffffffed;
+  box-shadow: 0 12px 30px #3827520a;
+}
+.workspace-heading { padding-bottom: 15px; border-bottom: 1px solid #eeeaf5; }
+.workspace-heading h2 { font-size: 22px; }
+.workspace-heading > button { border: 1px solid #dcd5f0; border-radius: 9px; background: #f7f5fd; color: #44359e; font: inherit; font-size: 13px; font-weight: 700; }
+.workspace-view-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #e7e1f1; border-radius: 10px; background: #f7f5fb; }
+.workspace-view-toggle button { border: 0; border-radius: 7px; background: transparent; color: #5c566d; font: inherit; font-size: 13px; font-weight: 650; }
+.workspace-view-toggle button[aria-pressed="true"] { background: #fff; color: #3d2eaa; box-shadow: 0 2px 7px #30245112; }
+.workspace-filters { gap: 12px; margin: 16px 0; }
+.workspace-filters label { color: #49435b; font-size: 12px; font-weight: 700; }
+.workspace-filters input, .workspace-filters select { min-height: 42px; border-color: #ded8ea; border-radius: 9px; }
+.applications-panel > p { color: #625c71; font-size: 12px; }
+.application-row {
+  min-width: 0;
+  margin-top: 9px;
+  padding: 13px;
+  border: 1px solid #eeeaf4;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.application-row:hover { border-color: #d4cbed; box-shadow: 0 6px 16px #3827520a; }
+.application-row > div { min-width: 120px; }
+.application-row h3 { color: #29233a; font-size: 14px; }
+.application-row p { font-size: 12px; }
+.application-row select { width: min(190px, 30%); min-height: 39px; }
+.application-row > button { min-height: 38px; border: 1px solid #ded7ef; border-radius: 8px; background: #f6f4fc; color: #4939b5; font: inherit; font-size: 12px; font-weight: 700; }
+.application-row > button:hover { background: #eeebfa; }
+@media (max-width: 700px) {
+  .workspace-reminders, .applications-panel { padding: 17px; }
+  .application-row select { width: 100%; }
+}

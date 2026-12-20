@@ -120,7 +120,7 @@ export default function SecuritySettings({ onLogout }) {
       <div className="security-panel-heading">
         <div>
           <h2 id="security-title">Two-Factor Authentication</h2>
-          <p>Add a code from an authenticator app when you sign in.</p>
+          <p>Use A Code From Your Authenticator App To Add Another Layer Of Sign-In Protection</p>
         </div>
         <span className={`security-status${enabled ? " is-enabled" : ""}`}>{enabled ? "Enabled" : "Off"}</span>
       </div>
@@ -129,9 +129,9 @@ export default function SecuritySettings({ onLogout }) {
       {notice && <p className="security-notice" role="status">{notice}</p>}
 
       {!enabled && !secret && <>
-        <p>Use an authenticator app to generate a fresh code each time you sign in. You’ll also receive one-time backup codes.</p>
+        <p>Set Up An Authenticator App For Sign-In Codes, Then Save Your One-Time Backup Codes Somewhere Safe</p>
         <button type="button" className="security-primary" onClick={startSetup} disabled={working}>
-          {working ? "Preparing…" : "Set up two-factor authentication"}
+            {working ? "Preparing…" : "Set Up Two-Factor Authentication"}
         </button>
       </>}
 

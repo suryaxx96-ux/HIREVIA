@@ -98,9 +98,9 @@ export default function ApplicationWorkspace({
   return (
     <div className="workspace-tools">
       <section className="workspace-reminders">
-        <h2>Follow-up priorities</h2>
+        <h2>Follow-Up Priorities</h2>
         {reminders.length === 0 ? (
-          <p>No overdue or upcoming follow-ups in the next 7 days.</p>
+          <p>You’re All Caught Up. No Follow-Ups Are Due In The Next Seven Days</p>
         ) : reminders.map(item => (
           <FollowUpActions
   key={item._id}
@@ -150,11 +150,11 @@ export default function ApplicationWorkspace({
           </label>
         </div>
 
-        <p>{visible.length} of {applications.length} applications</p>
+        <p>{visible.length} Of {applications.length} Applications</p>
         {notice && <p role="status">{notice}</p>}
         {error && <p role="alert" className="dash-error">{error}</p>}
         {loading && <p>Loading applications...</p>}
-        {!loading && !visible.length && <p>No matching applications.</p>}
+        {!loading && !visible.length && <p>No Applications Match These Filters</p>}
 
         {view === "board" ? (
           <ApplicationPipeline applications={visible} pending={pending}

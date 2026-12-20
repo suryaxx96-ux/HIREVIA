@@ -62,6 +62,11 @@ export default function Resumes() {
     setShowForm(true);
   }
 
+  function insertOutline() {
+    if (content.trim()) return;
+    setContent("Professional Summary\n\nExperience\n\nEducation\n\nSkills\n\nProjects And Certifications");
+  }
+
   function edit(resume) {
     setEditing(resume._id);
     setTitle(resume.title);
@@ -116,23 +121,23 @@ export default function Resumes() {
     <section className="resumes-panel">
       <div className="resumes-heading">
         <div>
-          <h2>Resume versions</h2>
-          <p>Manage resume text for different job applications.</p>
+          <h2>Resume Versions</h2>
+          <p>Keep tailored versions of your experience ready for the roles you’re pursuing</p>
         </div>
-        <button onClick={createNew}>+ New resume</button>
+        <button onClick={createNew}>+ New Resume</button>
       </div>
 
       {error && <p role="alert" className="dash-error">{error}</p>}
       {loading && <p>Loading resumes...</p>}
 
       {!loading && resumes.length === 0 && !showForm && (
-        <p>No resume versions yet. Create your first one.</p>
+        <p>No Resume Versions Yet. Create One To Keep Your Experience Ready For An Application</p>
       )}
 
       {showForm && (
         <form className="resume-form" onSubmit={save}>
           <label>
-            Version title
+            Version Name
             <input value={title}
               onChange={e => setTitle(e.target.value)}
               disabled={Boolean(editing)}
@@ -140,14 +145,18 @@ export default function Resumes() {
           </label>
 
           <label>
-            Resume content
+            Resume Content
+            <span className="resume-form-hint">Add The Sections That Fit Your Experience, Such As A Summary, Work History, Education, Or Skills</span>
             <textarea value={content}
               onChange={e => setContent(e.target.value)}
-              rows={12} maxLength={30000} required />
+              rows={12} maxLength={30000} required
+              placeholder="Write Or Paste Your Resume Here" />
           </label>
 
+          {!content.trim() && <button className="resume-outline-button" type="button" onClick={insertOutline}>Insert A Suggested Outline</button>}
+
           <div className="resume-actions">
-            <button disabled={saving}>Save resume</button>
+            <button disabled={saving}>Save Resume</button>
             <button type="button" disabled={saving}
               onClick={() => setShowForm(false)}>Cancel</button>
           </div>
