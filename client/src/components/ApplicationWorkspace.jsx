@@ -185,6 +185,11 @@ export default function ApplicationWorkspace({
   });
   const rowsToImport = importRows?.filter((_, index) => !skipDuplicates || !duplicateImportIndexes.has(index)) || [];
   const soon = now + 7 * 86400000;
+  const dueFollowUpCount = applications.filter(item => {
+    const followTime = item.followUpAt ? new Date(item.followUpAt).getTime() : NaN;
+    return !item.followUpCompletedAt && !["Offer", "Rejected"].includes(item.status) &&
+      Number.isFinite(followTime) && followTime <= soon;
+  }).length;
 
   const visible = applications.filter(item => {
     const matchesText = [item.company, item.role, item.resumeVersion]
@@ -194,7 +199,7 @@ export default function ApplicationWorkspace({
     const followTime = item.followUpAt ? new Date(item.followUpAt).getTime() : NaN;
     const matchesDate = dateFilter === "All" ||
       (dateFilter === "Interviews" && Number.isFinite(interviewTime) && interviewTime >= now) ||
-      (dateFilter === "Follow-Ups" && !item.followUpCompletedAt && Number.isFinite(followTime) && followTime <= soon);
+      (dateFilter === "Follow-Ups" && !item.followUpCompletedAt && !["Offer", "Rejected"].includes(item.status) && Number.isFinite(followTime) && followTime <= soon);
     const createdTime = new Date(item.createdAt || item.appliedAt || 0).getTime();
     const matchesAddedWeek = !addedWeek || (Number.isFinite(createdTime) && createdTime >= new Date(addedWeek.start).getTime() && createdTime < new Date(addedWeek.end).getTime());
     return matchesText && matchesStatus && matchesDate && matchesAddedWeek;
@@ -388,8 +393,8 @@ export default function ApplicationWorkspace({
         <div className="application-date-filters" role="group" aria-label="Filter by scheduled date">
           {["All", "Interviews", "Follow-Ups"].map(option => <button type="button" key={option}
             aria-pressed={dateFilter === option} onClick={() => setDateFilter(option)}>
-            {option}{option === "Interviews" ? ` · ${applications.filter(item => item.interviewAt && new Date(item.interviewAt).getTime() >= now).length}` : ""}
-            {option === "Follow-Ups" ? ` · ${applications.filter(item => item.followUpAt && !item.followUpCompletedAt && new Date(item.followUpAt).getTime() <= soon).length}` : ""}
+            {option === "Follow-Ups" ? "Due Follow-Ups" : option}{option === "Interviews" ? ` · ${applications.filter(item => item.interviewAt && new Date(item.interviewAt).getTime() >= now).length}` : ""}
+            {option === "Follow-Ups" ? ` · ${dueFollowUpCount}` : ""}
           </button>)}
         </div>
 
