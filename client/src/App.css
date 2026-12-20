@@ -3023,3 +3023,65 @@ button:disabled { opacity: .65; cursor: wait; }
   .site-work-card-wide { min-height: 0; }
   .site-work-card-copy p { max-width: 45ch; }
 }
+
+/* Final interface polish: calm reading rhythm, clear navigation, and steady contrast. */
+.site-home {
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+  background-color: #fbfaff;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, #ddd5ff55, transparent 30%),
+    radial-gradient(ellipse at 90% 20%, #d8f5f033, transparent 28%),
+    radial-gradient(#6251ad12 .55px, transparent .8px);
+  background-size: auto, auto, 10px 10px;
+}
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #fbfaffeb;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 5px 22px #2d235008;
+}
+.site-home :is(#why-hirevia, #workspace, #method) { scroll-margin-top: 92px; }
+.site-home .site-eyebrow { line-height: 1.45; }
+.site-home :is(.site-hero-copy > p, .site-why-copy p, .site-section-heading-left p,
+  .site-work-card-copy p, .site-method-grid p, .site-faq-list details p) {
+  font-size: 15px;
+  line-height: 1.72;
+}
+.site-home .site-work-card-copy h3 { font-weight: 650; }
+.site-home :is(.site-method-grid h3, .site-faq-list summary) { font-weight: 650; }
+.site-work-card {
+  border-radius: 12px;
+  box-shadow: 0 15px 35px #38275210, inset 0 1px 0 #fff;
+}
+.site-work-card::before {
+  position: absolute;
+  top: 0;
+  left: 27px;
+  width: 48px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #6552e4, #9c8cf4);
+  content: "";
+}
+.site-work-card-calendar::before { background: linear-gradient(90deg, #4ba995, #a5e2d1); }
+.site-work-card-prep::before { background: linear-gradient(90deg, #7a6ad8, #c2b7ff); }
+.site-work-card-skills::before { background: linear-gradient(90deg, #6b8e8a, #a7d7c8); }
+.site-method-grid article { min-height: 170px; }
+.site-faq-list details { transition: border-color .18s ease; }
+.site-faq-list details[open] summary { color: #4a39c8; }
+@media (max-width: 700px) {
+  .site-nav { backdrop-filter: blur(12px); }
+  .site-home :is(.site-hero-copy > p, .site-why-copy p, .site-section-heading-left p,
+    .site-work-card-copy p, .site-method-grid p, .site-faq-list details p) { font-size: 14px; }
+  .site-work-card::before { left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-home { scroll-behavior: auto; }
+  .site-faq-list details { transition: none; }
+}
