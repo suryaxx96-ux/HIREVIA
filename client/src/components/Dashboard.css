@@ -751,3 +751,13 @@ select:focus-visible, textarea:focus-visible {
   .security-controls .security-panel-heading { margin: -18px -14px 18px; padding: 18px 14px 14px; }
   .security-overview { padding: 18px 14px; }
 }
+.security-session-health { display: flex; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid #d7e9df; border-radius: 10px; background: #f3faf6; }
+.security-session-health > span { display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: #dff2e7; color: #19714d; font-size: 12px; font-weight: 850; }
+.security-session-health > div { display: grid; gap: 4px; }
+.security-session-health strong { color: #24583f; font-size: 11px; }
+.security-session-health small { color: #557363; font-size: 10px; line-height: 1.4; }
+.security-session-health.needs-refresh { border-color: #f0e2c2; background: #fffaf0; }
+.security-session-health.needs-refresh > span { background: #fff0c9; color: #86611a; }
+.security-session-health.needs-refresh strong { color: #745315; }
+.security-session-health.needs-refresh small { color: #786844; }
+.security-latest-session { background: #fff; }

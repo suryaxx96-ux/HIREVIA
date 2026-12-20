@@ -115,6 +115,11 @@ export default function SecuritySettings({ onLogout }) {
 
   if (loading) return <section className="security-panel" role="status">Loading security settings…</section>;
 
+  const latestSession = [...sessions].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+  const latestSignIn = latestSession?.createdAt
+    ? new Date(latestSession.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+    : "No Recent Sign-In Recorded";
+
   return (
     <section className="security-panel" aria-labelledby="security-title">
       <div className="security-layout">
@@ -209,11 +214,20 @@ export default function SecuritySettings({ onLogout }) {
           </div>
           <div className="security-overview-card">
             <span className="security-overview-icon">⌁</span>
-            <div><strong>Active Devices</strong><small>Review Where Your Account Is Signed In</small></div>
-            <span className="security-mini-count">{sessions.length}</span>
+            <div><strong>Active Devices</strong><small>{sessionsLoading ? "Checking Signed-In Devices" : `${sessions.length} ${sessions.length === 1 ? "Device" : "Devices"} Currently Listed`}</small></div>
+            <span className="security-mini-count">{sessionsLoading ? "…" : sessions.length}</span>
           </div>
-          <div className="security-overview-tip"><strong>A Good Next Step</strong>
-            <p>Turn On Two-Factor Authentication And Keep Your Backup Codes Somewhere Private</p></div>
+          <div className="security-overview-card security-latest-session">
+            <span className="security-overview-icon">◷</span>
+            <div><strong>Most Recent Sign-In</strong><small>{latestSignIn}</small></div>
+          </div>
+          <div className={`security-session-health${currentSessionTracked ? " healthy" : " needs-refresh"}`}>
+            <span aria-hidden="true">{currentSessionTracked ? "✓" : "!"}</span>
+            <div><strong>{currentSessionTracked ? "This Session Is Tracked" : "Refresh This Session"}</strong>
+              <small>{currentSessionTracked ? "You Can Review This Device In Active Sessions" : "Sign Out Other Devices To Refresh Session Tracking"}</small></div>
+          </div>
+          <div className="security-overview-tip"><strong>{enabled ? "Keep Your Account Protected" : secret ? "Finish Your Security Setup" : "Recommended Next Step"}</strong>
+            <p>{enabled ? "Keep Your Backup Codes Somewhere Private In Case You Lose Access To Your Authenticator" : secret ? "Verify The Code From Your Authenticator App To Complete Setup" : "Turn On Two-Factor Authentication To Add A Second Sign-In Check"}</p></div>
         </aside>
       </div>
     </section>
