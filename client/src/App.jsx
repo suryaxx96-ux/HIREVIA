@@ -61,8 +61,8 @@ function PublicHome({ onLogin, onRegister }) {
         <div className="site-hero-copy">
           <span className="site-eyebrow"><i /> YOUR JOB SEARCH, ALL IN ONE PLACE</span>
           <h1 id="site-hero-title">Keep your job search <em>on track</em></h1>
-          <p>Bring job details, application updates, interview dates, follow-ups, notes, and resume versions together, so your progress is easy to see</p>
-          <div className="site-hero-note"><span aria-hidden="true">✦</span> See what’s coming up and where each application stands</div>
+          <p>Keep job details, application progress, interview dates, follow-ups, notes, and resume versions together, so you can focus on your next move</p>
+          <div className="site-hero-note"><span aria-hidden="true">✦</span> Know what’s coming up and where each application stands</div>
         </div>
 
         <div className="landing-art" aria-hidden="true">
@@ -92,18 +92,18 @@ function PublicHome({ onLogin, onRegister }) {
           <CareerMascot pose="reviewing" />
         </div>
         <div className="site-why-copy">
-          <span className="site-eyebrow">A CLEAR VIEW OF YOUR PROGRESS</span>
-          <h2 id="site-why-title">Know where each application stands</h2>
-          <p>Check application status, upcoming interviews, follow-ups, and notes in one place, so you can see what needs your attention next</p>
+          <span className="site-eyebrow">A CLEAR VIEW OF YOUR SEARCH</span>
+          <h2 id="site-why-title">A clear view of every application</h2>
+          <p>See each application’s status, upcoming interviews, follow-ups, and notes together, so you know what needs attention next</p>
           <a href="#workspace" className="site-text-link">Explore your workspace <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section className="site-workspace" id="workspace" aria-labelledby="site-workspace-title">
         <div className="site-section-heading site-section-heading-left">
-          <span className="site-eyebrow">YOUR SEARCH, MADE EASIER TO MANAGE</span>
-          <h2 id="site-workspace-title">Everything for your job search, all in one place</h2>
-          <p>Keep role details, status updates, dates, notes, and preparation materials together as your search moves forward</p>
+          <span className="site-eyebrow">YOUR SEARCH, IN ONE PLACE</span>
+          <h2 id="site-workspace-title">Everything you need for your job search</h2>
+          <p>Keep role details, application progress, key dates, notes, and preparation together as your search moves forward</p>
         </div>
         <div className="site-work-grid">
           <article className="site-work-card site-work-card-wide">
@@ -129,17 +129,17 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-method" id="method" aria-labelledby="site-method-title">
         <div className="site-method-heading">
-          <div><span className="site-eyebrow">HOW HIREVIA WORKS</span><h2 id="site-method-title">Three simple steps to stay organized</h2></div>
+          <div><span className="site-eyebrow">HOW HIREVIA WORKS</span><h2 id="site-method-title">Three steps to keep your search organized</h2></div>
         </div>
         <div className="site-method-grid">
-          <article><span>01</span><h3>Add a role</h3><p>Save the company, job details, and notes you want to remember</p></article>
-          <article><span>02</span><h3>Track your progress</h3><p>Update the application status and add interview or follow-up dates</p></article>
-          <article><span>03</span><h3>Get ready for what’s next</h3><p>Manage resume versions, compare skills, and review your progress</p></article>
+          <article><span>01</span><h3>Save a role</h3><p>Add the company, job details, and notes you’ll want later</p></article>
+          <article><span>02</span><h3>Track your progress</h3><p>Update the status and add dates for interviews or follow-ups</p></article>
+          <article><span>03</span><h3>Prepare for what’s next</h3><p>Manage resume versions, compare skills, and review your progress</p></article>
         </div>
       </section>
 
       <section className="site-faq" aria-labelledby="site-faq-title">
-        <div className="site-faq-intro"><span className="site-eyebrow">ACCOUNT AND WORKSPACE</span><h2 id="site-faq-title">Common questions about using HIREVIA</h2></div>
+        <div className="site-faq-intro"><span className="site-eyebrow">ACCOUNT AND WORKSPACE</span><h2 id="site-faq-title">Answers to common questions</h2></div>
         <div className="site-faq-list">
           <details><summary>Can I sign in with Google?</summary><p>Yes, choose Google on the sign-in page, or link your account later from settings</p></details>
           <details><summary>What if I forget my password?</summary><p>Use “Forgot password?” to get a reset link by email</p></details>
@@ -157,7 +157,7 @@ function PublicHome({ onLogin, onRegister }) {
         <div className="site-footer-main">
           <div className="site-footer-brand">
             <a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-favicon.svg" alt="" /><span>HIREVIA</span></a>
-            <p>Applications, key dates, notes, and preparation in one place</p>
+            <p>Applications, key dates, notes, and preparation in one organized workspace</p>
           </div>
           <div className="site-footer-column"><h3>Workspace</h3><a href="#workspace">Applications</a><a href="#workspace">Calendar</a><a href="#workspace">Resumes &amp; prep</a><a href="#workspace">Progress</a></div>
           <div className="site-footer-column"><h3>Your search</h3><a href="#method">How it works</a><a href="#why-hirevia">Why HIREVIA</a><a href="#workspace">Features</a></div>
