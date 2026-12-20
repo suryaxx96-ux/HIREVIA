@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import "./Schedule.css";
 
 function dateKey(date) {
@@ -15,6 +15,12 @@ function escapeIcs(value) {
 
 function icsDate(value) {
   return new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function storedNotificationPreference() {
+  if (typeof window === "undefined") return false;
+  try { return window.localStorage.getItem("hirevia_browser_reminders") === "on"; }
+  catch { return false; }
 }
 
 function foldIcsLine(value) {
@@ -40,6 +46,11 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
   const [pendingFollowUp, setPendingFollowUp] = useState("");
   const [actionNotice, setActionNotice] = useState("");
   const [exportNotice, setExportNotice] = useState("");
+  const [notificationPermission, setNotificationPermission] = useState(() =>
+    typeof window !== "undefined" && "Notification" in window ? window.Notification.permission : "unsupported"
+  );
+  const [notificationsEnabled, setNotificationsEnabled] = useState(storedNotificationPreference);
+  const [notificationMessage, setNotificationMessage] = useState("");
   const [month, setMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -118,6 +129,79 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
   const overdueFollowUps = events.filter(event => event.type === "Follow-up" && event.date < today &&
     !["Offer", "Rejected"].includes(event.item.status));
 
+  async function setBrowserReminders() {
+    setNotificationMessage("");
+    if (notificationPermission === "unsupported") {
+      setNotificationMessage("This browser does not support notifications.");
+      return;
+    }
+    if (notificationsEnabled) {
+      try { window.localStorage.removeItem("hirevia_browser_reminders"); }
+      catch { setNotificationMessage("Could Not Update Browser Reminder Settings."); return; }
+      setNotificationsEnabled(false);
+      setNotificationMessage("Browser reminders are off.");
+      return;
+    }
+
+    let permission = notificationPermission;
+    if (permission === "default") {
+      permission = await window.Notification.requestPermission();
+      setNotificationPermission(permission);
+    }
+    if (permission !== "granted") {
+      setNotificationMessage("Notifications are blocked for HIREVIA in your browser settings.");
+      return;
+    }
+    try { window.localStorage.setItem("hirevia_browser_reminders", "on"); }
+    catch { setNotificationMessage("Could Not Save Browser Reminder Settings."); return; }
+    setNotificationsEnabled(true);
+    setNotificationMessage("Browser reminders are on while HIREVIA is open.");
+  }
+
+  useEffect(() => {
+    if (!notificationsEnabled || notificationPermission !== "granted") return undefined;
+
+    function notifyDueEvents() {
+      const now = Date.now();
+      const oneDay = 24 * 60 * 60 * 1000;
+      const due = applications.flatMap(item => [
+        { type: "Interview", value: item.interviewAt, item },
+        { type: "Follow-up", value: item.followUpAt, completed: item.followUpCompletedAt, status: item.status, item }
+      ]).filter(event => {
+        if (!event.value) return false;
+        const time = new Date(event.value).getTime();
+        if (!Number.isFinite(time)) return false;
+        if (event.type === "Interview") return time >= now && time <= now + oneDay;
+        return !event.completed && !["Offer", "Rejected"].includes(event.status) && time <= now + oneDay;
+      }).map(event => ({ ...event, key: `${event.item._id}-${event.type}-${event.value}` }));
+
+      let notified = [];
+      try { notified = JSON.parse(window.localStorage.getItem("hirevia_notified_events") || "[]"); }
+      catch { notified = []; }
+      const fresh = due.filter(event => !notified.includes(event.key));
+      if (!fresh.length) return;
+
+      const lines = fresh.slice(0, 3).map(event =>
+        `${event.type}: ${event.item.company} · ${new Date(event.value).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })}`
+      );
+      if (fresh.length > 3) lines.push(`And ${fresh.length - 3} more`);
+      try {
+        const notice = new window.Notification("HIREVIA · Upcoming Reminders", {
+          body: lines.join("\n"),
+          tag: "hirevia-upcoming-reminders"
+        });
+        notice.onclick = () => { window.focus(); notice.close(); };
+        window.localStorage.setItem("hirevia_notified_events", JSON.stringify([...notified, ...fresh.map(event => event.key)].slice(-100)));
+      } catch {
+        setNotificationMessage("HIREVIA could not show a browser notification.");
+      }
+    }
+
+    notifyDueEvents();
+    const timer = window.setInterval(notifyDueEvents, 60000);
+    return () => window.clearInterval(timer);
+  }, [applications, notificationPermission, notificationsEnabled]);
+
   async function updateFollowUp(item, changes) {
     setPendingFollowUp(item._id);
     setActionNotice("");
@@ -145,6 +229,13 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
         </div>
       </div>
 
+      <div className="schedule-notification-settings">
+        <span>Browser Alerts <small>For Interviews And Follow-Ups Due Within 24 Hours. Works While HIREVIA Is Open.</small></span>
+        <button type="button" onClick={setBrowserReminders} aria-pressed={notificationsEnabled}>
+          {notificationPermission === "unsupported" ? "Not Supported" : notificationPermission === "denied" && !notificationsEnabled ? "Alerts Blocked" : notificationsEnabled ? "Turn Off Alerts" : "Enable Alerts"}
+        </button>
+      </div>
+      {notificationMessage && <p className="schedule-export-notice" role="status">{notificationMessage}</p>}
       {exportNotice && <p className="schedule-export-notice" role="status">{exportNotice}</p>}
       <div className="schedule-grid">
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => (
