@@ -9,9 +9,37 @@ function dateKey(date) {
   ].join("-");
 }
 
+function escapeIcs(value) {
+  return String(value || "").replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+}
+
+function icsDate(value) {
+  return new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function foldIcsLine(value) {
+  const lines = [];
+  let line = "";
+  let bytes = 0;
+  for (const character of value) {
+    const size = new TextEncoder().encode(character).length;
+    if (bytes + size > 75) {
+      lines.push(line);
+      line = " " + character;
+      bytes = 1 + size;
+    } else {
+      line += character;
+      bytes += size;
+    }
+  }
+  lines.push(line);
+  return lines.join("\r\n");
+}
+
 export default function Schedule({ applications, onEdit, onReminderChange }) {
   const [pendingFollowUp, setPendingFollowUp] = useState("");
   const [actionNotice, setActionNotice] = useState("");
+  const [exportNotice, setExportNotice] = useState("");
   const [month, setMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -45,6 +73,48 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
   const upcoming = events.filter(event => event.date >= today);
   const selected = new Date(selectedDate + "T00:00:00");
   const selectedEvents = events.filter(event => dateKey(event.date) === selectedDate);
+  const monthEvents = events.filter(event =>
+    event.date.getFullYear() === month.getFullYear() && event.date.getMonth() === month.getMonth()
+  );
+
+  function exportMonth() {
+    if (!monthEvents.length) {
+      setExportNotice("No interviews or open follow-ups are scheduled this month.");
+      return;
+    }
+
+    const stamp = icsDate(new Date());
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HIREVIA//Calendar Export//EN",
+      "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      `X-WR-CALNAME:HIREVIA ${month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}`
+    ];
+    for (const event of monthEvents) {
+      const start = new Date(event.date);
+      const end = new Date(start.getTime() + 30 * 60000);
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:hirevia-${event.item._id}-${event.type.toLowerCase().replace(/[^a-z]/g, "")}-${dateKey(start)}@hirevia.app`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${icsDate(start)}`,
+        `DTEND:${icsDate(end)}`,
+        `SUMMARY:${escapeIcs(`${event.type}: ${event.item.company}`)}`,
+        `DESCRIPTION:${escapeIcs(`${event.item.role || "Job opportunity"} · HIREVIA`)}`,
+        "END:VEVENT"
+      );
+    }
+    lines.push("END:VCALENDAR");
+    const content = lines.map(foldIcsLine).join("\r\n") + "\r\n";
+    const url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `hirevia-calendar-${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setExportNotice(`${monthEvents.length} Calendar ${monthEvents.length === 1 ? "Event" : "Events"} Exported`);
+  }
   const overdueFollowUps = events.filter(event => event.type === "Follow-up" && event.date < today &&
     !["Offer", "Rejected"].includes(event.item.status));
 
@@ -71,9 +141,11 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
             month: "long", year: "numeric"
           })}</strong>
           <button onClick={() => moveMonth(1)} aria-label="Next month">→</button>
+          <button className="schedule-export" type="button" onClick={exportMonth}>Export Month · {monthEvents.length}</button>
         </div>
       </div>
 
+      {exportNotice && <p className="schedule-export-notice" role="status">{exportNotice}</p>}
       <div className="schedule-grid">
         {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => (
           <div className="weekday" key={day}>{day}</div>
