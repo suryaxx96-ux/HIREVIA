@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Analytics.css";
 
 const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
@@ -27,6 +28,14 @@ function buildWeeklyActivity(applications) {
 }
 
 export default function Analytics({ applications, onSelectStatus, onSelectWeek }) {
+  const [weeklyGoal, setWeeklyGoal] = useState(() => {
+    try {
+      const savedGoal = Number(window.localStorage.getItem("hirevia_weekly_application_goal"));
+      return Number.isFinite(savedGoal) && savedGoal >= 1 && savedGoal <= 50 ? savedGoal : 5;
+    } catch {
+      return 5;
+    }
+  });
   const total = applications.length;
   const counts = Object.fromEntries(statuses.map(status => [
     status, applications.filter(application => application.status === status).length
@@ -34,6 +43,8 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
   const interviewRate = total ? Math.round((counts.Interview / total) * 100) : 0;
   const offerRate = total ? Math.round((counts.Offer / total) * 100) : 0;
   const weeklyActivity = buildWeeklyActivity(applications);
+  const thisWeekApplications = weeklyActivity[7]?.count || 0;
+  const weeklyGoalProgress = Math.min(100, Math.round((thisWeekApplications / weeklyGoal) * 100));
   const maxWeekly = Math.max(1, ...weeklyActivity.map(week => week.count));
   const latestFourWeeks = weeklyActivity.slice(4).reduce((sum, week) => sum + week.count, 0);
   const priorFourWeeks = weeklyActivity.slice(0, 4).reduce((sum, week) => sum + week.count, 0);
@@ -43,6 +54,16 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
     : paceDifference < 0
       ? `${paceDifference} Vs. The Prior Four Weeks`
       : "The Same Pace As The Prior Four Weeks";
+
+  function changeWeeklyGoal(nextGoal) {
+    const next = Math.min(50, Math.max(1, nextGoal));
+    setWeeklyGoal(next);
+    try {
+      window.localStorage.setItem("hirevia_weekly_application_goal", String(next));
+    } catch {
+      // Keep the control usable when browser storage is unavailable.
+    }
+  }
 
   return (
     <section className="analytics-panel">
@@ -89,6 +110,23 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
             <span className={`analytics-momentum-change${paceDifference > 0 ? " positive" : paceDifference < 0 ? " negative" : " steady"}`}>
               {paceDifference === 0 && latestFourWeeks === 0 ? "No Applications Added In Either Period" : paceLabel}
             </span>
+          </div>
+          <div className="analytics-weekly-goal">
+            <div className="analytics-weekly-goal-heading">
+              <div><span>This Week</span><strong>{thisWeekApplications} Of {weeklyGoal} Applications</strong></div>
+              <div className="analytics-goal-controls" aria-label="Weekly Application Goal">
+                <span>Weekly Goal</span>
+                <button type="button" aria-label="Decrease Weekly Application Goal" disabled={weeklyGoal <= 1}
+                  onClick={() => changeWeeklyGoal(weeklyGoal - 1)}>−</button>
+                <button type="button" aria-label="Increase Weekly Application Goal" disabled={weeklyGoal >= 50}
+                  onClick={() => changeWeeklyGoal(weeklyGoal + 1)}>+</button>
+              </div>
+            </div>
+            <div className="analytics-goal-track" role="progressbar" aria-label="Weekly Application Goal Progress"
+              aria-valuemin="0" aria-valuemax={weeklyGoal} aria-valuenow={Math.min(thisWeekApplications, weeklyGoal)}>
+              <span style={{ width: `${weeklyGoalProgress}%` }} />
+            </div>
+            <small>{thisWeekApplications >= weeklyGoal ? "Weekly Goal Reached" : `${weeklyGoal - thisWeekApplications} More To Reach Your Goal`}</small>
           </div>
           <div className="activity-chart" role="group" aria-label="Weekly application additions. Select a week to view its applications.">
             <div className="activity-chart-grid"><span>Applications</span><span>Weekly Activity</span></div>
