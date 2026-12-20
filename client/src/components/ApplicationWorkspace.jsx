@@ -150,6 +150,7 @@ export default function ApplicationWorkspace({
   const [importRows, setImportRows] = useState(null);
   const [importError, setImportError] = useState("");
   const [importBusy, setImportBusy] = useState(false);
+  const [skipDuplicates, setSkipDuplicates] = useState(true);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60000);
@@ -170,6 +171,16 @@ export default function ApplicationWorkspace({
   const stageCounts = Object.fromEntries(statuses.map(status => [
     status, applications.filter(item => item.status === status).length
   ]));
+  const applicationKey = item => `${(item.company || "").trim().toLowerCase().replace(/\s+/g, " ")}::${(item.role || "").trim().toLowerCase().replace(/\s+/g, " ")}`;
+  const existingApplicationKeys = new Set(applications.map(applicationKey));
+  const duplicateImportIndexes = new Set();
+  const seenImportKeys = new Set();
+  importRows?.forEach((item, index) => {
+    const key = applicationKey(item);
+    if (existingApplicationKeys.has(key) || seenImportKeys.has(key)) duplicateImportIndexes.add(index);
+    seenImportKeys.add(key);
+  });
+  const rowsToImport = importRows?.filter((_, index) => !skipDuplicates || !duplicateImportIndexes.has(index)) || [];
   const soon = now + 7 * 86400000;
 
   const visible = applications.filter(item => {
@@ -212,6 +223,7 @@ export default function ApplicationWorkspace({
     event.target.value = "";
     if (!file) return;
     setImportRows(null);
+    setSkipDuplicates(true);
     setImportError("");
     if (file.size > 2 * 1024 * 1024) {
       setImportError("Choose a CSV file smaller than 2 MB.");
@@ -225,11 +237,11 @@ export default function ApplicationWorkspace({
   }
 
   async function confirmImport() {
-    if (!importRows?.length) return;
+    if (!rowsToImport.length) return;
     setImportBusy(true);
     setImportError("");
     try {
-      const count = await onImportApplications(importRows);
+      const count = await onImportApplications(rowsToImport);
       setImportRows(null);
       setQuery("");
       setFilter("All");
@@ -312,10 +324,16 @@ export default function ApplicationWorkspace({
         </div>
         {importError && <p className="dash-error" role="alert">{importError}</p>}
         {importRows && <section className="csv-import-preview" aria-label="CSV import preview">
-          <div><strong>Ready To Import {importRows.length} {importRows.length === 1 ? "Application" : "Applications"}</strong><small>Each row will be added as a new application. Existing records are not changed.</small></div>
-          <ul>{importRows.slice(0, 4).map((item, index) => <li key={`${item.company}-${item.role}-${index}`}><span>{item.company}</span><small>{item.role} · {item.status}</small></li>)}</ul>
+          <div><strong>Ready To Import {rowsToImport.length} {rowsToImport.length === 1 ? "Application" : "Applications"}</strong><small>Each imported row creates a new application. Existing records are not changed.</small></div>
+          {duplicateImportIndexes.size > 0 && <label className="csv-import-skip"><input type="checkbox" checked={skipDuplicates} onChange={event => setSkipDuplicates(event.target.checked)} />
+            Skip {duplicateImportIndexes.size} Duplicate {duplicateImportIndexes.size === 1 ? "Row" : "Rows"} Matching An Existing Or Repeated Company And Role
+          </label>}
+          <ul>{importRows.slice(0, 4).map((item, index) => <li className={duplicateImportIndexes.has(index) ? "is-duplicate" : ""} key={`${item.company}-${item.role}-${index}`}>
+            <span>{item.company}{duplicateImportIndexes.has(index) && <em>Duplicate</em>}</span><small>{item.role} · {item.status}</small>
+          </li>)}</ul>
           {importRows.length > 4 && <small>And {importRows.length - 4} More</small>}
-          <div className="csv-import-actions"><button type="button" disabled={importBusy} onClick={() => { setImportRows(null); setImportError(""); }}>Cancel</button><button type="button" disabled={importBusy} onClick={confirmImport}>{importBusy ? "Importing…" : `Import ${importRows.length} Applications`}</button></div>
+          {skipDuplicates && importRows.length > 0 && rowsToImport.length === 0 && <p className="csv-import-empty">All Rows Match Existing Applications Or Repeated Rows. Clear The Duplicate Option To Import Them Anyway.</p>}
+          <div className="csv-import-actions"><button type="button" disabled={importBusy} onClick={() => { setImportRows(null); setImportError(""); }}>Cancel</button><button type="button" disabled={importBusy || !rowsToImport.length} onClick={confirmImport}>{importBusy ? "Importing…" : `Import ${rowsToImport.length} ${rowsToImport.length === 1 ? "Application" : "Applications"}`}</button></div>
         </section>}
 
         {view === "list" && <div className="application-stage-summary" aria-label="Filter applications by status">

@@ -193,3 +193,9 @@
 .csv-import-actions button:last-child { border-color: #5141c2; background: #5141c2; color: #fff; }
 .csv-import-actions button:disabled { opacity: .6; cursor: wait; }
 @media (max-width: 600px) { .workspace-heading { align-items: flex-start; flex-direction: column; } .workspace-heading-actions { justify-content: flex-start; width: 100%; } }
+
+.csv-import-skip { display: flex; align-items: flex-start; gap: 8px; margin-top: 11px; color: #5b536d; font-size: 11px; line-height: 1.45; }
+.csv-import-skip input { flex: 0 0 auto; width: 15px; height: 15px; margin: 0; accent-color: #5141c2; }
+.csv-import-preview li.is-duplicate { border-color: #f0d9c3; background: #fffaf5; }
+.csv-import-preview li em { margin-left: 7px; color: #966022; font-size: 9px; font-style: normal; font-weight: 800; }
+.csv-import-empty { margin: 10px 0 0; color: #80521c; font-size: 11px; line-height: 1.5; }
