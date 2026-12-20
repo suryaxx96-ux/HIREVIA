@@ -3109,3 +3109,62 @@ button:disabled { opacity: .65; cursor: wait; }
   .site-nav { padding: 14px 18px; }
   .site-final-cta h2 { font-size: clamp(20px, 5vw, 28px); }
 }
+
+/* Lavender and white finish: layered surfaces, quiet texture, and clearer contrast. */
+.site-home {
+  --site-ink: #1a1528;
+  --site-muted: #5a526e;
+  --site-lilac-border: #e6defa;
+  color: var(--site-ink);
+  background-color: #fff;
+  background-image:
+    radial-gradient(ellipse at 12% 5%, #eee9ff 0, transparent 30%),
+    radial-gradient(ellipse at 88% 14%, #f1edff 0, transparent 26%),
+    radial-gradient(#51437c12 .55px, transparent .75px);
+  background-size: auto, auto, 12px 12px;
+}
+.site-home :is(.site-hero-copy > p, .site-why-copy p, .site-section-heading-left p,
+  .site-work-card-copy p, .site-method-grid p, .site-faq-list details p) {
+  color: var(--site-muted);
+}
+.site-hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(125deg, #fff 8%, #fbfaff 62%, #f7f4ff 100%);
+}
+.site-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  right: 5%;
+  width: min(52vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #cfc2ff60 0, #e9e2ff30 40%, transparent 72%);
+  filter: blur(14px);
+  content: "";
+  pointer-events: none;
+}
+.site-workspace { background: linear-gradient(180deg, #fff 0%, #faf8ff 100%); }
+.site-work-card {
+  border-color: var(--site-lilac-border);
+  background: #ffffffd9;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 42px #38275212, inset 0 1px 0 #fff;
+}
+.site-work-card-calendar { background: #fdfcffed; }
+.site-work-card-prep { background: #fbfaffed; }
+.site-work-card-skills { background: #fffdfded; }
+.site-method { background: linear-gradient(135deg, #f8f5ff, #fff 72%); }
+.site-method-grid article { border-color: #e3dcf4; }
+.site-final-cta {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 110%, #cfc3ff62, transparent 54%),
+    linear-gradient(145deg, #fff, #f7f4ff);
+}
+.site-footer { background: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .site-hero::before { filter: none; }
+}
