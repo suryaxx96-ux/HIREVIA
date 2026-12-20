@@ -45,6 +45,7 @@ export default function ApplicationWorkspace({
   const [query, setQuery] = useState("");
   const [view, setView] = useState("list");
   const [filter, setFilter] = useState("All");
+  const [dateFilter, setDateFilter] = useState("All");
   const [sort, setSort] = useState("Newest");
   const [pending, setPending] = useState("");
   const [notice, setNotice] = useState("");
@@ -57,12 +58,21 @@ export default function ApplicationWorkspace({
 
   const term = query.trim().toLowerCase();
 
-  const visible = applications.filter(item => {
-    const matchesText = [
-      item.company, item.role, item.resumeVersion
-    ].some(value => (value || "").toLowerCase().includes(term));
+  const stageCounts = Object.fromEntries(statuses.map(status => [
+    status, applications.filter(item => item.status === status).length
+  ]));
+  const soon = now + 7 * 86400000;
 
-    return matchesText && (filter === "All" || item.status === filter);
+  const visible = applications.filter(item => {
+    const matchesText = [item.company, item.role, item.resumeVersion]
+      .some(value => (value || "").toLowerCase().includes(term));
+    const matchesStatus = filter === "All" || item.status === filter;
+    const interviewTime = item.interviewAt ? new Date(item.interviewAt).getTime() : NaN;
+    const followTime = item.followUpAt ? new Date(item.followUpAt).getTime() : NaN;
+    const matchesDate = dateFilter === "All" ||
+      (dateFilter === "Interviews" && Number.isFinite(interviewTime) && interviewTime >= now) ||
+      (dateFilter === "Follow-Ups" && Number.isFinite(followTime) && followTime <= soon);
+    return matchesText && matchesStatus && matchesDate;
   }).sort((a, b) => {
     if (sort === "Company") {
       return a.company.localeCompare(b.company);
@@ -118,6 +128,24 @@ export default function ApplicationWorkspace({
           <button disabled={!visible.length} onClick={() => exportCSV(visible)}>
             Export CSV
           </button>
+        </div>
+
+        <div className="application-stage-summary" aria-label="Application counts by stage">
+          <button type="button" className={filter === "All" ? "active" : ""} aria-pressed={filter === "All"} onClick={() => setFilter("All")}>
+            <span>All Roles</span><strong>{applications.length}</strong>
+          </button>
+          {statuses.map(status => <button type="button" key={status} className={filter === status ? "active" : ""}
+            aria-pressed={filter === status} onClick={() => setFilter(filter === status ? "All" : status)}>
+            <span>{status}</span><strong>{stageCounts[status]}</strong>
+          </button>)}
+        </div>
+
+        <div className="application-date-filters" role="group" aria-label="Filter by scheduled date">
+          {["All", "Interviews", "Follow-Ups"].map(option => <button type="button" key={option}
+            aria-pressed={dateFilter === option} onClick={() => setDateFilter(option)}>
+            {option}{option === "Interviews" ? ` · ${applications.filter(item => item.interviewAt && new Date(item.interviewAt).getTime() >= now).length}` : ""}
+            {option === "Follow-Ups" ? ` · ${applications.filter(item => item.followUpAt && new Date(item.followUpAt).getTime() <= soon).length}` : ""}
+          </button>)}
         </div>
 
         <div className="workspace-view-toggle" role="group" aria-label="Application view">
