@@ -50,7 +50,7 @@ export default function Analytics({ applications }) {
 
       <div className="analytics-detail-grid">
         <section className="analytics-detail-card" aria-labelledby="analytics-stage-title">
-          <div className="analytics-card-heading"><div><span className="analytics-section-kicker">PIPELINE HEALTH</span><h3 id="analytics-stage-title">Current Application Status</h3></div>
+          <div className="analytics-card-heading"><div><span className="analytics-section-kicker">PROGRESS</span><h3 id="analytics-stage-title">Current Application Status</h3></div>
             <span className="analytics-card-icon" aria-hidden="true">◉</span></div>
           <p className="analytics-card-description">A Clear View Of How Your Opportunities Are Distributed</p>
           <div className="analytics-status-list">
