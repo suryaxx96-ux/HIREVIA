@@ -141,6 +141,16 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
       current.map(item => item._id === id ? data.application : item)
     );
   }
+  async function updateApplicationNotes(id, notes) {
+    const data = await request("/" + id, {
+      method: "PATCH",
+      body: JSON.stringify({ notes })
+    });
+    setApplications(current =>
+      current.map(item => item._id === id ? data.application : item)
+    );
+    return data.application;
+  }
   function addNew() {
     setEditing(null);
     setForm({ ...emptyForm });
@@ -315,7 +325,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
           </div>
         )}
         {page === "Analytics" && <Analytics applications={applications} />}
-        {page === "Skill Gap" && <SkillGap applications={applications} />}
+        {page === "Skill Gap" && <SkillGap applications={applications} onSaveNotes={updateApplicationNotes} />}
         {page === "Resumes" && <Resumes />}
         {page === "Security" && <SecuritySettings onLogout={onLogout} />}
         {page === "Applications" && <ApplicationWorkspace
