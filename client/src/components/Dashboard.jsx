@@ -34,6 +34,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   const [resumeLoading, setResumeLoading] = useState(false);
   const [resumeError, setResumeError] = useState("");
   const [page, setPage] = useState("Home");
+  const [analyticsStatus, setAnalyticsStatus] = useState("All");
   const previousPageRef = useRef("Home");
   const dialogRef = useRef(null);
 
@@ -338,12 +339,15 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             </section>
           </div>
         )}
-        {page === "Analytics" && <Analytics applications={applications} />}
+        {page === "Analytics" && <Analytics applications={applications} onSelectStatus={status => {
+          setAnalyticsStatus(status);
+          setPage("Applications");
+        }} />}
         {page === "Skill Gap" && <SkillGap applications={applications} onSaveNotes={updateApplicationNotes} />}
         {page === "Resumes" && <Resumes applications={applications} />}
         {page === "Security" && <SecuritySettings onLogout={onLogout} />}
         {page === "Applications" && <ApplicationWorkspace
-          applications={applications} loading={loading} error={error}
+          applications={applications} loading={loading} error={error} initialStatusFilter={analyticsStatus}
           onEdit={edit} onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
         />}
       </section>

@@ -24,7 +24,7 @@ function buildWeeklyActivity(applications) {
   });
 }
 
-export default function Analytics({ applications }) {
+export default function Analytics({ applications, onSelectStatus }) {
   const total = applications.length;
   const counts = Object.fromEntries(statuses.map(status => [
     status, applications.filter(application => application.status === status).length
@@ -56,14 +56,16 @@ export default function Analytics({ applications }) {
           <div className="analytics-status-list">
             {statuses.map(status => {
               const percentage = total ? Math.round((counts[status] / total) * 100) : 0;
-              return <div className="analytics-row" key={status}>
-                <div className="analytics-label"><span className={`analytics-status-dot ${status.toLowerCase()}`} />
-                  <span className="analytics-status-name">{status}</span><strong>{percentage}%</strong></div>
-                <div className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
+              return <button type="button" className="analytics-row analytics-row-button" key={status}
+                disabled={!counts[status] || !onSelectStatus} onClick={() => onSelectStatus(status)}
+                aria-label={`View ${counts[status]} ${status} applications`}>
+                <span className="analytics-label"><span className={`analytics-status-dot ${status.toLowerCase()}`} />
+                  <span className="analytics-status-name">{status}</span><strong>{percentage}%</strong><span className="analytics-view-cue" aria-hidden="true">View →</span></span>
+                <span className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
                   aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>
-                  <div className={`analytics-fill ${status.toLowerCase()}`} style={{ width: `${percentage}%` }} />
-                </div>
-              </div>;
+                  <span className={`analytics-fill ${status.toLowerCase()}`} style={{ width: `${percentage}%` }} />
+                </span>
+              </button>;
             })}
           </div>
         </section>

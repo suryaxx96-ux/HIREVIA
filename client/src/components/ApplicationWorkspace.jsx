@@ -40,7 +40,7 @@ function exportCSV(items) {
 }
 
 export default function ApplicationWorkspace({
-  applications, loading, error, onEdit, onStatusChange, onReminderChange
+  applications, loading, error, onEdit, onStatusChange, onReminderChange, initialStatusFilter = "All"
 }) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("list");
@@ -56,6 +56,11 @@ export default function ApplicationWorkspace({
     const timer = window.setInterval(() => setNow(Date.now()), 60000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    setFilter(initialStatusFilter);
+    setDateFilter("All");
+  }, [initialStatusFilter]);
 
   const term = query.trim().toLowerCase();
 
