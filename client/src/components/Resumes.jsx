@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Resumes.css";
 
+const categories = ["Resume", "CV", "Cover Letter", "Portfolio", "Other"];
 const starterContent = "Professional Summary\n\nExperience\n\nEducation\n\nSkills\n\nProjects And Certifications";
 const supportedTypes = new Set(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain"]);
 
@@ -26,7 +27,7 @@ function readFile(file) {
   });
 }
 
-export default function Resumes() {
+export default function Resumes({ applications = [] }) {
   const [resumes, setResumes] = useState([]);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Resume");
@@ -37,6 +38,7 @@ export default function Resumes() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("All");
 
   useEffect(() => {
     let active = true;
@@ -101,6 +103,11 @@ export default function Resumes() {
     finally { setSaving(false); }
   }
 
+  const visibleResumes = resumes.filter(resume =>
+    categoryFilter === "All" || (resume.category || "Resume") === categoryFilter
+  );
+  const linkedCount = title => applications.filter(application => application.resumeVersion === title).length;
+
   return (
     <section className="resumes-panel">
       <div className="resumes-heading">
@@ -117,6 +124,13 @@ export default function Resumes() {
           <button type="button" onClick={createNew}>Add Your First Document</button></div>
       )}
 
+      {!loading && resumes.length > 0 && <div className="resume-category-filters" role="group" aria-label="Filter documents by category">
+        {["All", ...categories].map(value => <button type="button" key={value}
+          aria-pressed={categoryFilter === value} onClick={() => setCategoryFilter(value)}>
+          {value}<span>{value === "All" ? resumes.length : resumes.filter(resume => (resume.category || "Resume") === value).length}</span>
+        </button>)}
+      </div>}
+
       {showForm && <form className="resume-form" onSubmit={save}>
         <div className="resume-form-grid">
           <label>Document Name
@@ -124,7 +138,7 @@ export default function Resumes() {
           </label>
           <label>Category
             <select value={category} onChange={event => setCategory(event.target.value)}>
-              {["Resume", "CV", "Cover Letter", "Portfolio", "Other"].map(value => <option key={value}>{value}</option>)}
+              {categories.map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
         </div>
@@ -147,10 +161,11 @@ export default function Resumes() {
       </form>}
 
       <div className="resume-list">
-        {resumes.map(resume => <article className="resume-row" key={resume._id}>
+        {visibleResumes.map(resume => <article className="resume-row" key={resume._id}>
           <span className="resume-file-icon" aria-hidden="true">▤</span>
           <div className="resume-row-copy"><div className="resume-row-title"><h3>{resume.title}</h3><span className="resume-category">{resume.category || "Resume"}</span></div>
             <small>Updated {new Date(resume.updatedAt).toLocaleDateString()}{resume.fileName ? ` · ${resume.fileName}` : " · Editable Text"}</small>
+            <span className="resume-usage">{linkedCount(resume.title)} {linkedCount(resume.title) === 1 ? "Application" : "Applications"}</span>
           </div>
           <div className="resume-actions">
             {resume.fileData && <a className="resume-download" href={resume.fileData} download={resume.fileName}>Download</a>}
@@ -158,6 +173,7 @@ export default function Resumes() {
             <button className="delete-button" disabled={saving} onClick={() => remove(resume)}>Delete</button>
           </div>
         </article>)}
+        {!loading && resumes.length > 0 && visibleResumes.length === 0 && <p className="resume-filter-empty">No Documents In This Category Yet</p>}
       </div>
     </section>
   );

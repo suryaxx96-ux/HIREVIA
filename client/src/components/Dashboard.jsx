@@ -326,7 +326,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         )}
         {page === "Analytics" && <Analytics applications={applications} />}
         {page === "Skill Gap" && <SkillGap applications={applications} onSaveNotes={updateApplicationNotes} />}
-        {page === "Resumes" && <Resumes />}
+        {page === "Resumes" && <Resumes applications={applications} />}
         {page === "Security" && <SecuritySettings onLogout={onLogout} />}
         {page === "Applications" && <ApplicationWorkspace
           applications={applications} loading={loading} error={error}

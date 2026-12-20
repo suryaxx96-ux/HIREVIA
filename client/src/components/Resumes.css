@@ -39,3 +39,13 @@
   .resume-row { align-items: flex-start; flex-wrap: wrap; }
   .resume-row .resume-actions { width: 100%; flex-wrap: wrap; padding-left: 53px; }
 }
+.resume-category-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 12px; }
+.resume-category-filters button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; border: 1px solid #e8e2f0; border-radius: 999px; background: #fff; color: #5d576e; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.resume-category-filters button[aria-pressed="true"] { border-color: #cbc2eb; background: #f1eeff; color: #4939b5; }
+.resume-category-filters button span { display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border-radius: 999px; background: #f0edf5; color: #625c71; font-size: 9px; }
+.resume-category-filters button[aria-pressed="true"] span { background: #e0daf9; color: #4231a7; }
+.resume-row-copy { display: grid; gap: 4px; }
+.resume-row small { margin-top: 0; }
+.resume-usage { color: #5242ad; font-size: 10px; font-weight: 700; }
+.resume-filter-empty { margin: 0; padding: 15px; border: 1px dashed #ddd6eb; border-radius: 10px; background: #fbfaff; color: #696375; font-size: 12px; }
+@media (max-width: 640px) { .resume-category-filters { gap: 5px; } .resume-category-filters button { min-height: 32px; padding: 0 8px; } }
