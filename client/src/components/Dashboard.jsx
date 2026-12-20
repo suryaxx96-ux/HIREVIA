@@ -34,7 +34,14 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   const [resumeLoading, setResumeLoading] = useState(false);
   const [resumeError, setResumeError] = useState("");
   const [page, setPage] = useState("Home");
+  const previousPageRef = useRef("Home");
   const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (previousPageRef.current === page) return;
+    previousPageRef.current = page;
+    document.getElementById("dashboard-workspace")?.focus({ preventScroll: true });
+  }, [page]);
 
   useEffect(() => {
     if (!showForm) return;
@@ -252,7 +259,8 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         <nav className="dash-sidebar-nav" aria-label="Dashboard sections">
           {navItems.map(([item, icon]) => (
             <button key={item} type="button" aria-current={page === item ? "page" : undefined}
-              className={page === item ? "selected" : ""} onClick={() => setPage(item)}>
+              className={page === item ? "selected" : ""} onClick={() => setPage(item)}
+              aria-controls="dashboard-workspace">
               <span className="dash-nav-icon" aria-hidden="true">{icon}</span><span>{item}</span>
             </button>
           ))}
@@ -270,7 +278,8 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         </div>
       </header>
 
-      <section className="dash-content">
+      <section id="dashboard-workspace" className="dash-content" tabIndex={-1}
+        aria-label={`${page} Workspace`}>
         {page === "Home" && <>
           <div className="dash-title">
             <div>
