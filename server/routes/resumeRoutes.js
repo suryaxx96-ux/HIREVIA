@@ -8,6 +8,8 @@ const router = express.Router();
 router.use(authenticate);
 const maxFileBytes = 5 * 1024 * 1024;
 const allowedExtensions = new Set(["pdf", "doc", "docx", "txt"]);
+const createFields = new Set(["title", "category", "content", "fileName", "fileType", "fileData"]);
+const updateFields = new Set(["category", "content", "fileName", "fileType", "fileData"]);
 
 function validateAttachment(fileName, fileType, fileData) {
   if (!fileName && !fileData) return true;
@@ -27,10 +29,17 @@ router.param("id", (req, res, next, id) => {
 });
 
 router.post("/", async (req, res) => {
-  const { title, category = "Resume", content = "", fileName = "", fileType = "", fileData = "" } = req.body || {};
+  const body = req.body;
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      Object.keys(body).some(key => !createFields.has(key))) {
+    return res.status(400).json({ message: "Invalid resume details" });
+  }
+  const { title, category = "Resume", content = "", fileName = "", fileType = "", fileData = "" } = body;
 
   if (typeof title !== "string" || !title.trim() || title.trim().length > 120 ||
       !Resume.categories.includes(category) || typeof content !== "string" || content.length > 30000 ||
+      typeof fileName !== "string" || fileName.length > 255 ||
+      typeof fileType !== "string" || fileType.length > 120 ||
       (!content.trim() && !fileData) || !validateAttachment(fileName, fileType, fileData)) {
     return res.status(400).json({ message: "Add a title and resume text or a supported document up to 5 MB" });
   }
@@ -42,6 +51,9 @@ router.post("/", async (req, res) => {
     return res.status(201).json({ success: true, resume });
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "Resume title already exists" });
+    if (["ValidationError", "CastError"].includes(error.name)) {
+      return res.status(400).json({ message: "Invalid resume details" });
+    }
     return res.status(500).json({ message: "Resume creation failed" });
   }
 });
@@ -56,7 +68,12 @@ router.get("/", async (req, res) => {
 });
 
 router.patch("/:id", async (req, res) => {
-  const { category, content, fileName, fileType, fileData } = req.body || {};
+  const body = req.body;
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      !Object.keys(body).length || Object.keys(body).some(key => !updateFields.has(key))) {
+    return res.status(400).json({ message: "Add valid resume details to update" });
+  }
+  const { category, content, fileName, fileType, fileData } = body;
   const set = {};
   if (content !== undefined) {
     if (typeof content !== "string" || content.length > 30000) {
@@ -69,6 +86,11 @@ router.patch("/:id", async (req, res) => {
     set.category = category;
   }
   if (fileData !== undefined || fileName !== undefined || fileType !== undefined) {
+    if (fileName !== undefined && (typeof fileName !== "string" || fileName.length > 255) ||
+        fileType !== undefined && (typeof fileType !== "string" || fileType.length > 120) ||
+        fileData !== undefined && typeof fileData !== "string") {
+      return res.status(400).json({ message: "Invalid resume document details" });
+    }
     if (!validateAttachment(fileName || "", fileType || "", fileData || "")) {
       return res.status(400).json({ message: "Choose a PDF, Word, or text document up to 5 MB" });
     }
@@ -84,7 +106,10 @@ router.patch("/:id", async (req, res) => {
     );
     if (!resume) return res.status(404).json({ message: "Resume not found" });
     return res.json({ success: true, resume });
-  } catch {
+  } catch (error) {
+    if (["ValidationError", "CastError"].includes(error.name)) {
+      return res.status(400).json({ message: "Invalid resume details" });
+    }
     return res.status(500).json({ message: "Resume update failed" });
   }
 });

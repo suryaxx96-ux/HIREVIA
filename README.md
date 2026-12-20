@@ -20,7 +20,7 @@ HIREVIA is a personal job-search workspace for keeping applications, interviews,
 - **MongoDB** with Mongoose
 - **Express.js** and **Node.js** API
 - **React** frontend, built with Vite
-- JavaScript, CSS, and `lucide-react`
+- JavaScript and CSS
 
 ## Architecture
 
@@ -94,6 +94,12 @@ Run the client production build and lint:
 ```powershell
 npm run build --prefix client
 npm run lint --prefix client
+```
+
+Run the client authentication validation tests:
+
+```powershell
+npm test --prefix client
 ```
 
 Run the server's offline validation, password-recovery, and Google identity tests:
