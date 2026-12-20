@@ -216,8 +216,8 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   }
 
   const metrics = [
-    ["Total applications", applications.length],
-    ["In interview", applications.filter(a => a.status === "Interview").length],
+    ["Total Applications", applications.length],
+    ["In Interview", applications.filter(a => a.status === "Interview").length],
     ["Offers", applications.filter(a => a.status === "Offer").length],
     ["Applied", applications.filter(a => a.status === "Applied").length]
   ];
@@ -231,17 +231,17 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         <div className="dash-account-actions">
           {!user.googleConnected && <GoogleSignIn purpose="link" hideWhenUnavailable
             onSuccess={data => onGoogleLinked(data.user)} />}
-          <button onClick={onLogout}>Sign out</button>
+          <button onClick={onLogout}>Sign Out</button>
         </div>
       </header>
 
       <section className="dash-content">
         <div className="dash-title">
           <div>
-            <h1>Career dashboard</h1>
-            <p>Welcome, {user.name}. Manage your job search here.</p>
+            <h1>Your Career Dashboard</h1>
+            <p>Welcome Back, {user.name}. Here’s A Clear View Of Your Search</p>
           </div>
-          <button onClick={addNew}>+ Add application</button>
+          <button onClick={addNew}>+ Add Application</button>
         </div>
 
         <div className="metric-grid">
