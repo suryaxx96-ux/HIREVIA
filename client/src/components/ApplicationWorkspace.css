@@ -170,3 +170,6 @@
 .completed-followup-row > button { flex: 0 0 auto; padding: 6px 10px; border: 1px solid #dfd9eb; border-radius: 8px; background: #fff; color: #4e40a7; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 .completed-followup-row > button:disabled { opacity: .6; cursor: wait; }
 .followup-notice { margin: 10px 0 0; color: #5141a3; font-size: 12px; }
+
+.application-week-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; padding: 9px 11px; border: 1px solid #dfd8f0; border-radius: 9px; background: #f6f3ff; color: #493ba3; font-size: 11px; font-weight: 700; }
+.application-week-filter button { padding: 5px 8px; border: 1px solid #ddd6ee; border-radius: 7px; background: #fff; color: #493ba3; font: inherit; cursor: pointer; }

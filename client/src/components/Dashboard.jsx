@@ -35,6 +35,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   const [resumeError, setResumeError] = useState("");
   const [page, setPage] = useState("Home");
   const [analyticsStatus, setAnalyticsStatus] = useState("All");
+  const [analyticsWeek, setAnalyticsWeek] = useState(null);
   const previousPageRef = useRef("Home");
   const dialogRef = useRef(null);
 
@@ -265,7 +266,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         <nav className="dash-sidebar-nav" aria-label="Dashboard sections">
           {navItems.map(([item, icon]) => (
             <button key={item} type="button" aria-current={page === item ? "page" : undefined}
-              className={page === item ? "selected" : ""} onClick={() => setPage(item)}
+              className={page === item ? "selected" : ""} onClick={() => { setPage(item); setAnalyticsStatus("All"); setAnalyticsWeek(null); }}
               aria-controls="dashboard-workspace">
               <span className="dash-nav-icon" aria-hidden="true">{icon}</span><span>{item}</span>
             </button>
@@ -341,6 +342,11 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         )}
         {page === "Analytics" && <Analytics applications={applications} onSelectStatus={status => {
           setAnalyticsStatus(status);
+          setAnalyticsWeek(null);
+          setPage("Applications");
+        }} onSelectWeek={week => {
+          setAnalyticsStatus("All");
+          setAnalyticsWeek(week);
           setPage("Applications");
         }} />}
         {page === "Skill Gap" && <SkillGap applications={applications} onSaveNotes={updateApplicationNotes} />}
@@ -348,6 +354,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         {page === "Security" && <SecuritySettings onLogout={onLogout} />}
         {page === "Applications" && <ApplicationWorkspace
           applications={applications} loading={loading} error={error} initialStatusFilter={analyticsStatus}
+          initialAddedWeek={analyticsWeek} onClearAddedWeek={() => setAnalyticsWeek(null)}
           onEdit={edit} onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
         />}
       </section>

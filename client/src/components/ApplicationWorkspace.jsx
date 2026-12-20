@@ -40,7 +40,8 @@ function exportCSV(items) {
 }
 
 export default function ApplicationWorkspace({
-  applications, loading, error, onEdit, onStatusChange, onReminderChange, initialStatusFilter = "All"
+  applications, loading, error, onEdit, onStatusChange, onReminderChange, initialStatusFilter = "All",
+  initialAddedWeek = null, onClearAddedWeek
 }) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("list");
@@ -50,6 +51,7 @@ export default function ApplicationWorkspace({
   const [pending, setPending] = useState("");
   const [notice, setNotice] = useState("");
   const [followNotice, setFollowNotice] = useState("");
+  const [addedWeek, setAddedWeek] = useState(initialAddedWeek);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -61,6 +63,10 @@ export default function ApplicationWorkspace({
     setFilter(initialStatusFilter);
     setDateFilter("All");
   }, [initialStatusFilter]);
+
+  useEffect(() => {
+    setAddedWeek(initialAddedWeek);
+  }, [initialAddedWeek]);
 
   const term = query.trim().toLowerCase();
 
@@ -78,7 +84,9 @@ export default function ApplicationWorkspace({
     const matchesDate = dateFilter === "All" ||
       (dateFilter === "Interviews" && Number.isFinite(interviewTime) && interviewTime >= now) ||
       (dateFilter === "Follow-Ups" && !item.followUpCompletedAt && Number.isFinite(followTime) && followTime <= soon);
-    return matchesText && matchesStatus && matchesDate;
+    const createdTime = new Date(item.createdAt || item.appliedAt || 0).getTime();
+    const matchesAddedWeek = !addedWeek || (Number.isFinite(createdTime) && createdTime >= new Date(addedWeek.start).getTime() && createdTime < new Date(addedWeek.end).getTime());
+    return matchesText && matchesStatus && matchesDate && matchesAddedWeek;
   }).sort((a, b) => {
     if (sort === "Company") {
       return a.company.localeCompare(b.company);
@@ -189,6 +197,10 @@ export default function ApplicationWorkspace({
             </button>
           ))}
         </div>
+        {addedWeek && <div className="application-week-filter" role="status">
+          <span>Added Week Of {new Date(addedWeek.start).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+          <button type="button" onClick={onClearAddedWeek}>Clear Week Filter</button>
+        </div>}
         <div className="workspace-filters">
           <label>
             Search

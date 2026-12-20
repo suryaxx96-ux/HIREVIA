@@ -18,13 +18,15 @@ function buildWeeklyActivity(applications) {
     }).length;
     return {
       label: start.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      start: start.toISOString(),
+      end: end.toISOString(),
       count,
       current: index === 7
     };
   });
 }
 
-export default function Analytics({ applications, onSelectStatus }) {
+export default function Analytics({ applications, onSelectStatus, onSelectWeek }) {
   const total = applications.length;
   const counts = Object.fromEntries(statuses.map(status => [
     status, applications.filter(application => application.status === status).length
@@ -88,14 +90,16 @@ export default function Analytics({ applications, onSelectStatus }) {
               {paceDifference === 0 && latestFourWeeks === 0 ? "No Applications Added In Either Period" : paceLabel}
             </span>
           </div>
-          <div className="activity-chart" role="img" aria-label={`Weekly application additions: ${weeklyActivity.map(week => `${week.label}: ${week.count}`).join(", ")}`}>
+          <div className="activity-chart" role="group" aria-label="Weekly application additions. Select a week to view its applications.">
             <div className="activity-chart-grid"><span>Applications</span><span>Weekly Activity</span></div>
             <div className="activity-bars">
-              {weeklyActivity.map(week => <div className={`activity-week${week.current ? " current" : ""}`} key={week.label}>
+              {weeklyActivity.map(week => <button type="button" className={`activity-week${week.current ? " current" : ""}`} key={week.start}
+                disabled={!week.count || !onSelectWeek} onClick={() => onSelectWeek(week)}
+                aria-label={`View ${week.count} applications added in the week of ${week.label}`}>
                 <span className="activity-bar-value">{week.count}</span>
-                <div className="activity-bar-track"><span style={{ height: `${week.count ? Math.max(8, (week.count / maxWeekly) * 100) : 3}%` }} /></div>
+                <span className="activity-bar-track"><span style={{ height: `${week.count ? Math.max(8, (week.count / maxWeekly) * 100) : 3}%` }} /></span>
                 <small>{week.label}</small>
-              </div>)}
+              </button>)}
             </div>
           </div>
           <p className="activity-chart-note">Based On When Each Application Was Added</p>
