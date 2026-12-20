@@ -51,6 +51,7 @@ export default function ApplicationWorkspace({
   const [pending, setPending] = useState("");
   const [notice, setNotice] = useState("");
   const [followNotice, setFollowNotice] = useState("");
+  const [showAllCompleted, setShowAllCompleted] = useState(false);
   const [addedWeek, setAddedWeek] = useState(initialAddedWeek);
   const [now, setNow] = useState(() => Date.now());
 
@@ -107,8 +108,8 @@ export default function ApplicationWorkspace({
     .sort((a, b) => new Date(a.followUpAt) - new Date(b.followUpAt));
   const completedReminders = applications
     .filter(item => item.followUpAt && item.followUpCompletedAt)
-    .sort((a, b) => new Date(b.followUpCompletedAt) - new Date(a.followUpCompletedAt))
-    .slice(0, 4);
+    .sort((a, b) => new Date(b.followUpCompletedAt) - new Date(a.followUpCompletedAt));
+  const visibleCompletedReminders = showAllCompleted ? completedReminders : completedReminders.slice(0, 4);
 
   async function changeStatus(item, status) {
     setPending(item._id);
@@ -153,8 +154,12 @@ export default function ApplicationWorkspace({
 />
         ))}
         {completedReminders.length > 0 && <section className="completed-followups" aria-labelledby="completed-followups-title">
-          <div className="completed-followups-heading"><h3 id="completed-followups-title">Recently Completed</h3><span>{completedReminders.length}</span></div>
-          {completedReminders.map(item => <div className="completed-followup-row" key={item._id}>
+          <div className="completed-followups-heading"><h3 id="completed-followups-title">Recently Completed</h3>
+            <div><span>{completedReminders.length}</span>{completedReminders.length > 4 && <button type="button" onClick={() => setShowAllCompleted(value => !value)}>
+              {showAllCompleted ? "Show Less" : `Show All ${completedReminders.length}`}
+            </button>}</div>
+          </div>
+          {visibleCompletedReminders.map(item => <div className="completed-followup-row" key={item._id}>
             <span className="completed-followup-check" aria-hidden="true">✓</span>
             <span className="completed-followup-copy"><strong>{item.company}</strong><small>{item.role} · Completed {new Date(item.followUpCompletedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</small></span>
             <button type="button" disabled={pending === item._id} onClick={() => reopenFollowUp(item)}>{pending === item._id ? "Saving…" : "Reopen"}</button>
