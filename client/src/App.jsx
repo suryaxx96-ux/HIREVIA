@@ -275,7 +275,7 @@ function App() {
 
         if (response.status === 401) {
           sessionStorage.removeItem("hirevia_token");
-          setMessage("Session expired. Please sign in again.");
+          setMessage("Session Expired. Please Sign In Again.");
           return;
         }
 

@@ -257,22 +257,30 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
       </header>
 
       <section className="dash-content">
-        <div className="dash-title">
-          <div>
-            <h1>Your Career Dashboard</h1>
+        {page === "Home" && <>
+          <div className="dash-title">
+            <div>
+              <span className="dash-kicker">YOUR JOB SEARCH, IN ONE PLACE</span>
+              <h1>Your Career Dashboard</h1>
               <p>Welcome Back, {user.name}. Here’s A Snapshot Of Your Job Search</p>
+            </div>
+            <button onClick={addNew}>+ Add Application</button>
           </div>
-          <button onClick={addNew}>+ Add Application</button>
-        </div>
+          <div className="metric-grid">
+            {metrics.map(([label, value]) => (
+              <article className="metric-card" key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </article>
+            ))}
+          </div>
+        </>}
 
-        <div className="metric-grid">
-          {metrics.map(([label, value]) => (
-            <article className="metric-card" key={label}>
-              <span>{label}</span>
-              <strong>{value}</strong>
-            </article>
-          ))}
-        </div>
+        {page === "Applications" && <div className="dash-title page-specific-title">
+          <div><span className="dash-kicker">YOUR OPPORTUNITIES</span><h1>Applications</h1>
+            <p>Track Each Role, Update Its Status, And Keep Important Dates Close</p></div>
+          <button onClick={addNew}>+ Add Application</button>
+        </div>}
 
         {page === "Home" && (
           <div className="dash-home-overview">

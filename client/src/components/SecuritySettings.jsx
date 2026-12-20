@@ -117,6 +117,8 @@ export default function SecuritySettings({ onLogout }) {
 
   return (
     <section className="security-panel" aria-labelledby="security-title">
+      <div className="security-layout">
+        <div className="security-controls">
       <div className="security-panel-heading">
         <div>
           <h2 id="security-title">Two-Factor Authentication</h2>
@@ -195,6 +197,25 @@ export default function SecuritySettings({ onLogout }) {
         {!currentSessionTracked && <p className="security-small-note">This sign-in started before session tracking. Signing out other devices will also refresh this session.</p>}
         <p className="security-small-note">Signing out other devices also invalidates older sessions that aren’t listed yet.</p>
       </section>
+        </div>
+        <aside className="security-overview" aria-label="Security Overview">
+          <span className="security-overview-kicker">ACCOUNT PROTECTION</span>
+          <h3>Security At A Glance</h3>
+          <p>A Clear View Of The Steps Protecting Your HIREVIA Account</p>
+          <div className="security-overview-card">
+            <span className="security-overview-icon">{enabled ? "✓" : "＋"}</span>
+            <div><strong>Two-Factor Sign-In</strong><small>{enabled ? "Enabled For This Account" : "Add A Second Sign-In Check"}</small></div>
+            <span className={`security-mini-status${enabled ? " on" : ""}`}>{enabled ? "On" : "Off"}</span>
+          </div>
+          <div className="security-overview-card">
+            <span className="security-overview-icon">⌁</span>
+            <div><strong>Active Devices</strong><small>Review Where Your Account Is Signed In</small></div>
+            <span className="security-mini-count">{sessions.length}</span>
+          </div>
+          <div className="security-overview-tip"><strong>A Good Next Step</strong>
+            <p>Turn On Two-Factor Authentication And Keep Your Backup Codes Somewhere Private</p></div>
+        </aside>
+      </div>
     </section>
   );
 }
