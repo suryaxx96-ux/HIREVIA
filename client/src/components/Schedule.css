@@ -150,3 +150,28 @@
   .schedule-panel > p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .calendar-event { font-size: 8px; }
 }
+.schedule-upcoming-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+.schedule-upcoming-heading h3 { margin: 0; color: #332b49; font-size: 14px; }
+.schedule-upcoming-heading > span { color: #706985; font-size: 10px; font-weight: 700; }
+.schedule-empty { margin: 0; padding: 12px; border: 1px dashed #ddd6ed; border-radius: 10px; background: #fbfaff; color: #655f72; font-size: 11px !important; line-height: 1.5 !important; }
+.schedule-next-event { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 11px; border: 1px solid #e3ddf0; border-radius: 11px; background: linear-gradient(120deg, #f8f6ff, #fff); color: #332d45; text-align: left; cursor: pointer; }
+.schedule-next-event:hover { border-color: #cfc5ed; box-shadow: 0 5px 15px #3827520b; }
+.schedule-event-symbol { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #eeeaff; color: #5542c2; font-size: 18px; font-weight: 800; }
+.schedule-event-symbol.follow { background: #e5f6ed; color: #176943; }
+.schedule-next-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.schedule-next-copy small { color: #6657b0; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.schedule-next-copy strong, .schedule-next-copy > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-next-copy strong { color: #332d45; font-size: 12px; }
+.schedule-next-copy > span { color: #676174; font-size: 10px; }
+.schedule-next-event time { flex: 0 0 auto; color: #625c71; font-size: 10px; font-weight: 650; text-align: right; }
+.schedule-panel .schedule-next-event + .reminder-row { margin-top: 7px; }
+.schedule-panel .reminder-row { min-width: 0; padding: 8px 10px; font-size: 10px; }
+.schedule-panel .reminder-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-panel .reminder-row time { flex: 0 0 auto; font-size: 10px; }
+.dash-recent-row { gap: 9px; }
+.dash-recent-time { flex: 0 0 auto; color: #797386; font-size: 10px; }
+@media (max-width: 520px) {
+  .schedule-next-event { align-items: flex-start; flex-wrap: wrap; }
+  .schedule-next-event time { margin-left: 44px; text-align: left; }
+  .dash-recent-time { display: none; }
+}

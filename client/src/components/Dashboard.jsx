@@ -222,6 +222,10 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     ["Applied", applications.filter(a => a.status === "Applied").length]
   ];
 
+  const recentApplications = [...applications].sort((a, b) =>
+    new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
+  ).slice(0, 4);
+
   const navItems = [
     ["Home", "⌂"], ["Applications", "▣"], ["Analytics", "◔"],
     ["Skill Gap", "✧"], ["Resumes", "▤"], ["Security", "⚙"]
@@ -287,10 +291,10 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             <Schedule applications={applications} onEdit={edit} />
             <section className="dash-getting-started">
               <div className="dash-getting-heading">
-                <div><span className="dash-kicker">RECENT ACTIVITY</span><h2>Your Search At A Glance</h2></div>
+                <div><span className="dash-kicker">LATEST UPDATES</span><h2>Recent Applications</h2></div>
                 <button type="button" onClick={() => setPage("Applications")}>View Applications</button>
               </div>
-              <p>See the roles you’re tracking and their latest status, all in one place</p>
+              <p>Pick Up Where You Left Off. Your Most Recently Updated Roles Are Here</p>
               <div className="dash-recent-applications">
                 {applications.length === 0 ? (
                   <div className="dash-empty-state">
@@ -298,11 +302,12 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
                     <strong>No Applications Yet</strong>
                     <p>Your recent roles will appear here after you add an application</p>
                   </div>
-                ) : applications.slice(0, 4).map(item => (
+                ) : recentApplications.map(item => (
                   <button className="dash-recent-row" key={item._id} type="button" onClick={() => edit(item)}>
                     <span className="dash-company-mark" aria-hidden="true">{(item.company || "H").trim().charAt(0).toUpperCase()}</span>
                     <span className="dash-recent-copy"><strong>{item.company}</strong><small>{item.role}</small></span>
                     <span className={`dash-recent-status status-${(item.status || "saved").toLowerCase()}`}>{item.status}</span>
+                    <time className="dash-recent-time" dateTime={item.updatedAt || item.createdAt}>{item.updatedAt || item.createdAt ? new Date(item.updatedAt || item.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Recently"}</time>
                   </button>
                 ))}
               </div>

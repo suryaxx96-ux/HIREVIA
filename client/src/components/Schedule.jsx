@@ -88,18 +88,20 @@ export default function Schedule({ applications, onEdit }) {
         })}
       </div>
 
-      <h3>Upcoming Reminders</h3>
-      {upcoming.length === 0 && <p>No Events Yet</p>}
-      {upcoming.map(event => (
-        <button
-          className="reminder-row"
-          key={event.item._id + event.type}
-          onClick={() => onEdit(event.item)}
-        >
-          <span>{event.type} · {event.item.company}</span>
-          <time>{event.date.toLocaleString()}</time>
+      <div className="schedule-upcoming-heading"><h3>Coming Up</h3><span>{upcoming.length} {upcoming.length === 1 ? "Event" : "Events"}</span></div>
+      {upcoming.length === 0 ? <p className="schedule-empty">Nothing Scheduled Yet. Add An Interview Or Follow-Up To See It Here</p> : <>
+        <button className="schedule-next-event" type="button" onClick={() => onEdit(upcoming[0].item)}>
+          <span className={"schedule-event-symbol " + (upcoming[0].type === "Follow-up" ? "follow" : "interview")} aria-hidden="true">{upcoming[0].type === "Interview" ? "↗" : "✓"}</span>
+          <span className="schedule-next-copy"><small>NEXT {upcoming[0].type.toUpperCase()}</small><strong>{upcoming[0].item.company}</strong><span>{upcoming[0].item.role}</span></span>
+          <time dateTime={upcoming[0].date.toISOString()}>{upcoming[0].date.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</time>
         </button>
-      ))}
+        {upcoming.slice(1, 3).map(event => (
+          <button className="reminder-row" key={event.item._id + event.type} onClick={() => onEdit(event.item)}>
+            <span>{event.type} · {event.item.company}</span>
+            <time dateTime={event.date.toISOString()}>{event.date.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</time>
+          </button>
+        ))}
+      </>}
     </section>
   );
 }
