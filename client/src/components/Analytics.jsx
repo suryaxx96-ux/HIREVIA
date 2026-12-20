@@ -65,12 +65,39 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
     }
   }
 
+  function exportAnalytics() {
+    const rows = [
+      ["Metric", "Value", "Details"],
+      ["Tracked Applications", total, "Across All Stages"],
+      ["Interview Rate", `${interviewRate}%`, `${counts.Interview} Applications`],
+      ["Offer Rate", `${offerRate}%`, `${counts.Offer} Applications`],
+      ...statuses.map(status => [
+        `${status} Applications`, counts[status], `${total ? Math.round((counts[status] / total) * 100) : 0}% Of Tracked Applications`
+      ]),
+      ["Weekly Application Goal", weeklyGoal, "Applications Per Week"],
+      ["Applications Added This Week", thisWeekApplications, `${weeklyGoalProgress}% Of Weekly Goal`],
+      ...weeklyActivity.map(week => [
+        `Week Of ${week.label}`, week.count, week.current ? "Current Week" : "Weekly Activity"
+      ])
+    ];
+    const csv = rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `hirevia-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <section className="analytics-panel">
       <div className="analytics-heading">
         <div><span className="analytics-kicker">APPLICATION INSIGHTS</span><h2>Analytics</h2>
           <p>See Where Your Search Stands And How It Is Moving Forward</p>
         </div>
+        <button type="button" className="analytics-export-button" onClick={exportAnalytics}>Export Analytics</button>
       </div>
 
       <div className="analytics-summary">

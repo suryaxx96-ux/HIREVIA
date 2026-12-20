@@ -1,6 +1,9 @@
 .analytics-panel { margin: 0; padding: 26px; border: 1px solid #e4def2; border-radius: 16px; background: linear-gradient(145deg, #fff, #fbfaff); box-shadow: 0 12px 32px #3827520c; }
 .analytics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .analytics-heading > div { min-width: 0; }
+.analytics-export-button { flex: 0 0 auto; min-height: 36px; padding: 0 12px; border: 1px solid #ded8ee; border-radius: 8px; background: #fff; color: #5140c4; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.analytics-export-button:hover { border-color: #b9adef; background: #f8f6ff; }
+.analytics-export-button:focus-visible { outline: 2px solid #765fe5; outline-offset: 3px; }
 .analytics-kicker, .analytics-section-kicker { color: #6657b0; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 .analytics-heading h2 { margin: 6px 0 0; color: #241d38; font-size: 24px; letter-spacing: -.035em; }
 .analytics-heading p { margin: 5px 0 0; color: #5d5870; font-size: 13px; line-height: 1.6; }
@@ -71,4 +74,4 @@
 .activity-week small { color: #746d84; font-size: 9px; white-space: nowrap; }
 .activity-chart-note { margin: 9px 0 0; color: #817b8d; font-size: 10px; }
 @media (max-width: 820px) { .analytics-detail-grid { grid-template-columns: 1fr; } .analytics-card-description { min-height: 0; } }
-@media (max-width: 640px) { .analytics-momentum { align-items: flex-start; flex-direction: column; } .analytics-momentum-change { align-self: flex-start; } .analytics-weekly-goal-heading { align-items: flex-start; flex-direction: column; } .analytics-panel { padding: 18px; } .analytics-summary { grid-template-columns: 1fr 1fr; gap: 8px; } .analytics-summary > div:first-child { grid-column: 1 / -1; } .analytics-summary strong { font-size: 25px; } .analytics-detail-card { padding: 14px; } .activity-bars { gap: 3px; } .activity-week small { font-size: 8px; } }
+@media (max-width: 640px) { .analytics-heading { align-items: flex-start; flex-direction: column; } .analytics-momentum { align-items: flex-start; flex-direction: column; } .analytics-momentum-change { align-self: flex-start; } .analytics-weekly-goal-heading { align-items: flex-start; flex-direction: column; } .analytics-panel { padding: 18px; } .analytics-summary { grid-template-columns: 1fr 1fr; gap: 8px; } .analytics-summary > div:first-child { grid-column: 1 / -1; } .analytics-summary strong { font-size: 25px; } .analytics-detail-card { padding: 14px; } .activity-bars { gap: 3px; } .activity-week small { font-size: 8px; } }
