@@ -79,6 +79,12 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
     setSelectedDate(dateKey(nextMonth));
   }
 
+  function goToToday() {
+    const now = new Date();
+    setMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+    setSelectedDate(dateKey(now));
+  }
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const upcoming = events.filter(event => event.date >= today);
@@ -225,6 +231,8 @@ export default function Schedule({ applications, onEdit, onReminderChange }) {
             month: "long", year: "numeric"
           })}</strong>
           <button onClick={() => moveMonth(1)} aria-label="Next month">→</button>
+          <button className="schedule-today" type="button" onClick={goToToday}
+            disabled={month.getFullYear() === new Date().getFullYear() && month.getMonth() === new Date().getMonth() && selectedDate === dateKey(new Date())}>Today</button>
           <button className="schedule-export" type="button" onClick={exportMonth}>Export Month · {monthEvents.length}</button>
         </div>
       </div>

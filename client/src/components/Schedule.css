@@ -16,6 +16,10 @@
 .schedule-controls button { padding: 8px 12px; }
 .schedule-controls .schedule-export { margin-left: 8px; padding: 8px 11px; border: 1px solid #ddd6ee; border-radius: 8px; background: #f7f5ff; color: #493ba3; font: inherit; font-size: 11px; font-weight: 750; white-space: nowrap; cursor: pointer; }
 .schedule-controls .schedule-export:hover { border-color: #c9c0e8; background: #f0edff; }
+.schedule-controls .schedule-today { width: auto; min-width: 46px; height: 34px; padding: 0 9px; border: 1px solid #ddd6ee; background: #fff; color: #5140c7; font-size: 10px; font-weight: 750; }
+.schedule-controls .schedule-today:hover:not(:disabled) { border-color: #c9c0e8; background: #f7f5ff; }
+.schedule-controls .schedule-today:disabled { opacity: .55; cursor: default; }
+.schedule-controls .schedule-today:focus-visible, .schedule-controls .schedule-export:focus-visible { outline: 2px solid #765fe5; outline-offset: 3px; }
 .schedule-export-notice { margin: 8px 0 12px; color: #5141a3; font-size: 11px; }
 
 .schedule-grid {
