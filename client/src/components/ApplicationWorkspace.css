@@ -134,14 +134,20 @@
   .workspace-reminders, .applications-panel { padding: 17px; }
   .application-row select { width: 100%; }
 }
-.application-stage-summary { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 16px 0 13px; }
-.application-stage-summary button { display: grid; gap: 6px; min-width: 0; padding: 11px 12px; border: 1px solid #ebe6f3; border-radius: 10px; background: #fff; color: #635d70; text-align: left; cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.application-stage-summary { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 12px; }
+.application-stage-summary button { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 0 10px; border: 1px solid #e9e4f1; border-radius: 9px; background: #fff; color: #5c566d; font: inherit; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
 .application-stage-summary button:hover { border-color: #d4cbed; background: #fbfaff; }
-.application-stage-summary button.active { border-color: #bbb0ee; background: #f5f2ff; box-shadow: inset 0 0 0 1px #dcd5f7; }
-.application-stage-summary button span { overflow: hidden; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.application-stage-summary button strong { color: #302a43; font-size: 21px; line-height: 1; }
+.application-stage-summary button.active { border-color: #cfc6ed; background: #f3f0ff; color: #4333a8; }
+.application-stage-summary button span { font-size: 11px; font-weight: 700; }
+.application-stage-summary button strong { min-width: 18px; color: #39324b; font-size: 11px; text-align: center; }
+.stage-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #9991b6; }
+.stage-dot.all { background: #6654d9; }
+.stage-saved .stage-dot { background: #6554d6; }
+.stage-applied .stage-dot { background: #3772ca; }
+.stage-interview .stage-dot { background: #8757bd; }
+.stage-offer .stage-dot { background: #168a67; }
+.stage-rejected .stage-dot { background: #b8495d; }
 .application-date-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
 .application-date-filters button { min-height: 33px; padding: 0 11px; border: 1px solid #e6e1ef; border-radius: 999px; background: #fff; color: #5c566d; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 .application-date-filters button[aria-pressed="true"] { border-color: #cfc6ed; background: #f0edff; color: #4939b5; }
-@media (max-width: 1000px) { .application-stage-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .application-stage-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .application-date-filters { gap: 5px; } }
+@media (max-width: 520px) { .application-stage-summary { gap: 5px; } .application-stage-summary button { min-height: 33px; padding: 0 8px; } .application-date-filters { gap: 5px; } }

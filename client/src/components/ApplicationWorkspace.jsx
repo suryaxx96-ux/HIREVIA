@@ -130,15 +130,15 @@ export default function ApplicationWorkspace({
           </button>
         </div>
 
-        <div className="application-stage-summary" aria-label="Application counts by stage">
+        {view === "list" && <div className="application-stage-summary" aria-label="Filter applications by status">
           <button type="button" className={filter === "All" ? "active" : ""} aria-pressed={filter === "All"} onClick={() => setFilter("All")}>
-            <span>All Roles</span><strong>{applications.length}</strong>
+            <i className="stage-dot all" aria-hidden="true" /><span>All Roles</span><strong>{applications.length}</strong>
           </button>
-          {statuses.map(status => <button type="button" key={status} className={filter === status ? "active" : ""}
+          {statuses.map(status => <button type="button" key={status} className={`${filter === status ? "active " : ""}stage-${status.toLowerCase()}`}
             aria-pressed={filter === status} onClick={() => setFilter(filter === status ? "All" : status)}>
-            <span>{status}</span><strong>{stageCounts[status]}</strong>
+            <i className="stage-dot" aria-hidden="true" /><span>{status}</span><strong>{stageCounts[status]}</strong>
           </button>)}
-        </div>
+        </div>}
 
         <div className="application-date-filters" role="group" aria-label="Filter by scheduled date">
           {["All", "Interviews", "Follow-Ups"].map(option => <button type="button" key={option}
