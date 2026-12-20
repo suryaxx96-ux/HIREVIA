@@ -84,6 +84,19 @@ function parseApplicationCSV(text) {
   return applications;
 }
 
+function downloadCSVTemplate() {
+  const headers = ["Company", "Role", "Status", "Resume", "Interview", "Follow-up"];
+  const content = "\uFEFF" + headers.map(value => `"${value}"`).join(",") + "\r\n";
+  const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "hirevia-application-template.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function exportCSV(items) {
   const rows = [
     ["Company", "Role", "Status", "Resume", "Interview", "Follow-up"],
@@ -292,6 +305,7 @@ export default function ApplicationWorkspace({
           <h2>Applications</h2>
           <div className="workspace-heading-actions">
             <input ref={fileInputRef} type="file" accept=".csv,text/csv" onChange={selectImportFile} hidden />
+            <button type="button" onClick={downloadCSVTemplate}>Download Template</button>
             <button type="button" onClick={() => fileInputRef.current?.click()}>Import CSV</button>
             <button type="button" disabled={!visible.length} onClick={() => exportCSV(visible)}>Export CSV</button>
           </div>
