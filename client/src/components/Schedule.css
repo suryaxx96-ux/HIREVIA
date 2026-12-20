@@ -105,18 +105,26 @@
   background: transparent;
 }
 .weekday { color: #716a80; font-size: 11px; font-weight: 750; }
-.calendar-day { position: relative; min-height: 58px; align-items: flex-start; color: #383247; font-size: 12px; }
+.calendar-day { position: relative; display: grid; min-height: 64px; place-items: center; color: #383247; font-size: 12px; text-align: center; }
 .calendar-day:not(.blank):hover { background: #f7f5fc; }
 .calendar-day.blank { min-height: 58px; background: transparent; }
 .calendar-day.is-today { background: #f0edff; color: #3d2caa; font-weight: 800; }
-.calendar-day.is-today > span { display: grid; width: 26px; height: 26px; margin-top: -3px; place-items: center; border-radius: 9px; background: #5e4cdb; color: white; }
+.calendar-day.is-today > span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: #5e4cdb; color: white; }
 .calendar-event {
-  align-self: end;
-  max-width: 100%;
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  overflow: hidden;
+  max-width: calc(100% - 6px);
+  padding: 2px 3px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 5px;
   background: #eeeaff;
   color: #4434aa;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: left;
 }
 .calendar-event.follow { background: #e8f6ef; color: #176943; }
@@ -138,5 +146,7 @@
   .schedule-grid { gap: 2px; }
   .calendar-day { min-height: 48px; }
   .calendar-day.blank { min-height: 48px; }
+  .calendar-day { min-height: 50px; }
+  .schedule-panel > p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .calendar-event { font-size: 8px; }
 }

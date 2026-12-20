@@ -25,6 +25,7 @@ app.use(helmet({
   } }
 }));
 app.use(cors({ origin: "http://localhost:5173" }));
+app.use("/api/resumes", express.json({ limit: "8mb" }));
 app.use(express.json({ limit: "100kb" }));
 
 if (process.env.NODE_ENV === "production") {

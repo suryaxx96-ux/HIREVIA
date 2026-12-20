@@ -223,8 +223,8 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   ];
 
   const navItems = [
-    ["Home", "⌂"], ["Applications", "▣"], ["Calendar", "▦"],
-    ["Analytics", "◔"], ["Skill Gap", "✧"], ["Resumes", "▤"], ["Security", "⚙"]
+    ["Home", "⌂"], ["Applications", "▣"], ["Analytics", "◔"],
+    ["Skill Gap", "✧"], ["Resumes", "▤"], ["Security", "⚙"]
   ];
 
 
@@ -301,7 +301,6 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             </section>
           </div>
         )}
-        {page === "Calendar" && <Schedule applications={applications} onEdit={edit} />}
         {page === "Analytics" && <Analytics applications={applications} />}
         {page === "Skill Gap" && <SkillGap applications={applications} />}
         {page === "Resumes" && <Resumes />}

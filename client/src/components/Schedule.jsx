@@ -71,12 +71,14 @@ export default function Schedule({ applications, onEdit }) {
           return (
             <div className={"calendar-day" + (key === dateKey(new Date()) ? " is-today" : "")} key={key}>
               <span>{i + 1}</span>
-              {events.filter(event => dateKey(event.date) === key)
+              {events.filter(event => dateKey(event.date) === key).slice(0, 1)
                 .map(event => (
                   <button
                     className={"calendar-event " + (event.type === "Follow-up" ? "follow" : "")}
                     key={event.item._id + event.type}
                     onClick={() => onEdit(event.item)}
+                    aria-label={`${event.type} for ${event.item.company}`}
+                    title={`${event.type} · ${event.item.company}`}
                   >
                     {event.type} · {event.item.company}
                   </button>
@@ -87,7 +89,7 @@ export default function Schedule({ applications, onEdit }) {
       </div>
 
       <h3>Upcoming Reminders</h3>
-      {upcoming.length === 0 && <p>No Upcoming Events Scheduled. Add Interview Or Follow-Up Dates To Your Applications To See Them Here</p>}
+      {upcoming.length === 0 && <p>No Events Yet</p>}
       {upcoming.map(event => (
         <button
           className="reminder-row"

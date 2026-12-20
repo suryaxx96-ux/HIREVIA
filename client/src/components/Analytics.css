@@ -53,10 +53,11 @@
   background: linear-gradient(145deg, #fff, #fbfaff);
   box-shadow: 0 12px 32px #3827520c;
 }
-.analytics-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.analytics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.analytics-heading > div { min-width: 0; }
 .analytics-kicker { color: #6657b0; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 .analytics-heading h2 { margin: 6px 0 0; color: #241d38; font-size: 24px; letter-spacing: -.035em; }
-.analytics-heading > p { max-width: 42ch; margin: 0; color: #5d5870; font-size: 13px; line-height: 1.6; }
+.analytics-heading p { margin: 5px 0 0; color: #5d5870; font-size: 13px; line-height: 1.6; }
 .analytics-summary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

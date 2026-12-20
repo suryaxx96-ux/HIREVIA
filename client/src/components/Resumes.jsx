@@ -1,36 +1,37 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./Resumes.css";
+
+const starterContent = "Professional Summary\n\nExperience\n\nEducation\n\nSkills\n\nProjects And Certifications";
+const supportedTypes = new Set(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain"]);
 
 async function request(path = "", options = {}) {
   const token = sessionStorage.getItem("hirevia_token");
-
   if (!token) throw new Error("Please sign in again.");
-
   const response = await fetch("/api/resumes" + path, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + token
-    }
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }
   });
-
   const data = await response.json();
-
-  if (response.status === 401) {
-    throw new Error("Session expired. Please sign in again.");
-  }
-
-  if (!response.ok) {
-    throw new Error(data.message || "Resume request failed.");
-  }
-
+  if (response.status === 401) throw new Error("Session expired. Please sign in again.");
+  if (!response.ok) throw new Error(data.message || "Resume request failed.");
   return data;
+}
+
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could Not Read This File. Try Another Document"));
+    reader.readAsDataURL(file);
+  });
 }
 
 export default function Resumes() {
   const [resumes, setResumes] = useState([]);
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("Resume");
   const [content, setContent] = useState("");
+  const [attachment, setAttachment] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -39,143 +40,125 @@ export default function Resumes() {
 
   useEffect(() => {
     let active = true;
-
-    request()
-      .then(data => {
-        if (active) setResumes(data.resumes);
-      })
-      .catch(err => {
-        if (active) setError(err.message);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
+    request().then(data => { if (active) setResumes(data.resumes); })
+      .catch(err => { if (active) setError(err.message); })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
   function createNew() {
-    setEditing(null);
-    setTitle("");
-    setContent("");
-    setError("");
-    setShowForm(true);
-  }
-
-  function insertOutline() {
-    if (content.trim()) return;
-    setContent("Professional Summary\n\nExperience\n\nEducation\n\nSkills\n\nProjects And Certifications");
+    setEditing(null); setTitle(""); setCategory("Resume"); setContent(starterContent);
+    setAttachment(null); setError(""); setShowForm(true);
   }
 
   function edit(resume) {
-    setEditing(resume._id);
-    setTitle(resume.title);
-    setContent(resume.content);
+    setEditing(resume._id); setTitle(resume.title); setCategory(resume.category || "Resume");
+    setContent(resume.content || ""); setAttachment(resume.fileData ? {
+      fileName: resume.fileName, fileType: resume.fileType, fileData: resume.fileData
+    } : null);
+    setError(""); setShowForm(true);
+  }
+
+  async function chooseFile(file) {
     setError("");
-    setShowForm(true);
+    if (!file) { setAttachment(null); return; }
+    const extension = file.name.split(".").pop().toLowerCase();
+    const allowed = ["pdf", "doc", "docx", "txt"].includes(extension);
+    if (!allowed || (file.type && !supportedTypes.has(file.type))) {
+      setError("Choose A PDF, Word, Or Text Document"); return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Choose A Document Smaller Than 5 MB"); return;
+    }
+    try {
+      setAttachment({ fileName: file.name, fileType: file.type || "application/octet-stream", fileData: await readFile(file) });
+    } catch (err) { setError(err.message); }
   }
 
   async function save(event) {
-    event.preventDefault();
-    setSaving(true);
-    setError("");
-
+    event.preventDefault(); setSaving(true); setError("");
     try {
+      const payload = { title, category, content, ...(attachment || { fileName: "", fileType: "", fileData: "" }) };
       const data = await request(editing ? "/" + editing : "", {
-        method: editing ? "PATCH" : "POST",
-        body: JSON.stringify(editing
-          ? { content }
-          : { title, content })
+        method: editing ? "PATCH" : "POST", body: JSON.stringify(payload)
       });
-
       setResumes(current => editing
-        ? current.map(r => r._id === editing ? data.resume : r)
+        ? current.map(item => item._id === editing ? data.resume : item)
         : [data.resume, ...current]);
-
       setShowForm(false);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
+    } catch (err) { setError(err.message); }
+    finally { setSaving(false); }
   }
 
   async function remove(resume) {
-    if (!window.confirm("Delete this resume version permanently?")) return;
-
-    setSaving(true);
-    setError("");
-
+    if (!window.confirm("Delete This Document Permanently?")) return;
+    setSaving(true); setError("");
     try {
       await request("/" + resume._id, { method: "DELETE" });
-      setResumes(current => current.filter(r => r._id !== resume._id));
+      setResumes(current => current.filter(item => item._id !== resume._id));
       if (editing === resume._id) setShowForm(false);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
+    } catch (err) { setError(err.message); }
+    finally { setSaving(false); }
   }
 
   return (
     <section className="resumes-panel">
       <div className="resumes-heading">
-        <div>
-          <h2>Resume Versions</h2>
-          <p>Keep tailored versions of your experience ready for the roles you’re pursuing</p>
-        </div>
-        <button onClick={createNew}>+ New Resume</button>
+        <div><span className="resume-kicker">YOUR DOCUMENT LIBRARY</span><h2>Resumes And Documents</h2>
+          <p>Keep A Tailored Copy Ready For Each Opportunity</p></div>
+        <button onClick={createNew}>+ Add Document</button>
       </div>
 
       {error && <p role="alert" className="dash-error">{error}</p>}
-      {loading && <p>Loading resumes...</p>}
-
+      {loading && <p>Loading Your Documents…</p>}
       {!loading && resumes.length === 0 && !showForm && (
-        <p>No Resume Versions Yet. Create One To Keep Your Experience Ready For An Application</p>
+        <div className="resume-empty"><span aria-hidden="true">▤</span><strong>Your Library Is Ready</strong>
+          <p>Add A Resume, CV, Cover Letter, Or Portfolio To Keep It Close While You Apply</p>
+          <button type="button" onClick={createNew}>Add Your First Document</button></div>
       )}
 
-      {showForm && (
-        <form className="resume-form" onSubmit={save}>
-          <label>
-            Version Name
-            <input value={title}
-              onChange={e => setTitle(e.target.value)}
-              disabled={Boolean(editing)}
-              maxLength={120} required />
+      {showForm && <form className="resume-form" onSubmit={save}>
+        <div className="resume-form-grid">
+          <label>Document Name
+            <input value={title} onChange={event => setTitle(event.target.value)} maxLength={120} required placeholder="For Example: Product Designer Resume" />
           </label>
-
-          <label>
-            Resume Content
-            <span className="resume-form-hint">Add The Sections That Fit Your Experience, Such As A Summary, Work History, Education, Or Skills</span>
-            <textarea value={content}
-              onChange={e => setContent(e.target.value)}
-              rows={12} maxLength={30000} required
-              placeholder="Write Or Paste Your Resume Here" />
+          <label>Category
+            <select value={category} onChange={event => setCategory(event.target.value)}>
+              {["Resume", "CV", "Cover Letter", "Portfolio", "Other"].map(value => <option key={value}>{value}</option>)}
+            </select>
           </label>
+        </div>
+        <label className="resume-upload">Upload A Document
+          <input type="file" accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+            onChange={event => chooseFile(event.target.files?.[0])} />
+          <span>PDF, Word, Or Text · Up To 5 MB · The Original File Will Be Kept For Download</span>
+        </label>
+        {attachment && <div className="resume-file-chip"><span>▤</span><strong>{attachment.fileName}</strong>
+          <button type="button" onClick={() => setAttachment(null)} aria-label="Remove uploaded document">Remove</button></div>}
+        <label>Editable Text
+          <span className="resume-form-hint">Paste Or Write Your Resume Here. You Can Edit These Suggested Headings Freely</span>
+          <textarea value={content} onChange={event => setContent(event.target.value)} rows={8} maxLength={30000}
+            placeholder="Add A Summary, Experience, Education, Or Skills" />
+        </label>
+        <div className="resume-actions">
+          <button disabled={saving}>{saving ? "Saving…" : "Save Document"}</button>
+          <button type="button" disabled={saving} onClick={() => setShowForm(false)}>Cancel</button>
+        </div>
+      </form>}
 
-          {!content.trim() && <button className="resume-outline-button" type="button" onClick={insertOutline}>Insert A Suggested Outline</button>}
-
-          <div className="resume-actions">
-            <button disabled={saving}>Save Resume</button>
-            <button type="button" disabled={saving}
-              onClick={() => setShowForm(false)}>Cancel</button>
+      <div className="resume-list">
+        {resumes.map(resume => <article className="resume-row" key={resume._id}>
+          <span className="resume-file-icon" aria-hidden="true">▤</span>
+          <div className="resume-row-copy"><div className="resume-row-title"><h3>{resume.title}</h3><span className="resume-category">{resume.category || "Resume"}</span></div>
+            <small>Updated {new Date(resume.updatedAt).toLocaleDateString()}{resume.fileName ? ` · ${resume.fileName}` : " · Editable Text"}</small>
           </div>
-        </form>
-      )}
-
-      {resumes.map(resume => (
-        <article className="resume-row" key={resume._id}>
-          <div>
-            <h3>{resume.title}</h3>
-            <small>Updated {new Date(resume.updatedAt).toLocaleDateString()}</small>
-          </div>
           <div className="resume-actions">
+            {resume.fileData && <a className="resume-download" href={resume.fileData} download={resume.fileName}>Download</a>}
             <button disabled={saving} onClick={() => edit(resume)}>Edit</button>
-            <button className="delete-button" disabled={saving}
-              onClick={() => remove(resume)}>Delete</button>
+            <button className="delete-button" disabled={saving} onClick={() => remove(resume)}>Delete</button>
           </div>
-        </article>
-      ))}
+        </article>)}
+      </div>
     </section>
   );
 }

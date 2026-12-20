@@ -53,8 +53,9 @@ export default function SkillGap({ applications }) {
   return (
     <section className="skill-panel">
       <div className="skill-heading">
-        <div><span className="skill-kicker">ROLE PREPARATION</span><h2>Skill Gap Analysis</h2></div>
-        <p>Compare The Skills You List With Skills Named In A Saved Job Description</p>
+        <div><span className="skill-kicker">ROLE PREPARATION</span><h2>Alignment</h2>
+          <p>See Which Of Your Skills Match Those Listed In A Saved Job Description</p>
+        </div>
       </div>
 
       <form onSubmit={compare} onChange={() => {

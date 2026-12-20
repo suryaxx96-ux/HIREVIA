@@ -18,8 +18,9 @@ export default function Analytics({ applications }) {
   return (
     <section className="analytics-panel">
       <div className="analytics-heading">
-        <div><span className="analytics-kicker">YOUR SEARCH DATA</span><h2>Application Analytics</h2></div>
-        <p>See How Your Tracked Applications Are Distributed By Status</p>
+        <div><span className="analytics-kicker">APPLICATION INSIGHTS</span><h2>Analytics</h2>
+          <p>See How Your Applications Are Progressing Through Each Stage</p>
+        </div>
       </div>
 
       <div className="analytics-summary">
@@ -36,7 +37,7 @@ export default function Analytics({ applications }) {
           <div className="analytics-row" key={status}>
             <div className="analytics-label">
               <span>{status}</span>
-              <strong>{counts[status]} ({percentage}%)</strong>
+              <strong>{percentage}%</strong>
             </div>
             <div className="analytics-track" role="progressbar" aria-label={`${status} Applications`}
               aria-valuemin="0" aria-valuemax="100" aria-valuenow={percentage}>

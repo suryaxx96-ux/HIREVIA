@@ -98,9 +98,9 @@ export default function ApplicationWorkspace({
   return (
     <div className="workspace-tools">
       <section className="workspace-reminders">
-        <h2>Follow-Up Priorities</h2>
+        <h2>Reminders</h2>
         {reminders.length === 0 ? (
-          <p>You’re All Caught Up. No Follow-Ups Are Due In The Next Seven Days</p>
+          <p>No Follow-Ups Need Your Attention This Week</p>
         ) : reminders.map(item => (
           <FollowUpActions
   key={item._id}
@@ -124,7 +124,7 @@ export default function ApplicationWorkspace({
           {["list", "board"].map(option => (
             <button type="button" key={option} aria-pressed={view === option}
               onClick={() => setView(option)}>
-              {option === "list" ? "List view" : "Pipeline board"}
+              {option === "list" ? "List" : "Board"}
             </button>
           ))}
         </div>
