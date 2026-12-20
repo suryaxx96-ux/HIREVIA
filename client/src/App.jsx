@@ -669,7 +669,7 @@ function App() {
 
             {mode === "register" && <button type="button" className="switch" disabled={loading}
               onClick={() => navigateToAuthPage("login")}>
-              Already have an account? Sign in
+              Already Have An Account? Sign In
             </button>}
             </>}
           </>
