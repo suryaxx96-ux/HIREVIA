@@ -35,6 +35,14 @@
 .analytics-fill.interview { background: #8757df; }
 .analytics-fill.offer { background: #169873; }
 .analytics-fill.rejected { background: #d65b69; }
+.analytics-momentum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 11px 12px; border: 1px solid #ebe6f4; border-radius: 10px; background: linear-gradient(120deg, #faf8ff, #fff); }
+.analytics-momentum > div { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 2px 7px; }
+.analytics-momentum > div > span { grid-column: 1 / -1; color: #625c71; font-size: 10px; font-weight: 700; }
+.analytics-momentum > div > strong { color: #4938bb; font-size: 23px; letter-spacing: -.04em; }
+.analytics-momentum > div > small { color: #777184; font-size: 10px; }
+.analytics-momentum-change { flex: 0 1 auto; padding: 6px 9px; border-radius: 999px; color: #625c71; background: #f0eef4; font-size: 9px; font-weight: 750; text-align: center; }
+.analytics-momentum-change.positive { color: #176b43; background: #e9f7ef; }
+.analytics-momentum-change.negative { color: #81531d; background: #fff5e7; }
 .activity-chart { padding: 12px 11px 9px; border: 1px solid #eeeaf4; border-radius: 11px; background: linear-gradient(180deg, #fdfcff, #faf9fe); }
 .activity-chart-grid { display: flex; justify-content: space-between; gap: 8px; color: #8a8497; font-size: 9px; }
 .activity-bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: clamp(4px, 1vw, 11px); height: 162px; padding: 10px 2px 0; border-bottom: 1px solid #e9e4f0; }
@@ -46,4 +54,4 @@
 .activity-week small { color: #746d84; font-size: 9px; white-space: nowrap; }
 .activity-chart-note { margin: 9px 0 0; color: #817b8d; font-size: 10px; }
 @media (max-width: 820px) { .analytics-detail-grid { grid-template-columns: 1fr; } .analytics-card-description { min-height: 0; } }
-@media (max-width: 640px) { .analytics-panel { padding: 18px; } .analytics-summary { grid-template-columns: 1fr 1fr; gap: 8px; } .analytics-summary > div:first-child { grid-column: 1 / -1; } .analytics-summary strong { font-size: 25px; } .analytics-detail-card { padding: 14px; } .activity-bars { gap: 3px; } .activity-week small { font-size: 8px; } }
+@media (max-width: 640px) { .analytics-momentum { align-items: flex-start; flex-direction: column; } .analytics-momentum-change { align-self: flex-start; } .analytics-panel { padding: 18px; } .analytics-summary { grid-template-columns: 1fr 1fr; gap: 8px; } .analytics-summary > div:first-child { grid-column: 1 / -1; } .analytics-summary strong { font-size: 25px; } .analytics-detail-card { padding: 14px; } .activity-bars { gap: 3px; } .activity-week small { font-size: 8px; } }

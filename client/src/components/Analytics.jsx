@@ -33,6 +33,14 @@ export default function Analytics({ applications, onSelectStatus }) {
   const offerRate = total ? Math.round((counts.Offer / total) * 100) : 0;
   const weeklyActivity = buildWeeklyActivity(applications);
   const maxWeekly = Math.max(1, ...weeklyActivity.map(week => week.count));
+  const latestFourWeeks = weeklyActivity.slice(4).reduce((sum, week) => sum + week.count, 0);
+  const priorFourWeeks = weeklyActivity.slice(0, 4).reduce((sum, week) => sum + week.count, 0);
+  const paceDifference = latestFourWeeks - priorFourWeeks;
+  const paceLabel = paceDifference > 0
+    ? `+${paceDifference} Vs. The Prior Four Weeks`
+    : paceDifference < 0
+      ? `${paceDifference} Vs. The Prior Four Weeks`
+      : "The Same Pace As The Prior Four Weeks";
 
   return (
     <section className="analytics-panel">
@@ -74,6 +82,12 @@ export default function Analytics({ applications, onSelectStatus }) {
           <div className="analytics-card-heading"><div><span className="analytics-section-kicker">RECENT MOMENTUM</span><h3 id="analytics-activity-title">Applications Added</h3></div>
             <span className="analytics-card-icon" aria-hidden="true">↗</span></div>
           <p className="analytics-card-description">New Applications Tracked Each Week</p>
+          <div className="analytics-momentum">
+            <div><span>Latest Four Weeks</span><strong>{latestFourWeeks}</strong><small>Applications Added</small></div>
+            <span className={`analytics-momentum-change${paceDifference > 0 ? " positive" : paceDifference < 0 ? " negative" : " steady"}`}>
+              {paceDifference === 0 && latestFourWeeks === 0 ? "No Applications Added In Either Period" : paceLabel}
+            </span>
+          </div>
           <div className="activity-chart" role="img" aria-label={`Weekly application additions: ${weeklyActivity.map(week => `${week.label}: ${week.count}`).join(", ")}`}>
             <div className="activity-chart-grid"><span>Applications</span><span>Weekly Activity</span></div>
             <div className="activity-bars">
