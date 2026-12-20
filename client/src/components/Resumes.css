@@ -47,5 +47,6 @@
 .resume-row-copy { display: grid; gap: 4px; }
 .resume-row small { margin-top: 0; }
 .resume-usage { color: #5242ad; font-size: 10px; font-weight: 700; }
+.resume-linked-roles { color: #766f83 !important; font-size: 10px !important; line-height: 1.45; white-space: normal !important; }
 .resume-filter-empty { margin: 0; padding: 15px; border: 1px dashed #ddd6eb; border-radius: 10px; background: #fbfaff; color: #696375; font-size: 12px; }
 @media (max-width: 640px) { .resume-category-filters { gap: 5px; } .resume-category-filters button { min-height: 32px; padding: 0 8px; } }

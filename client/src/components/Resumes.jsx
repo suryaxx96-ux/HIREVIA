@@ -106,7 +106,7 @@ export default function Resumes({ applications = [] }) {
   const visibleResumes = resumes.filter(resume =>
     categoryFilter === "All" || (resume.category || "Resume") === categoryFilter
   );
-  const linkedCount = title => applications.filter(application => application.resumeVersion === title).length;
+  const linkedApplications = title => applications.filter(application => application.resumeVersion === title);
 
   return (
     <section className="resumes-panel">
@@ -161,18 +161,22 @@ export default function Resumes({ applications = [] }) {
       </form>}
 
       <div className="resume-list">
-        {visibleResumes.map(resume => <article className="resume-row" key={resume._id}>
+        {visibleResumes.map(resume => {
+          const linked = linkedApplications(resume.title);
+          return <article className="resume-row" key={resume._id}>
           <span className="resume-file-icon" aria-hidden="true">▤</span>
           <div className="resume-row-copy"><div className="resume-row-title"><h3>{resume.title}</h3><span className="resume-category">{resume.category || "Resume"}</span></div>
             <small>Updated {new Date(resume.updatedAt).toLocaleDateString()}{resume.fileName ? ` · ${resume.fileName}` : " · Editable Text"}</small>
-            <span className="resume-usage">{linkedCount(resume.title)} {linkedCount(resume.title) === 1 ? "Application" : "Applications"}</span>
+            <span className="resume-usage">{linked.length ? `Used For ${linked.length} ${linked.length === 1 ? "Application" : "Applications"}` : "Not Linked To An Application Yet"}</span>
+            {linked.length > 0 && <small className="resume-linked-roles">{linked.slice(0, 2).map(application => `${application.company} · ${application.role}`).join("  |  ")}{linked.length > 2 ? `  |  +${linked.length - 2} More` : ""}</small>}
           </div>
           <div className="resume-actions">
             {resume.fileData && <a className="resume-download" href={resume.fileData} download={resume.fileName}>Download</a>}
             <button disabled={saving} onClick={() => edit(resume)}>Edit</button>
             <button className="delete-button" disabled={saving} onClick={() => remove(resume)}>Delete</button>
           </div>
-        </article>)}
+        </article>;
+        })}
         {!loading && resumes.length > 0 && visibleResumes.length === 0 && <p className="resume-filter-empty">No Documents In This Category Yet</p>}
       </div>
     </section>
