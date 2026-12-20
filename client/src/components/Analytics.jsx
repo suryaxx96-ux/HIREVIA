@@ -4,14 +4,14 @@ import "./Analytics.css";
 const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
 const weekMilliseconds = 7 * 24 * 60 * 60 * 1000;
 
-function buildWeeklyActivity(applications) {
+function buildWeeklyActivity(applications, range) {
   const currentWeek = new Date();
   currentWeek.setHours(0, 0, 0, 0);
   const dayOffset = (currentWeek.getDay() + 6) % 7;
   currentWeek.setDate(currentWeek.getDate() - dayOffset);
 
-  return Array.from({ length: 8 }, (_, index) => {
-    const start = new Date(currentWeek.getTime() - (7 - index) * weekMilliseconds);
+  return Array.from({ length: range }, (_, index) => {
+    const start = new Date(currentWeek.getTime() - (range - 1 - index) * weekMilliseconds);
     const end = new Date(start.getTime() + weekMilliseconds);
     const count = applications.filter(application => {
       const date = new Date(application.createdAt || application.appliedAt || 0);
@@ -22,7 +22,7 @@ function buildWeeklyActivity(applications) {
       start: start.toISOString(),
       end: end.toISOString(),
       count,
-      current: index === 7
+      current: index === range - 1
     };
   });
 }
@@ -36,24 +36,27 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
       return 5;
     }
   });
+  const [activityRange, setActivityRange] = useState(8);
   const total = applications.length;
   const counts = Object.fromEntries(statuses.map(status => [
     status, applications.filter(application => application.status === status).length
   ]));
   const interviewRate = total ? Math.round((counts.Interview / total) * 100) : 0;
   const offerRate = total ? Math.round((counts.Offer / total) * 100) : 0;
-  const weeklyActivity = buildWeeklyActivity(applications);
-  const thisWeekApplications = weeklyActivity[7]?.count || 0;
+  const weeklyActivity = buildWeeklyActivity(applications, activityRange);
+  const thisWeekApplications = weeklyActivity.at(-1)?.count || 0;
   const weeklyGoalProgress = Math.min(100, Math.round((thisWeekApplications / weeklyGoal) * 100));
   const maxWeekly = Math.max(1, ...weeklyActivity.map(week => week.count));
-  const latestFourWeeks = weeklyActivity.slice(4).reduce((sum, week) => sum + week.count, 0);
-  const priorFourWeeks = weeklyActivity.slice(0, 4).reduce((sum, week) => sum + week.count, 0);
-  const paceDifference = latestFourWeeks - priorFourWeeks;
+  const comparisonLength = activityRange / 2;
+  const recentPeriod = weeklyActivity.slice(comparisonLength).reduce((sum, week) => sum + week.count, 0);
+  const priorPeriod = weeklyActivity.slice(0, comparisonLength).reduce((sum, week) => sum + week.count, 0);
+  const paceDifference = recentPeriod - priorPeriod;
+  const comparisonLabel = `${comparisonLength} Weeks`;
   const paceLabel = paceDifference > 0
-    ? `+${paceDifference} Vs. The Prior Four Weeks`
+    ? `+${paceDifference} Vs. The Prior ${comparisonLabel}`
     : paceDifference < 0
-      ? `${paceDifference} Vs. The Prior Four Weeks`
-      : "The Same Pace As The Prior Four Weeks";
+      ? `${paceDifference} Vs. The Prior ${comparisonLabel}`
+      : `The Same Pace As The Prior ${comparisonLabel}`;
 
   function changeWeeklyGoal(nextGoal) {
     const next = Math.min(50, Math.max(1, nextGoal));
@@ -76,6 +79,7 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
       ]),
       ["Weekly Application Goal", weeklyGoal, "Applications Per Week"],
       ["Applications Added This Week", thisWeekApplications, `${weeklyGoalProgress}% Of Weekly Goal`],
+      ["Selected Activity Range", activityRange, "Weeks"],
       ...weeklyActivity.map(week => [
         `Week Of ${week.label}`, week.count, week.current ? "Current Week" : "Weekly Activity"
       ])
@@ -133,9 +137,9 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
             <span className="analytics-card-icon" aria-hidden="true">↗</span></div>
           <p className="analytics-card-description">New Applications Tracked Each Week</p>
           <div className="analytics-momentum">
-            <div><span>Latest Four Weeks</span><strong>{latestFourWeeks}</strong><small>Applications Added</small></div>
+            <div><span>Latest {activityRange / 2} Weeks</span><strong>{recentPeriod}</strong><small>Applications Added</small></div>
             <span className={`analytics-momentum-change${paceDifference > 0 ? " positive" : paceDifference < 0 ? " negative" : " steady"}`}>
-              {paceDifference === 0 && latestFourWeeks === 0 ? "No Applications Added In Either Period" : paceLabel}
+              {paceDifference === 0 && recentPeriod === 0 ? "No Applications Added In Either Period" : paceLabel}
             </span>
           </div>
           <div className="analytics-weekly-goal">
@@ -156,8 +160,13 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
             <small>{thisWeekApplications >= weeklyGoal ? "Weekly Goal Reached" : `${weeklyGoal - thisWeekApplications} More To Reach Your Goal`}</small>
           </div>
           <div className="activity-chart" role="group" aria-label="Weekly application additions. Select a week to view its applications.">
-            <div className="activity-chart-grid"><span>Applications</span><span>Weekly Activity</span></div>
-            <div className="activity-bars">
+            <div className="activity-chart-grid"><span>Applications</span>
+              <div className="activity-range-controls" role="group" aria-label="Activity Chart Range">
+                {[4, 8, 12].map(range => <button type="button" key={range} className={activityRange === range ? "active" : ""}
+                  aria-pressed={activityRange === range} onClick={() => setActivityRange(range)}>{range}W</button>)}
+              </div>
+            </div>
+            <div className="activity-bars" style={{ gridTemplateColumns: `repeat(${activityRange}, minmax(0, 1fr))` }}>
               {weeklyActivity.map(week => <button type="button" className={`activity-week${week.current ? " current" : ""}`} key={week.start}
                 disabled={!week.count || !onSelectWeek} onClick={() => onSelectWeek(week)}
                 aria-label={`View ${week.count} applications added in the week of ${week.label}`}>

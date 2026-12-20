@@ -62,6 +62,11 @@
 .analytics-weekly-goal > small { display: block; margin-top: 5px; color: #777184; font-size: 9px; }
 .activity-chart { padding: 12px 11px 9px; border: 1px solid #eeeaf4; border-radius: 11px; background: linear-gradient(180deg, #fdfcff, #faf9fe); }
 .activity-chart-grid { display: flex; justify-content: space-between; gap: 8px; color: #8a8497; font-size: 9px; }
+.activity-range-controls { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #ebe7f2; border-radius: 7px; background: #f8f7fb; }
+.activity-range-controls button { min-height: 22px; padding: 0 7px; border: 0; border-radius: 5px; background: transparent; color: #716b7e; font: inherit; font-size: 9px; font-weight: 750; cursor: pointer; }
+.activity-range-controls button:hover { color: #4839b7; background: #f0edff; }
+.activity-range-controls button.active { background: #5a49cf; color: #fff; }
+.activity-range-controls button:focus-visible { outline: 2px solid #765fe5; outline-offset: 2px; }
 .activity-bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: clamp(4px, 1vw, 11px); height: 162px; padding: 10px 2px 0; border-bottom: 1px solid #e9e4f0; }
 .activity-week { display: grid; grid-template-rows: 13px minmax(0, 1fr) 18px; justify-items: center; align-items: end; gap: 4px; height: 100%; min-width: 0; }.activity-week { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
 .activity-week:disabled { cursor: default; }
