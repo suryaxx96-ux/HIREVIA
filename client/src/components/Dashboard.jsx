@@ -370,7 +370,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             </section>
           </div>
         )}
-        {page === "Analytics" && <Analytics applications={applications} onSelectStatus={status => {
+        {page === "Analytics" && <Analytics applications={applications} onAddApplication={addNew} onSelectStatus={status => {
           setAnalyticsStatus(status);
           setAnalyticsWeek(null);
           setPage("Applications");

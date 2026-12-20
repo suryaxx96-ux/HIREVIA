@@ -27,7 +27,7 @@ function buildWeeklyActivity(applications, range) {
   });
 }
 
-export default function Analytics({ applications, onSelectStatus, onSelectWeek }) {
+export default function Analytics({ applications, onSelectStatus, onSelectWeek, onAddApplication }) {
   const [weeklyGoal, setWeeklyGoal] = useState(() => {
     try {
       const savedGoal = Number(window.localStorage.getItem("hirevia_weekly_application_goal"));
@@ -159,24 +159,33 @@ export default function Analytics({ applications, onSelectStatus, onSelectWeek }
             </div>
             <small>{thisWeekApplications >= weeklyGoal ? "Weekly Goal Reached" : `${weeklyGoal - thisWeekApplications} More To Reach Your Goal`}</small>
           </div>
-          <div className="activity-chart" role="group" aria-label="Weekly application additions. Select a week to view its applications.">
-            <div className="activity-chart-grid"><span>Applications</span>
-              <div className="activity-range-controls" role="group" aria-label="Activity Chart Range">
-                {[4, 8, 12].map(range => <button type="button" key={range} className={activityRange === range ? "active" : ""}
-                  aria-pressed={activityRange === range} onClick={() => setActivityRange(range)}>{range}W</button>)}
+          {total === 0 ? (
+            <div className="analytics-empty-chart">
+              <span className="analytics-empty-chart-icon" aria-hidden="true">↗</span>
+              <strong>Your Weekly Activity Will Appear Here</strong>
+              <p>Add Your First Application To Start Tracking Your Search</p>
+              {onAddApplication && <button type="button" onClick={onAddApplication}>Add Your First Application</button>}
+            </div>
+          ) : (
+            <div className="activity-chart" role="group" aria-label="Weekly application additions. Select a week to view its applications.">
+              <div className="activity-chart-grid"><span>Applications</span>
+                <div className="activity-range-controls" role="group" aria-label="Activity Chart Range">
+                  {[4, 8, 12].map(range => <button type="button" key={range} className={activityRange === range ? "active" : ""}
+                    aria-pressed={activityRange === range} onClick={() => setActivityRange(range)}>{range}W</button>)}
+                </div>
+              </div>
+              <div className="activity-bars" style={{ gridTemplateColumns: `repeat(${activityRange}, minmax(0, 1fr))` }}>
+                {weeklyActivity.map(week => <button type="button" className={`activity-week${week.current ? " current" : ""}`} key={week.start}
+                  disabled={!week.count || !onSelectWeek} onClick={() => onSelectWeek(week)}
+                  aria-label={`View ${week.count} applications added in the week of ${week.label}`}>
+                  <span className="activity-bar-value">{week.count}</span>
+                  <span className="activity-bar-track"><span style={{ height: `${week.count ? Math.max(8, (week.count / maxWeekly) * 100) : 3}%` }} /></span>
+                  <small>{week.label}</small>
+                </button>)}
               </div>
             </div>
-            <div className="activity-bars" style={{ gridTemplateColumns: `repeat(${activityRange}, minmax(0, 1fr))` }}>
-              {weeklyActivity.map(week => <button type="button" className={`activity-week${week.current ? " current" : ""}`} key={week.start}
-                disabled={!week.count || !onSelectWeek} onClick={() => onSelectWeek(week)}
-                aria-label={`View ${week.count} applications added in the week of ${week.label}`}>
-                <span className="activity-bar-value">{week.count}</span>
-                <span className="activity-bar-track"><span style={{ height: `${week.count ? Math.max(8, (week.count / maxWeekly) * 100) : 3}%` }} /></span>
-                <small>{week.label}</small>
-              </button>)}
-            </div>
-          </div>
-          <p className="activity-chart-note">Based On When Each Application Was Added</p>
+          )}
+          {total > 0 && <p className="activity-chart-note">Based On When Each Application Was Added</p>}
         </section>
       </div>
     </section>

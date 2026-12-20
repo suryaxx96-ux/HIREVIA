@@ -61,6 +61,13 @@
 .analytics-goal-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9d8bf1, #5946d0); transition: width .2s ease; }
 .analytics-weekly-goal > small { display: block; margin-top: 5px; color: #777184; font-size: 9px; }
 .activity-chart { padding: 12px 11px 9px; border: 1px solid #eeeaf4; border-radius: 11px; background: linear-gradient(180deg, #fdfcff, #faf9fe); }
+.analytics-empty-chart { display: grid; min-height: 174px; align-content: center; justify-items: center; gap: 7px; padding: 18px; border: 1px dashed #ddd7ec; border-radius: 11px; background: linear-gradient(145deg, #fcfbff, #f7f5ff); text-align: center; }
+.analytics-empty-chart-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #eeebff; color: #5b49ce; font-size: 19px; font-weight: 800; }
+.analytics-empty-chart strong { color: #342b50; font-size: 12px; }
+.analytics-empty-chart p { margin: 0; color: #706a7e; font-size: 10px; line-height: 1.5; }
+.analytics-empty-chart button { min-height: 30px; margin-top: 3px; padding: 0 10px; border: 0; border-radius: 7px; background: #5946d0; color: #fff; font: inherit; font-size: 10px; font-weight: 750; cursor: pointer; }
+.analytics-empty-chart button:hover { background: #4937bf; }
+.analytics-empty-chart button:focus-visible { outline: 2px solid #765fe5; outline-offset: 3px; }
 .activity-chart-grid { display: flex; justify-content: space-between; gap: 8px; color: #8a8497; font-size: 9px; }
 .activity-range-controls { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #ebe7f2; border-radius: 7px; background: #f8f7fb; }
 .activity-range-controls button { min-height: 22px; padding: 0 7px; border: 0; border-radius: 5px; background: transparent; color: #716b7e; font: inherit; font-size: 9px; font-weight: 750; cursor: pointer; }
