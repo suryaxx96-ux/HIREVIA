@@ -175,3 +175,18 @@
 
 .application-week-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; padding: 9px 11px; border: 1px solid #dfd8f0; border-radius: 9px; background: #f6f3ff; color: #493ba3; font-size: 11px; font-weight: 700; }
 .application-week-filter button { padding: 5px 8px; border: 1px solid #ddd6ee; border-radius: 7px; background: #fff; color: #493ba3; font: inherit; cursor: pointer; }
+
+.workspace-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.csv-import-preview { margin: 14px 0; padding: 15px; border: 1px solid #dcd5ef; border-radius: 12px; background: linear-gradient(135deg, #faf8ff, #fff); }
+.csv-import-preview > div:first-child { display: grid; gap: 4px; }
+.csv-import-preview > div:first-child strong { color: #2e2840; font-size: 13px; }
+.csv-import-preview small { color: #6b6578; font-size: 11px; line-height: 1.5; }
+.csv-import-preview ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 7px; margin: 12px 0 8px; padding: 0; list-style: none; }
+.csv-import-preview li { display: grid; gap: 2px; min-width: 0; padding: 9px 10px; border: 1px solid #ebe6f2; border-radius: 8px; background: #fff; }
+.csv-import-preview li span { overflow: hidden; color: #352e48; font-size: 11px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.csv-import-preview li small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csv-import-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.csv-import-actions button { padding: 8px 11px; border: 1px solid #dfd9eb; border-radius: 8px; background: #fff; color: #5141a3; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.csv-import-actions button:last-child { border-color: #5141c2; background: #5141c2; color: #fff; }
+.csv-import-actions button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 600px) { .workspace-heading { align-items: flex-start; flex-direction: column; } .workspace-heading-actions { justify-content: flex-start; width: 100%; } }

@@ -130,6 +130,15 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     loadResumes();
     return () => controller.abort();
   }, [showForm]);
+  async function importApplications(rows) {
+    const data = await request("/import", {
+      method: "POST",
+      body: JSON.stringify(rows)
+    });
+    setApplications(current => [...data.applications, ...current]);
+    return data.imported;
+  }
+
   async function quickStatusUpdate(id, status) {
     const data = await request("/" + id, {
       method: "PATCH",
@@ -355,6 +364,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         {page === "Applications" && <ApplicationWorkspace
           applications={applications} loading={loading} error={error} initialStatusFilter={analyticsStatus}
           initialAddedWeek={analyticsWeek} onClearAddedWeek={() => setAnalyticsWeek(null)}
+          onImportApplications={importApplications}
           onEdit={edit} onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
         />}
       </section>

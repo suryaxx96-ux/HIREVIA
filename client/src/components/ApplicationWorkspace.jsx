@@ -1,9 +1,88 @@
 import ApplicationPipeline from "./ApplicationPipeline";
 import FollowUpActions from "./FollowUpActions";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./ApplicationWorkspace.css";
 
 const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  const source = text.replace(/^\uFEFF/, "");
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (quoted) {
+      if (character === "\"" && source[index + 1] === "\"") {
+        field += "\"";
+        index += 1;
+      } else if (character === "\"") {
+        quoted = false;
+      } else {
+        field += character;
+      }
+    } else if (character === "\"" && field.length === 0) {
+      quoted = true;
+    } else if (character === ",") {
+      row.push(field);
+      field = "";
+    } else if (character === "\n" || character === "\r") {
+      if (character === "\r" && source[index + 1] === "\n") index += 1;
+      row.push(field);
+      if (row.some(value => value.trim())) rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += character;
+    }
+  }
+  if (quoted) throw new Error("The CSV file contains an unclosed quoted field.");
+  row.push(field);
+  if (row.some(value => value.trim())) rows.push(row);
+  return rows;
+}
+
+function parseApplicationCSV(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) throw new Error("The CSV file has no application rows to import.");
+  const headers = rows[0].map(value => value.trim().toLowerCase().replace(/\s+/g, " "));
+  const column = (...names) => headers.findIndex(header => names.includes(header));
+  const companyColumn = column("company");
+  const roleColumn = column("role", "job role");
+  if (companyColumn < 0 || roleColumn < 0) throw new Error("The CSV must include Company and Role columns.");
+  const statusColumn = column("status");
+  const resumeColumn = column("resume", "resume version");
+  const interviewColumn = column("interview", "interview date");
+  const followUpColumn = column("follow-up", "follow up", "follow-up date", "follow up date");
+  const dateValue = (value, label, rowNumber) => {
+    if (!value.trim()) return null;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) throw new Error(`Row ${rowNumber}: ${label} is not a valid date.`);
+    return date.toISOString();
+  };
+
+  const applications = rows.slice(1).map((row, index) => {
+    const rowNumber = index + 2;
+    const value = position => position < 0 ? "" : (row[position] || "").trim();
+    const company = value(companyColumn);
+    const role = value(roleColumn);
+    if (!company || !role) throw new Error(`Row ${rowNumber}: Company and Role are required.`);
+    if (company.length > 120 || role.length > 160) throw new Error(`Row ${rowNumber}: Company or Role is too long.`);
+    const rawStatus = value(statusColumn);
+    const status = rawStatus ? statuses.find(item => item.toLowerCase() === rawStatus.toLowerCase()) : "Saved";
+    if (!status) throw new Error(`Row ${rowNumber}: Status must be Saved, Applied, Interview, Offer, or Rejected.`);
+    const resumeVersion = value(resumeColumn);
+    if (resumeVersion.length > 120) throw new Error(`Row ${rowNumber}: Resume version is too long.`);
+    return {
+      company, role, status, resumeVersion,
+      interviewAt: dateValue(value(interviewColumn), "Interview date", rowNumber),
+      followUpAt: dateValue(value(followUpColumn), "Follow-up date", rowNumber)
+    };
+  });
+  if (applications.length > 100) throw new Error("Import up to 100 applications at a time.");
+  return applications;
+}
 
 function exportCSV(items) {
   const rows = [
@@ -41,7 +120,7 @@ function exportCSV(items) {
 
 export default function ApplicationWorkspace({
   applications, loading, error, onEdit, onStatusChange, onReminderChange, initialStatusFilter = "All",
-  initialAddedWeek = null, onClearAddedWeek
+  initialAddedWeek = null, onClearAddedWeek, onImportApplications
 }) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("list");
@@ -54,6 +133,10 @@ export default function ApplicationWorkspace({
   const [showAllCompleted, setShowAllCompleted] = useState(false);
   const [addedWeek, setAddedWeek] = useState(initialAddedWeek);
   const [now, setNow] = useState(() => Date.now());
+  const fileInputRef = useRef(null);
+  const [importRows, setImportRows] = useState(null);
+  const [importError, setImportError] = useState("");
+  const [importBusy, setImportBusy] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60000);
@@ -110,6 +193,42 @@ export default function ApplicationWorkspace({
     .filter(item => item.followUpAt && item.followUpCompletedAt)
     .sort((a, b) => new Date(b.followUpCompletedAt) - new Date(a.followUpCompletedAt));
   const visibleCompletedReminders = showAllCompleted ? completedReminders : completedReminders.slice(0, 4);
+
+  async function selectImportFile(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setImportRows(null);
+    setImportError("");
+    if (file.size > 2 * 1024 * 1024) {
+      setImportError("Choose a CSV file smaller than 2 MB.");
+      return;
+    }
+    try {
+      setImportRows(parseApplicationCSV(await file.text()));
+    } catch (err) {
+      setImportError(err.message);
+    }
+  }
+
+  async function confirmImport() {
+    if (!importRows?.length) return;
+    setImportBusy(true);
+    setImportError("");
+    try {
+      const count = await onImportApplications(importRows);
+      setImportRows(null);
+      setQuery("");
+      setFilter("All");
+      setDateFilter("All");
+      onClearAddedWeek?.();
+      setNotice(`${count} ${count === 1 ? "Application" : "Applications"} Imported`);
+    } catch (err) {
+      setImportError(err.message);
+    } finally {
+      setImportBusy(false);
+    }
+  }
 
   async function changeStatus(item, status) {
     setPending(item._id);
@@ -171,10 +290,19 @@ export default function ApplicationWorkspace({
       <section className="applications-panel">
         <div className="workspace-heading">
           <h2>Applications</h2>
-          <button disabled={!visible.length} onClick={() => exportCSV(visible)}>
-            Export CSV
-          </button>
+          <div className="workspace-heading-actions">
+            <input ref={fileInputRef} type="file" accept=".csv,text/csv" onChange={selectImportFile} hidden />
+            <button type="button" onClick={() => fileInputRef.current?.click()}>Import CSV</button>
+            <button type="button" disabled={!visible.length} onClick={() => exportCSV(visible)}>Export CSV</button>
+          </div>
         </div>
+        {importError && <p className="dash-error" role="alert">{importError}</p>}
+        {importRows && <section className="csv-import-preview" aria-label="CSV import preview">
+          <div><strong>Ready To Import {importRows.length} {importRows.length === 1 ? "Application" : "Applications"}</strong><small>Each row will be added as a new application. Existing records are not changed.</small></div>
+          <ul>{importRows.slice(0, 4).map((item, index) => <li key={`${item.company}-${item.role}-${index}`}><span>{item.company}</span><small>{item.role} · {item.status}</small></li>)}</ul>
+          {importRows.length > 4 && <small>And {importRows.length - 4} More</small>}
+          <div className="csv-import-actions"><button type="button" disabled={importBusy} onClick={() => { setImportRows(null); setImportError(""); }}>Cancel</button><button type="button" disabled={importBusy} onClick={confirmImport}>{importBusy ? "Importing…" : `Import ${importRows.length} Applications`}</button></div>
+        </section>}
 
         {view === "list" && <div className="application-stage-summary" aria-label="Filter applications by status">
           <button type="button" className={filter === "All" ? "active" : ""} aria-pressed={filter === "All"} onClick={() => setFilter("All")}>

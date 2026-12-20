@@ -1,8 +1,10 @@
 const validateResumeOwnership = require("../middleware/validateResumeOwnership");
 const validateApplication = require("../middleware/validateApplication");
+const validateApplicationData = validateApplication.validateApplicationData;
 const express = require("express");
 const mongoose = require("mongoose");
 const Application = require("../models/Application");
+const Resume = require("../models/Resume");
 const authenticate = require("../middleware/authenticate");
 
 const router = express.Router();
@@ -41,6 +43,35 @@ router.post("/", validateApplication, validateResumeOwnership, async (req, res) 
       user: req.userId
     });
     return res.status(201).json({ success: true, application: item });
+  } catch (error) {
+    return handleError(res, error);
+  }
+});
+
+router.post("/import", async (req, res) => {
+  const rows = req.body;
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 100) {
+    return res.status(400).json({ success: false, message: "Import between 1 and 100 applications at a time." });
+  }
+
+  for (let index = 0; index < rows.length; index += 1) {
+    const message = validateApplicationData(rows[index], true);
+    if (message) {
+      return res.status(400).json({ success: false, message: `Row ${index + 2}: ${message}` });
+    }
+
+    const title = rows[index].resumeVersion?.trim();
+    if (title && !await Resume.exists({ user: req.userId, title })) {
+      return res.status(400).json({ success: false, message: `Row ${index + 2}: Resume version does not belong to this account.` });
+    }
+  }
+
+  try {
+    const items = await Application.insertMany(rows.map(row => ({
+      ...allowedFields(row),
+      user: req.userId
+    })));
+    return res.status(201).json({ success: true, imported: items.length, applications: items });
   } catch (error) {
     return handleError(res, error);
   }
