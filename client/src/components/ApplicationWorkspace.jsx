@@ -49,6 +49,7 @@ export default function ApplicationWorkspace({
   const [sort, setSort] = useState("Newest");
   const [pending, setPending] = useState("");
   const [notice, setNotice] = useState("");
+  const [followNotice, setFollowNotice] = useState("");
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -91,6 +92,10 @@ export default function ApplicationWorkspace({
       new Date(a.followUpAt).getTime() <= now + 7 * 86400000
     )
     .sort((a, b) => new Date(a.followUpAt) - new Date(b.followUpAt));
+  const completedReminders = applications
+    .filter(item => item.followUpAt && item.followUpCompletedAt)
+    .sort((a, b) => new Date(b.followUpCompletedAt) - new Date(a.followUpCompletedAt))
+    .slice(0, 4);
 
   async function changeStatus(item, status) {
     setPending(item._id);
@@ -101,6 +106,19 @@ export default function ApplicationWorkspace({
       setNotice("Status updated for " + item.company + ".");
     } catch (err) {
       setNotice(err.message);
+    } finally {
+      setPending("");
+    }
+  }
+
+  async function reopenFollowUp(item) {
+    setPending(item._id);
+    setFollowNotice("");
+    try {
+      await onReminderChange(item._id, { followUpCompletedAt: null });
+      setFollowNotice("Follow-up reopened for " + item.company + ".");
+    } catch (err) {
+      setFollowNotice(err.message);
     } finally {
       setPending("");
     }
@@ -121,6 +139,15 @@ export default function ApplicationWorkspace({
   onUpdate={onReminderChange}
 />
         ))}
+        {completedReminders.length > 0 && <section className="completed-followups" aria-labelledby="completed-followups-title">
+          <div className="completed-followups-heading"><h3 id="completed-followups-title">Recently Completed</h3><span>{completedReminders.length}</span></div>
+          {completedReminders.map(item => <div className="completed-followup-row" key={item._id}>
+            <span className="completed-followup-check" aria-hidden="true">✓</span>
+            <span className="completed-followup-copy"><strong>{item.company}</strong><small>{item.role} · Completed {new Date(item.followUpCompletedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</small></span>
+            <button type="button" disabled={pending === item._id} onClick={() => reopenFollowUp(item)}>{pending === item._id ? "Saving…" : "Reopen"}</button>
+          </div>)}
+        </section>}
+        {followNotice && <p className="followup-notice" role="status">{followNotice}</p>}
       </section>
 
       <section className="applications-panel">

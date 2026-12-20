@@ -157,3 +157,16 @@
 .application-date-filters button { min-height: 33px; padding: 0 11px; border: 1px solid #e6e1ef; border-radius: 999px; background: #fff; color: #5c566d; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
 .application-date-filters button[aria-pressed="true"] { border-color: #cfc6ed; background: #f0edff; color: #4939b5; }
 @media (max-width: 520px) { .application-stage-summary { gap: 5px; } .application-stage-summary button { min-height: 33px; padding: 0 8px; } .application-date-filters { gap: 5px; } }
+
+.completed-followups { margin-top: 18px; padding-top: 15px; border-top: 1px solid #ebe6f2; }
+.completed-followups-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.completed-followups-heading h3 { margin: 0; color: #514a60; font-size: 13px; }
+.completed-followups-heading > span { min-width: 23px; padding: 3px 7px; border-radius: 999px; background: #f0eef5; color: #6c6678; font-size: 10px; font-weight: 750; text-align: center; }
+.completed-followup-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 0; border-bottom: 1px solid #f0edf4; }
+.completed-followup-check { display: grid; flex: 0 0 25px; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #e5f5ec; color: #17734b; font-size: 13px; font-weight: 800; }
+.completed-followup-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.completed-followup-copy strong { overflow: hidden; color: #332d40; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.completed-followup-copy small { overflow: hidden; color: #716b7d; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.completed-followup-row > button { flex: 0 0 auto; padding: 6px 10px; border: 1px solid #dfd9eb; border-radius: 8px; background: #fff; color: #4e40a7; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.completed-followup-row > button:disabled { opacity: .6; cursor: wait; }
+.followup-notice { margin: 10px 0 0; color: #5141a3; font-size: 12px; }
