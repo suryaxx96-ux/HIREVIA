@@ -446,3 +446,184 @@ select:focus-visible, textarea:focus-visible {
   .dash-account-actions > button, .dash-title > button,
   .dashboard-navigation button { transition: none; }
 }
+
+/* Sidebar-and-canvas dashboard layout inspired by modern workspace products. */
+.dashboard {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: start;
+}
+.dash-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  padding: 21px 13px 18px;
+  border-right: 1px solid #e3ddf0;
+  background: #fbfaffed;
+  backdrop-filter: blur(14px);
+}
+.dash-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 7px 28px;
+  color: #503fca;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+.dash-sidebar-brand img { width: 38px; height: 38px; object-fit: contain; }
+.dash-sidebar-nav { display: grid; gap: 5px; }
+.dash-sidebar-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #49445a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+.dash-sidebar-nav button:hover { background: #f0edfa; color: #382a99; }
+.dash-sidebar-nav button.selected {
+  background: #e9e4ff;
+  color: #3828a7;
+  box-shadow: inset 3px 0 #5946d8;
+}
+.dash-nav-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: #6455b5;
+  font-size: 19px;
+  line-height: 1;
+}
+.dash-sidebar-footer {
+  margin-top: auto;
+  padding: 15px 8px 0;
+  border-top: 1px solid #e5e0ee;
+}
+.dash-sidebar-footer > span, .dash-header-context > span, .dash-kicker {
+  color: #6557ad;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+.dash-sidebar-footer p { margin: 7px 0 0; color: #625c71; font-size: 12px; }
+.dash-main { min-width: 0; }
+.dash-header {
+  min-height: 72px;
+  padding: 12px clamp(20px, 3vw, 48px);
+}
+.dash-header-context { display: grid; gap: 3px; }
+.dash-header-context strong { color: #352d4e; font-size: 14px; }
+.dash-content { width: min(100%, 1400px); margin-inline: auto; padding: 34px clamp(20px, 3vw, 48px) 56px; }
+.dash-home-overview {
+  display: grid;
+  grid-template-columns: minmax(350px, .84fr) minmax(0, 1.16fr);
+  align-items: stretch;
+  gap: 18px;
+}
+.dash-home-overview > .schedule-panel { min-width: 0; margin: 0; padding: 19px; }
+.dash-home-overview .schedule-heading { gap: 8px; }
+.dash-home-overview .schedule-heading h2 { font-size: 18px; }
+.dash-home-overview .schedule-controls { flex: 1; justify-content: flex-end; }
+.dash-home-overview .schedule-controls strong { font-size: 13px; white-space: nowrap; }
+.dash-home-overview .schedule-controls button { padding: 5px 8px; }
+.dash-home-overview .schedule-grid { margin-top: 15px; }
+.dash-home-overview .weekday { padding: 6px 3px; font-size: 11px; text-align: center; }
+.dash-home-overview .calendar-day { min-height: 43px; padding: 5px 3px; font-size: 12px; text-align: center; }
+.dash-home-overview .calendar-event { max-height: 32px; padding: 3px 2px; font-size: 9px; line-height: 1.2; }
+.dash-home-overview > .schedule-panel h3 { margin: 14px 0 7px; font-size: 14px; }
+.dash-home-overview .reminder-row { padding: 8px 10px; font-size: 11px; }
+.dash-getting-started {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e8e1d7;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffdf8, #fff 74%);
+  box-shadow: 0 15px 36px #3628490d, inset 0 1px 0 #fff;
+}
+.dash-getting-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.dash-getting-heading h2 { max-width: 20ch; margin: 8px 0 0; color: #262136; font-size: clamp(22px, 2.2vw, 29px); letter-spacing: -.04em; line-height: 1.15; }
+.dash-getting-heading > button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #282532;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dash-getting-started > p { max-width: 54ch; margin: 12px 0 18px; color: #625c6d; font-size: 14px; line-height: 1.65; }
+.dash-start-actions { display: grid; gap: 10px; }
+.dash-start-actions button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 18px;
+  align-items: center;
+  column-gap: 11px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 13px;
+  border: 1px solid #e6e0ec;
+  border-radius: 12px;
+  background: #ffffffeb;
+  color: #302b3e;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.dash-start-actions button:hover { transform: translateY(-1px); border-color: #cfc5ed; box-shadow: 0 8px 20px #3827520d; }
+.dash-start-actions button > span { grid-row: span 2; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: #f0edff; color: #5140c7; font-size: 12px; font-weight: 800; }
+.dash-start-actions strong { align-self: end; font-size: 13px; }
+.dash-start-actions small { align-self: start; color: #696375; font-size: 11px; line-height: 1.4; }
+.dash-start-actions i { grid-column: 3; grid-row: 1 / span 2; color: #5d4bd0; font-size: 19px; font-style: normal; }
+@media (max-width: 1080px) {
+  .dashboard { grid-template-columns: 205px minmax(0, 1fr); }
+  .dash-home-overview { grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); gap: 12px; }
+  .dash-getting-started { padding: 18px; }
+  .dash-getting-heading { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .dashboard { display: block; }
+  .dash-sidebar { position: relative; z-index: 22; width: 100%; height: auto; padding: 10px 14px 8px; border-right: 0; border-bottom: 1px solid #e3ddf0; }
+  .dash-sidebar-brand { margin: 0 4px 8px; font-size: 17px; }
+  .dash-sidebar-brand img { width: 30px; height: 30px; }
+  .dash-sidebar-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+  .dash-sidebar-nav button { flex: 0 0 auto; width: auto; min-height: 40px; padding: 0 10px; font-size: 12px; }
+  .dash-nav-icon { width: 19px; height: 20px; font-size: 16px; }
+  .dash-sidebar-footer { display: none; }
+  .dash-header { position: relative; min-height: 58px; padding: 9px 16px; }
+  .dash-content { padding: 25px 16px 40px; }
+  .dash-home-overview { grid-template-columns: 1fr; }
+  .dash-home-overview > .schedule-panel { padding: 16px; }
+  .dash-home-overview .calendar-day { min-height: 46px; }
+}
+@media (max-width: 430px) {
+  .dash-title { gap: 12px; }
+  .dash-title h1 { font-size: 29px; }
+  .dash-account-actions > button { font-size: 12px; }
+  .dash-getting-heading > button { min-height: 38px; }
+  .dash-start-actions button { grid-template-columns: 32px minmax(0, 1fr) 15px; gap: 8px; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-start-actions button, .dash-sidebar-nav button { transition: none; }
+}

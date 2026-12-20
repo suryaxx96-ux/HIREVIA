@@ -33,7 +33,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   const [resumeOptions, setResumeOptions] = useState([]);
   const [resumeLoading, setResumeLoading] = useState(false);
   const [resumeError, setResumeError] = useState("");
-  const [page, setPage] = useState("Applications");
+  const [page, setPage] = useState("Home");
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -222,12 +222,33 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     ["Applied", applications.filter(a => a.status === "Applied").length]
   ];
 
+  const navItems = [
+    ["Home", "⌂"], ["Applications", "▣"], ["Calendar", "▦"],
+    ["Analytics", "◔"], ["Skill Gap", "✧"], ["Resumes", "▤"], ["Security", "⚙"]
+  ];
+
 
 
   return (
     <main className="dashboard">
+      <aside className="dash-sidebar">
+        <a className="dash-sidebar-brand" href="/" aria-label="HIREVIA home">
+          <img src="/hirevia-favicon.svg" alt="" /><span>HIREVIA</span>
+        </a>
+        <nav className="dash-sidebar-nav" aria-label="Dashboard sections">
+          {navItems.map(([item, icon]) => (
+            <button key={item} type="button" aria-current={page === item ? "page" : undefined}
+              className={page === item ? "selected" : ""} onClick={() => setPage(item)}>
+              <span className="dash-nav-icon" aria-hidden="true">{icon}</span><span>{item}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="dash-sidebar-footer"><span>YOUR PERSONAL WORKSPACE</span><p>Keep your next step in view</p></div>
+      </aside>
+
+      <div className="dash-main">
       <header className="dash-header">
-        <strong className="dashboard-brand"><img src="/hirevia-favicon.svg" alt="" />HIREVIA</strong>
+        <div className="dash-header-context"><span>HIREVIA WORKSPACE</span><strong>{user.name}</strong></div>
         <div className="dash-account-actions">
           {!user.googleConnected && <GoogleSignIn purpose="link" hideWhenUnavailable
             onSuccess={data => onGoogleLinked(data.user)} />}
@@ -253,34 +274,32 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
           ))}
         </div>
 
-        <nav className="dashboard-navigation" aria-label="Dashboard sections">
-  {["Applications", "Calendar", "Analytics", "Skill Gap", "Resumes", "Security"].map(item => (
-    <button
-      key={item}
-      type="button"
-      aria-pressed={page === item}
-      className={page === item ? "selected" : ""}
-      onClick={() => setPage(item)}
-    >
-      {item}
-    </button>
-  ))}
-</nav>
-{page === "Calendar" && <Schedule applications={applications} onEdit={edit} />}
-{page === "Analytics" && <Analytics applications={applications} />}
-
-{page === "Skill Gap" && <SkillGap applications={applications} />}
-{page === "Resumes" && <Resumes />}
-{page === "Security" && <SecuritySettings onLogout={onLogout} />}
-{page === "Applications" && <>
-<ApplicationWorkspace
-  applications={applications}
-  loading={loading}
-  error={error}
-  onEdit={edit}
-  onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
-/>
-        </>}
+        {page === "Home" && (
+          <div className="dash-home-overview">
+            <Schedule applications={applications} onEdit={edit} />
+            <section className="dash-getting-started">
+              <div className="dash-getting-heading">
+                <div><span className="dash-kicker">A STEADY PLACE FOR YOUR SEARCH</span><h2>Make Your Next Step Easier To Find</h2></div>
+                <button type="button" onClick={addNew}>Add Application</button>
+              </div>
+              <p>Keep each opportunity, important date, and preparation detail close as your search moves forward</p>
+              <div className="dash-start-actions">
+                <button type="button" onClick={addNew}><span>01</span><strong>Save An Application</strong><small>Keep the company, role, and notes together</small><i aria-hidden="true">→</i></button>
+                <button type="button" onClick={() => setPage("Calendar")}><span>02</span><strong>Review Your Calendar</strong><small>See interviews and follow-ups in one view</small><i aria-hidden="true">→</i></button>
+                <button type="button" onClick={() => setPage("Resumes")}><span>03</span><strong>Prepare Your Resumes</strong><small>Keep resume versions ready for each role</small><i aria-hidden="true">→</i></button>
+              </div>
+            </section>
+          </div>
+        )}
+        {page === "Calendar" && <Schedule applications={applications} onEdit={edit} />}
+        {page === "Analytics" && <Analytics applications={applications} />}
+        {page === "Skill Gap" && <SkillGap applications={applications} />}
+        {page === "Resumes" && <Resumes />}
+        {page === "Security" && <SecuritySettings onLogout={onLogout} />}
+        {page === "Applications" && <ApplicationWorkspace
+          applications={applications} loading={loading} error={error}
+          onEdit={edit} onStatusChange={quickStatusUpdate} onReminderChange={updateFollowUp}
+        />}
       </section>
 
       {showForm && (
@@ -350,6 +369,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
             </form>
         </dialog>
       )}
+      </div>
     </main>
   );
 }
