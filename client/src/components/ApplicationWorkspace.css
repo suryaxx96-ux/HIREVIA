@@ -199,3 +199,16 @@
 .csv-import-preview li.is-duplicate { border-color: #f0d9c3; background: #fffaf5; }
 .csv-import-preview li em { margin-left: 7px; color: #966022; font-size: 9px; font-style: normal; font-weight: 800; }
 .csv-import-empty { margin: 10px 0 0; color: #80521c; font-size: 11px; line-height: 1.5; }
+
+.application-bulk-tools { display: grid; gap: 9px; margin: 12px 0; }
+.application-select-all, .application-row-select { display: inline-flex; align-items: center; gap: 7px; color: #5d576b; font-size: 11px; font-weight: 700; }
+.application-select-all input, .application-row-select input { width: 15px; height: 15px; margin: 0; accent-color: #5141c2; cursor: pointer; }
+.application-row-select { flex: 0 0 auto; }
+.application-bulk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #ddd6ef; border-radius: 10px; background: #f7f5ff; }
+.application-bulk-toolbar > span { margin-right: auto; color: #43369e; font-size: 11px; font-weight: 800; }
+.application-bulk-toolbar label { display: flex; align-items: center; gap: 6px; color: #625c71; font-size: 10px; font-weight: 700; }
+.application-bulk-toolbar select { min-height: 32px; padding: 4px 8px; border: 1px solid #dcd5ef; border-radius: 7px; background: #fff; color: #342d46; font: inherit; font-size: 11px; }
+.application-bulk-toolbar button { min-height: 32px; padding: 0 10px; border: 1px solid #dcd5ef; border-radius: 7px; background: #fff; color: #493ba3; font: inherit; font-size: 10px; font-weight: 750; cursor: pointer; }
+.application-bulk-toolbar button:nth-last-child(2) { border-color: #5141c2; background: #5141c2; color: #fff; }
+.application-bulk-toolbar button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 600px) { .application-bulk-toolbar { align-items: stretch; } .application-bulk-toolbar > span { flex-basis: 100%; } .application-bulk-toolbar label { flex: 1; justify-content: space-between; } .application-bulk-toolbar select { flex: 1; } }

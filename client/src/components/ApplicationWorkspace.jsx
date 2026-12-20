@@ -141,6 +141,9 @@ export default function ApplicationWorkspace({
   const [dateFilter, setDateFilter] = useState("All");
   const [sort, setSort] = useState("Newest");
   const [pending, setPending] = useState("");
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [bulkStatus, setBulkStatus] = useState("Applied");
+  const [bulkBusy, setBulkBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [followNotice, setFollowNotice] = useState("");
   const [showAllCompleted, setShowAllCompleted] = useState(false);
@@ -205,6 +208,9 @@ export default function ApplicationWorkspace({
   });
 
 
+  const selectedVisible = visible.filter(item => selectedIds.has(item._id));
+  const allVisibleSelected = visible.length > 0 && selectedVisible.length === visible.length;
+
   const reminders = applications
     .filter(a =>
       a.followUpAt &&
@@ -267,6 +273,39 @@ export default function ApplicationWorkspace({
     } finally {
       setPending("");
     }
+  }
+
+  function toggleSelection(item) {
+    setSelectedIds(current => {
+      const next = new Set(current);
+      if (next.has(item._id)) next.delete(item._id);
+      else next.add(item._id);
+      return next;
+    });
+  }
+
+  function toggleAllVisible() {
+    setSelectedIds(current => {
+      const next = new Set(current);
+      if (allVisibleSelected) visible.forEach(item => next.delete(item._id));
+      else visible.forEach(item => next.add(item._id));
+      return next;
+    });
+  }
+
+  async function applyBulkStatus() {
+    if (!selectedVisible.length) return;
+    const selected = [...selectedVisible];
+    setBulkBusy(true);
+    setNotice("");
+    const results = await Promise.allSettled(selected.map(item => onStatusChange(item._id, bulkStatus)));
+    const failedIds = selected.filter((_, index) => results[index].status === "rejected").map(item => item._id);
+    const updated = selected.length - failedIds.length;
+    setSelectedIds(new Set(failedIds));
+    setNotice(failedIds.length
+      ? `${updated} Applications Updated. ${failedIds.length} Could Not Be Updated; Select Them And Try Again.`
+      : `${updated} ${updated === 1 ? "Application" : "Applications"} Moved To ${bulkStatus}.`);
+    setBulkBusy(false);
   }
 
   async function reopenFollowUp(item) {
@@ -357,7 +396,7 @@ export default function ApplicationWorkspace({
         <div className="workspace-view-toggle" role="group" aria-label="Application view">
           {["list", "board"].map(option => (
             <button type="button" key={option} aria-pressed={view === option}
-              onClick={() => setView(option)}>
+              onClick={() => { setView(option); setSelectedIds(new Set()); }}>
               {option === "list" ? "List" : "Board"}
             </button>
           ))}
@@ -388,6 +427,15 @@ export default function ApplicationWorkspace({
           </label>
         </div>
 
+        {view === "list" && visible.length > 0 && <div className="application-bulk-tools">
+          <label className="application-select-all"><input type="checkbox" checked={allVisibleSelected} onChange={toggleAllVisible} />Select All Visible</label>
+          {selectedVisible.length > 0 && <div className="application-bulk-toolbar" role="toolbar" aria-label="Bulk application actions">
+            <span>{selectedVisible.length} Selected</span>
+            <label>Move To<select value={bulkStatus} onChange={event => setBulkStatus(event.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select></label>
+            <button type="button" disabled={bulkBusy} onClick={applyBulkStatus}>{bulkBusy ? "Updating…" : "Update Status"}</button>
+            <button type="button" disabled={bulkBusy} onClick={() => setSelectedIds(new Set())}>Clear</button>
+          </div>}
+        </div>}
         <p>{visible.length} Of {applications.length} Applications</p>
         {notice && <p role="status">{notice}</p>}
         {error && <p role="alert" className="dash-error">{error}</p>}
@@ -399,6 +447,7 @@ export default function ApplicationWorkspace({
             onEdit={onEdit} onStatusChange={changeStatus} />
         ) : visible.map(item => (
           <article className="application-row" key={item._id}>
+            <label className="application-row-select"><input type="checkbox" checked={selectedIds.has(item._id)} onChange={() => toggleSelection(item)} aria-label={`Select ${item.company}`} /></label>
             <div>
               <h3>{item.company}</h3>
               <p>{item.role}</p>
