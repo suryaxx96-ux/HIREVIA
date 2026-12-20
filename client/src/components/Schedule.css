@@ -202,3 +202,15 @@
   .schedule-grid .calendar-day { min-height: 48px; }
   .calendar-day .calendar-event { font-size: 7px; }
 }
+.schedule-overdue { margin-top: 14px; padding: 10px; border: 1px solid #f0dfc8; border-radius: 11px; background: linear-gradient(145deg, #fffaf2, #fff); }
+.schedule-overdue .schedule-upcoming-heading { margin: 0 0 6px; }
+.schedule-overdue .schedule-upcoming-heading h3 { color: #81531d; }
+.schedule-overdue .schedule-upcoming-heading > span { color: #8a6b3f; }
+.schedule-overdue-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 8px 0; border: 0; border-top: 1px solid #f3e9d9; background: transparent; color: #403548; text-align: left; cursor: pointer; }
+.schedule-overdue-mark { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 8px; background: #fff0d7; color: #9a5d12; font-size: 12px; font-weight: 850; }
+.schedule-overdue-row > span:nth-child(2) { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.schedule-overdue-row strong, .schedule-overdue-row small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-overdue-row strong { color: #3c3343; font-size: 10px; }
+.schedule-overdue-row small { color: #6f6574; font-size: 9px; }
+.schedule-overdue-row time { flex: 0 0 auto; color: #8a5b21; font-size: 9px; font-weight: 700; }
+.schedule-overdue-more { margin: 5px 0 0; color: #80643e; font-size: 9px !important; }

@@ -43,6 +43,8 @@ export default function Schedule({ applications, onEdit }) {
   const upcoming = events.filter(event => event.date >= today);
   const selected = new Date(selectedDate + "T00:00:00");
   const selectedEvents = events.filter(event => dateKey(event.date) === selectedDate);
+  const overdueFollowUps = events.filter(event => event.type === "Follow-up" && event.date < today &&
+    !["Offer", "Rejected"].includes(event.item.status));
 
   return (
     <section className="schedule-panel">
@@ -100,6 +102,16 @@ export default function Schedule({ applications, onEdit }) {
           <time dateTime={event.date.toISOString()}>{event.date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</time>
         </button>) : <p className="selected-day-empty">Nothing Planned On This Day</p>}
       </section>
+
+      {overdueFollowUps.length > 0 && <section className="schedule-overdue" aria-labelledby="schedule-overdue-title">
+        <div className="schedule-upcoming-heading"><h3 id="schedule-overdue-title">Overdue Follow-Ups</h3><span>{overdueFollowUps.length} {overdueFollowUps.length === 1 ? "Needs Review" : "Need Review"}</span></div>
+        {overdueFollowUps.slice(0, 2).map(event => <button className="schedule-overdue-row" key={event.item._id + event.type} onClick={() => onEdit(event.item)}>
+          <span className="schedule-overdue-mark" aria-hidden="true">!</span>
+          <span><strong>{event.item.company}</strong><small>{event.item.role}</small></span>
+          <time dateTime={event.date.toISOString()}>Due {event.date.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</time>
+        </button>)}
+        {overdueFollowUps.length > 2 && <p className="schedule-overdue-more">And {overdueFollowUps.length - 2} More To Review In Applications</p>}
+      </section>}
 
       <div className="schedule-upcoming-heading"><h3>Coming Up</h3><span>{upcoming.length} {upcoming.length === 1 ? "Event" : "Events"}</span></div>
       {upcoming.length === 0 ? <p className="schedule-empty">Nothing Scheduled Yet. Add An Interview Or Follow-Up To See It Here</p> : <>
