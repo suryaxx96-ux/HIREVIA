@@ -139,7 +139,7 @@ function PublicHome({ onLogin, onRegister }) {
       </section>
 
       <section className="site-faq" aria-labelledby="site-faq-title">
-        <div className="site-faq-intro"><span className="site-eyebrow">ACCOUNT AND WORKSPACE</span><h2 id="site-faq-title">Answers to common questions</h2></div>
+        <div className="site-faq-intro"><span className="site-eyebrow">ACCOUNT AND WORKSPACE</span><h2 id="site-faq-title">Q &amp; A</h2></div>
         <div className="site-faq-list">
           <details><summary>Can I sign in with Google?</summary><p>Yes, choose Google on the sign-in page, or link your account later from settings</p></details>
           <details><summary>What if I forget my password?</summary><p>Use “Forgot password?” to get a reset link by email</p></details>

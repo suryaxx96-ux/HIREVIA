@@ -3123,10 +3123,11 @@ button:disabled { opacity: .65; cursor: wait; }
     radial-gradient(#51437c12 .55px, transparent .75px);
   background-size: auto, auto, 12px 12px;
 }
-.site-home :is(.site-hero-copy > p, .site-why-copy p, .site-section-heading-left p,
+.site-home :is(.site-hero-copy > p, .site-section-heading-left p,
   .site-work-card-copy p, .site-method-grid p, .site-faq-list details p) {
-  color: var(--site-muted);
+  color: #4b445e;
 }
+.site-home .site-why-copy p { color: #e4def2; }
 .site-hero {
   position: relative;
   isolation: isolate;
