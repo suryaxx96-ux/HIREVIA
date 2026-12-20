@@ -2,10 +2,12 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
+const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Resume = require("../models/Resume");
 const Application = require("../models/Application");
+const { connectToTestDatabase } = require("./testDatabase");
 
 test("Resume lifecycle and ownership", async () => {
   assert.notEqual(process.env.NODE_ENV, "production");
@@ -27,14 +29,12 @@ test("Resume lifecycle and ownership", async () => {
 
   async function register() {
     const email = "hirevia-test-" + randomUUID() + "@example.com";
-    const response = await call("/auth/register", "POST", null, {
+    const user = await User.create({
       name: "Resume Test",
       email,
-      password
+      passwordHash: await bcrypt.hash(password, 10),
+      emailVerified: true
     });
-
-    assert.equal(response.status, 201);
-    const { user } = await response.json();
     users.push({ id: user.id, email });
 
     const login = await call("/auth/login", "POST", null, {
@@ -44,7 +44,7 @@ test("Resume lifecycle and ownership", async () => {
     return (await login.json()).token;
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await connectToTestDatabase();
 
   try {
     const owner = await register();

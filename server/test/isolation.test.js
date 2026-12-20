@@ -2,9 +2,11 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
+const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Application = require("../models/Application");
+const { connectToTestDatabase } = require("./testDatabase");
 
 const base = "http://localhost:5000/api";
 
@@ -14,16 +16,13 @@ test("Users cannot access each other's applications", async () => {
 
   async function createAccount() {
     const email = "hirevia-test-" + randomUUID() + "@example.com";
-
-    const registered = await fetch(base + "/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "Isolation Test", email, password })
+    const user = await User.create({
+      name: "Isolation Test",
+      email,
+      passwordHash: await bcrypt.hash(password, 10),
+      emailVerified: true
     });
-
-    assert.equal(registered.status, 201);
-    const data = await registered.json();
-    users.push({ id: data.user.id, email });
+    users.push({ id: user.id, email });
 
     const login = await fetch(base + "/auth/login", {
       method: "POST",
@@ -35,7 +34,7 @@ test("Users cannot access each other's applications", async () => {
     return (await login.json()).token;
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await connectToTestDatabase();
 
   try {
     const tokenA = await createAccount();

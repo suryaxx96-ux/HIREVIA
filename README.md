@@ -108,13 +108,15 @@ Run the server's offline validation, password-recovery, and Google identity test
 npm test --prefix server
 ```
 
+GitHub Actions runs the client checks, server tests, API smoke tests, and database-backed application/resume workflows against a disposable MongoDB service on each push and pull request. The integration tests only connect when `NODE_ENV` is not `production` and the database name clearly includes `test`.
+
 Run the API smoke tests separately while the server is running on port `5000`:
 
 ```powershell
 npm run test:api --prefix server
 ```
 
-MongoDB-backed tests require a test database and `MONGODB_URI`:
+To run MongoDB-backed tests locally, set `MONGODB_URI` to a separate disposable test database. The tests refuse production mode and database names that do not clearly identify a test database:
 
 ```powershell
 npm run test:integration --prefix server
@@ -154,4 +156,4 @@ These three activities meet the assignment's 3–5 task documentation requiremen
 - Browser reminder notifications only run while HIREVIA is open and the browser grants notification permission.
 - Weekly application-goal preference is stored in the current browser and is not synced between devices.
 - Full registration and password-recovery workflows need a configured transactional email provider.
-- Automated API smoke tests expect a running API on port `5000`; database-backed integration tests need a separate test MongoDB database.
+- Automated API and database-backed workflow tests expect an API on port `5000`. Locally, database-backed tests need a separate test MongoDB database; GitHub Actions supplies an isolated MongoDB service for these checks.

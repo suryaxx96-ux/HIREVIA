@@ -1,0 +1,64 @@
+name: HIREVIA CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NODE_ENV: test
+      PORT: 5000
+      MONGODB_URI: mongodb://127.0.0.1:27017/hirevia_test
+      JWT_SECRET: ci-only-secret-that-is-long-enough-for-tests
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci --prefix client
+          npm ci --prefix server
+      - name: Check client
+        run: |
+          npm test --prefix client
+          npm run lint --prefix client
+          npm run build --prefix client
+      - name: Check server unit tests
+        run: npm test --prefix server
+      - name: Start API
+        run: |
+          node server/index.js > /tmp/hirevia-server.log 2>&1 &
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:5000/api/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/hirevia-server.log
+          exit 1
+      - name: Check API and database workflows
+        run: |
+          npm run test:api --prefix server
+          npm run test:integration --prefix server
+          npm run test:workflow --prefix server
