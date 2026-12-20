@@ -28,6 +28,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [dashboardNow, setDashboardNow] = useState(() => Date.now());
   const [saving, setSaving] = useState(false);
 
   const [resumeOptions, setResumeOptions] = useState([]);
@@ -80,6 +81,11 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     if (!response.ok) throw new Error(data.message || "Request failed");
     return data;
   }
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setDashboardNow(Date.now()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -255,6 +261,12 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     ["Applied", applications.filter(a => a.status === "Applied").length]
   ];
 
+  const reminderCutoff = dashboardNow + 7 * 86400000;
+  const dueFollowUpCount = applications.filter(item =>
+    item.followUpAt && !item.followUpCompletedAt && !["Offer", "Rejected"].includes(item.status) &&
+    Number.isFinite(new Date(item.followUpAt).getTime()) && new Date(item.followUpAt).getTime() <= reminderCutoff
+  ).length;
+
   const recentApplications = [...applications].sort((a, b) =>
     new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
   ).slice(0, 4);
@@ -282,9 +294,11 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         <nav className="dash-sidebar-nav" aria-label="Dashboard sections">
           {navItems.map(([item, icon]) => (
             <button key={item} type="button" aria-current={page === item ? "page" : undefined}
+              aria-label={item === "Applications" && dueFollowUpCount ? `Applications, ${dueFollowUpCount} Follow-Ups Need Attention` : item}
               className={page === item ? "selected" : ""} onClick={() => { setPage(item); setAnalyticsStatus("All"); setAnalyticsWeek(null); }}
               aria-controls="dashboard-workspace">
               <span className="dash-nav-icon" aria-hidden="true">{icon}</span><span>{item}</span>
+              {item === "Applications" && dueFollowUpCount > 0 && <span className="dash-nav-reminder-count" aria-label={`${dueFollowUpCount} Follow-Ups Need Attention`}>{dueFollowUpCount > 99 ? "99+" : dueFollowUpCount}</span>}
             </button>
           ))}
         </nav>

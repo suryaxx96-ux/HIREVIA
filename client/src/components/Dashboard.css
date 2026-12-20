@@ -497,7 +497,9 @@ select:focus-visible, textarea:focus-visible {
   cursor: pointer;
   transition: background .16s ease, color .16s ease;
 }
-.dash-sidebar-nav button:hover { background: #f0edfa; color: #382a99; }
+.dash-sidebar-nav button:hover { background: #f0edfa; color: #382a99; }.dash-nav-reminder-count { display: inline-grid; flex: 0 0 auto; min-width: 21px; height: 21px; place-items: center; margin-left: auto; padding: 0 5px; border: 1px solid #f0dfc7; border-radius: 999px; background: #fff6e9; color: #86571e; font-size: 10px; font-weight: 850; line-height: 1; }
+.dash-sidebar-nav button.selected .dash-nav-reminder-count { border-color: #ded4f3; background: #fff; color: #4f3ba9; }
+
 .dash-sidebar-nav button.selected {
   background: #e9e4ff;
   color: #3828a7;
