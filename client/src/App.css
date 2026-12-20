@@ -3091,3 +3091,21 @@ button:disabled { opacity: .65; cursor: wait; }
   .site-home { scroll-behavior: auto; }
   .site-faq-list details { transition: none; }
 }
+
+/* Keep the header joined to the page edge-to-edge and keep titles concise. */
+.site-nav {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 15px max(5vw, calc((100vw - 1240px) / 2));
+}
+.site-hero h1 { max-width: 17ch; }
+.site-final-cta h2 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(20px, 3.2vw, 40px);
+}
+@media (max-width: 700px) {
+  .site-nav { padding: 14px 18px; }
+  .site-final-cta h2 { font-size: clamp(20px, 5vw, 28px); }
+}

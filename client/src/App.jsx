@@ -60,7 +60,7 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-hero" aria-labelledby="site-hero-title">
         <div className="site-hero-copy">
           <span className="site-eyebrow"><i /> YOUR JOB SEARCH, ALL IN ONE PLACE</span>
-          <h1 id="site-hero-title">Find work that fits you and move forward with <em>confidence</em></h1>
+          <h1 id="site-hero-title">Find work that feels right for <em>you</em></h1>
           <p>A job search has a lot of moving parts, so bring applications, interviews, and follow-ups together and spend less time keeping track and more time getting ready for what’s next</p>
           <div className="site-hero-note"><span aria-hidden="true">✦</span> A clearer next step, whenever you need one</div>
         </div>
@@ -150,7 +150,7 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-final-cta">
         <div className="site-final-cta-art" aria-hidden="true"><img src="/hirevia-favicon.svg" alt="" /><strong>HIREVIA</strong></div>
         <span className="site-eyebrow">READY WHEN YOU ARE</span>
-        <h2>Take the next step in your job search</h2>
+        <h2>Your next step starts here</h2>
       </section>
 
       <footer className="site-footer">
