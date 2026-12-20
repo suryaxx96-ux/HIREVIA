@@ -774,6 +774,10 @@ select:focus-visible, textarea:focus-visible {
 .security-session-health.needs-refresh strong { color: #745315; }
 .security-session-health.needs-refresh small { color: #786844; }
 .security-latest-session { background: #fff; }
+.security-session-revoke { flex: 0 0 auto; min-height: 32px; padding: 0 10px; border: 1px solid #ead8da; border-radius: 8px; background: #fff7f7; color: #a32838; font: inherit; font-size: 10px; font-weight: 750; cursor: pointer; }
+.security-session-revoke:hover:not(:disabled) { border-color: #e9bec3; background: #fff0f1; }
+.security-session-revoke:disabled { opacity: .6; cursor: wait; }
+.security-session-revoke:focus-visible { outline: 2px solid #c6505d; outline-offset: 3px; }
 
 .dashboard :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #765fe5; outline-offset: 3px; }
 .dash-content:focus { outline: 2px solid #cfc6ed; outline-offset: -2px; border-radius: 14px; }

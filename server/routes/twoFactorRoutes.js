@@ -51,6 +51,25 @@ router.post("/sessions/sign-out-current", authenticate, async (req, res) => {
   }
 });
 
+router.post("/sessions/:sessionId/sign-out", authenticate, manageLimiter, async (req, res) => {
+  try {
+    const sessionId = typeof req.params.sessionId === "string" ? req.params.sessionId : "";
+    if (!/^[A-Za-z0-9_-]{32}$/.test(sessionId)) {
+      return res.status(400).json({ success: false, message: "That session could not be identified." });
+    }
+    if (sessionId === req.sessionId) {
+      return res.status(400).json({ success: false, message: "Use sign out to close your current session." });
+    }
+    const result = await User.updateOne({ _id: req.userId, "activeSessions.id": sessionId }, {
+      $pull: { activeSessions: { id: sessionId } }
+    });
+    if (!result.modifiedCount) return res.status(404).json({ success: false, message: "That session is no longer active." });
+    return res.json({ success: true, message: "The selected device has been signed out." });
+  } catch {
+    return res.status(503).json({ success: false, message: "Could not sign out that device. Please try again." });
+  }
+});
+
 router.post("/sessions/sign-out-others", authenticate, manageLimiter, async (req, res) => {
   try {
     const current = await User.findById(req.userId).select("+tokenVersion").lean();

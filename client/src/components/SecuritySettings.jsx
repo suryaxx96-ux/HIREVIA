@@ -14,6 +14,7 @@ export default function SecuritySettings({ onLogout }) {
   const [currentSessionTracked, setCurrentSessionTracked] = useState(true);
   const [sessionsLoading, setSessionsLoading] = useState(true);
   const [revoking, setRevoking] = useState(false);
+  const [revokingSession, setRevokingSession] = useState("");
 
   async function request(path, body) {
     const token = sessionStorage.getItem("hirevia_token");
@@ -65,6 +66,24 @@ export default function SecuritySettings({ onLogout }) {
       await loadSessions();
     } catch (err) { setError(err.message); }
     finally { setRevoking(false); }
+  }
+
+  async function signOutSession(session) {
+    if (session.current || !window.confirm(`Sign out ${session.device}?`)) return;
+    setRevokingSession(session.id); setError(""); setNotice("");
+    try {
+      const token = sessionStorage.getItem("hirevia_token");
+      const response = await fetch(`/api/auth/sessions/${encodeURIComponent(session.id)}/sign-out`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: "{}"
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(data?.message || "Could not sign out that device.");
+      setNotice(data.message || "The selected device has been signed out.");
+      await loadSessions();
+    } catch (err) { setError(err.message); }
+    finally { setRevokingSession(""); }
   }
 
   async function startSetup() {
@@ -196,6 +215,8 @@ export default function SecuritySettings({ onLogout }) {
                 <time dateTime={session.createdAt}>Signed in {new Date(session.createdAt).toLocaleString()}</time>
               </div>
               {session.current && <span className="security-status is-enabled">Current</span>}
+              {!session.current && <button type="button" className="security-session-revoke" disabled={revokingSession === session.id || revoking}
+                onClick={() => signOutSession(session)}>{revokingSession === session.id ? "Signing Out…" : "Sign Out"}</button>}
             </li>)}
           </ul>
         ) : <p>No tracked sessions found.</p>}
