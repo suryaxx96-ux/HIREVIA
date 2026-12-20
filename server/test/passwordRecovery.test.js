@@ -13,13 +13,15 @@ test("reset tokens are random and stored as hashes", () => {
 });
 
 test("recovery configuration requires a trusted URL and complete SMTP settings", () => {
-  const env = { SMTP_HOST: "smtp.example.com", MAIL_FROM: "support@example.com", APP_URL: "https://hirevia.example.com" };
+  const env = { SMTP_HOST: "smtp.example.com",
+    MAIL_FROM: "support@example.com", APP_URL: "https://hirevia.example.com" };
+  const completeEnv = { ...env, SMTP_USER: "mailer", SMTP_PASS: "test-password" };
   assert.equal(recoveryConfig({}), null);
   assert.equal(recoveryConfig({ ...env, APP_URL: "http://untrusted.example" }), null);
-  assert.equal(recoveryConfig({ ...env, SMTP_USER: "user" }), null);
-  assert.equal(recoveryConfig({ ...env, SMTP_PORT: "invalid" }), null);
-  assert.equal(recoveryConfig(env).port, 587);
-  assert.ok(recoveryConfig({ ...env, APP_URL: "http://localhost:5173" }));
+  assert.equal(recoveryConfig({ ...completeEnv, SMTP_USER: "" }), null);
+  assert.equal(recoveryConfig({ ...completeEnv, SMTP_PORT: "invalid" }), null);
+  assert.equal(recoveryConfig(completeEnv).port, 587);
+  assert.ok(recoveryConfig({ ...completeEnv, APP_URL: "http://localhost:5173" }));
 });
 
 test("reset links are single-use and revoke existing sessions", async t => {
@@ -29,12 +31,10 @@ test("reset links are single-use and revoke existing sessions", async t => {
   const nodemailer = require("nodemailer");
   const { once } = require("node:events");
   const User = require("../models/User");
-  const keys = ["SMTP_HOST", "SMTP_PORT", "SMTP_SECURE", "SMTP_USER", "SMTP_PASS", "MAIL_FROM", "APP_URL", "JWT_SECRET"];
+  const keys = ["MAIL_PROVIDER", "SMTP_HOST", "SMTP_PORT", "SMTP_SECURE", "SMTP_USER", "SMTP_PASS", "MAIL_FROM", "APP_URL", "JWT_SECRET"];
   const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
-  Object.assign(process.env, { SMTP_HOST: "localhost", SMTP_PORT: "1025", MAIL_FROM: "test@example.com",
+  Object.assign(process.env, { MAIL_PROVIDER: "smtp", SMTP_HOST: "localhost", SMTP_PORT: "1025", SMTP_USER: "test-user", SMTP_PASS: "test-password", MAIL_FROM: "test@example.com",
     APP_URL: "http://localhost:5173", JWT_SECRET: "test-secret-that-is-at-least-32-characters" });
-  delete process.env.SMTP_USER;
-  delete process.env.SMTP_PASS;
   delete process.env.SMTP_SECURE;
   t.after(() => {
     for (const key of keys) {
@@ -81,11 +81,11 @@ test("reset links are single-use and revoke existing sessions", async t => {
   assert.equal(storedHash, hashResetToken(token));
   const validExpiry = expiresAt;
   expiresAt = new Date(0);
-  assert.equal((await post("/api/auth/reset-password", { token, password: "new-password-123" })).status, 400);
+  assert.equal((await post("/api/auth/reset-password", { token, password: "New-password-123!" })).status, 400);
   expiresAt = validExpiry;
-  assert.equal((await post("/api/auth/reset-password", { token, password: "new-password-123" })).status, 200);
-  assert.ok(await bcrypt.compare("new-password-123", passwordHash));
-  assert.equal((await post("/api/auth/reset-password", { token, password: "new-password-123" })).status, 400);
+  assert.equal((await post("/api/auth/reset-password", { token, password: "New-password-123!" })).status, 200);
+  assert.ok(await bcrypt.compare("New-password-123!", passwordHash));
+  assert.equal((await post("/api/auth/reset-password", { token, password: "New-password-123!" })).status, 400);
   assert.equal((await fetch(base + "/private", { headers: { Authorization: "Bearer " + oldToken } })).status, 401);
   const newToken = jwt.sign({ v: 1 }, process.env.JWT_SECRET, { subject: "0123456789abcdef01234567" });
   assert.equal((await fetch(base + "/private", { headers: { Authorization: "Bearer " + newToken } })).status, 200);

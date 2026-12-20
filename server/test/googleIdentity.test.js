@@ -32,7 +32,13 @@ test("Google sign-in checks origin, verified identity, and account linking", asy
   t.mock.method(User, "findOne", () => ({ select: async () => null }));
   t.mock.method(User, "exists", async () => existing);
   t.mock.method(User, "create", async () => user);
-  t.mock.method(User, "findById", () => ({ select: () => ({ lean: async () => ({ tokenVersion: 0 }) }) }));
+  let activeSessionId = "";
+  t.mock.method(User, "updateOne", async (_filter, update) => {
+    activeSessionId = update.$push.activeSessions.$each[0].id;
+    return { matchedCount: 1 };
+  });
+  t.mock.method(User, "findById", () => ({ select: () => ({ lean: async () => ({ tokenVersion: 0,
+    activeSessions: activeSessionId ? [{ id: activeSessionId }] : [] }) }) }));
   let linkMatches = false;
   t.mock.method(User, "findOneAndUpdate", async () => linkMatches ? user : null);
   const app = express();

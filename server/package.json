@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/api.test.js test/validation.test.js",
+    "test": "node --test --test-concurrency=1 test/validation.test.js test/passwordRecovery.test.js test/googleIdentity.test.js",
+    "test:api": "node --test test/api.test.js",
     "dev": "node --watch index.js",
     "start": "node index.js",
     "test:workflow": "node --test test/workflow.test.js",

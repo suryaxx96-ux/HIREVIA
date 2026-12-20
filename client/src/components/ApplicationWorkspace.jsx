@@ -137,7 +137,7 @@ export default function ApplicationWorkspace({
 }) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("list");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState(initialStatusFilter);
   const [dateFilter, setDateFilter] = useState("All");
   const [sort, setSort] = useState("Newest");
   const [pending, setPending] = useState("");
@@ -159,15 +159,6 @@ export default function ApplicationWorkspace({
     const timer = window.setInterval(() => setNow(Date.now()), 60000);
     return () => window.clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    setFilter(initialStatusFilter);
-    setDateFilter("All");
-  }, [initialStatusFilter]);
-
-  useEffect(() => {
-    setAddedWeek(initialAddedWeek);
-  }, [initialAddedWeek]);
 
   const term = query.trim().toLowerCase();
 
@@ -257,6 +248,7 @@ export default function ApplicationWorkspace({
       setQuery("");
       setFilter("All");
       setDateFilter("All");
+      setAddedWeek(null);
       onClearAddedWeek?.();
       setNotice(`${count} ${count === 1 ? "Application" : "Applications"} Imported`);
     } catch (err) {
