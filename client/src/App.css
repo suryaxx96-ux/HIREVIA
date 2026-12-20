@@ -2996,7 +2996,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .site-home { text-transform: capitalize; }
 
 /* At laptop widths, give feature copy the full card width so it never feels cramped. */
-@media (max-width: 1100px) {
+@media (max-width: 1360px) {
   .site-work-card,
   .site-work-card-wide {
     grid-template-columns: minmax(0, 1fr);
@@ -3017,6 +3017,12 @@ button:disabled { opacity: .65; cursor: wait; }
     margin: 0;
   }
   .pipeline-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 701px) {
+  .site-section-heading-left > p {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 @media (max-width: 700px) {
   .site-work-card,
