@@ -271,6 +271,19 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
   ).slice(0, 4);
 
+  const nextHomeAction = applications.flatMap(item => {
+    const actions = [];
+    const interviewDate = new Date(item.interviewAt || 0);
+    if (item.interviewAt && Number.isFinite(interviewDate.getTime()) && interviewDate.getTime() >= dashboardNow) {
+      actions.push({ type: "Interview", date: interviewDate, item });
+    }
+    const followUpDate = new Date(item.followUpAt || 0);
+    if (item.followUpAt && !item.followUpCompletedAt && !["Offer", "Rejected"].includes(item.status) && Number.isFinite(followUpDate.getTime())) {
+      actions.push({ type: "Follow-Up", date: followUpDate, item });
+    }
+    return actions;
+  }).sort((a, b) => a.date - b.date)[0] || null;
+
   const editedApplication = editing ? applications.find(item => item._id === editing) : null;
   const statusTimeline = editedApplication
     ? (editedApplication.statusHistory?.length
@@ -343,6 +356,16 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
         </div>}
 
         {page === "Home" && (
+          <>
+          {nextHomeAction && <section className="dash-next-up" aria-label="Next Up">
+            <span className="dash-next-up-icon" aria-hidden="true">{nextHomeAction.type === "Interview" ? "◷" : "↗"}</span>
+            <div className="dash-next-up-copy">
+              <span className="dash-kicker">NEXT UP · {nextHomeAction.type}</span>
+              <strong>{nextHomeAction.item.company}{nextHomeAction.item.role ? ` · ${nextHomeAction.item.role}` : ""}</strong>
+              <small>{nextHomeAction.type === "Follow-Up" && nextHomeAction.date.getTime() < dashboardNow ? "Follow-Up Is Due" : nextHomeAction.date.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</small>
+            </div>
+            <button type="button" onClick={() => edit(nextHomeAction.item)}>Review Application →</button>
+          </section>}
           <div className="dash-home-overview">
             <Schedule applications={applications} onEdit={edit} onReminderChange={updateFollowUp} />
             <section className="dash-getting-started">
@@ -369,6 +392,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
               </div>
             </section>
           </div>
+          </>
         )}
         {page === "Analytics" && <Analytics applications={applications} onAddApplication={addNew} onSelectStatus={status => {
           setAnalyticsStatus(status);

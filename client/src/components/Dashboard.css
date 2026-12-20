@@ -540,6 +540,15 @@ select:focus-visible, textarea:focus-visible {
   align-items: stretch;
   gap: 18px;
 }
+.dash-next-up { display: flex; align-items: center; gap: 13px; margin: 0 0 17px; padding: 13px 16px; border: 1px solid #e2dcf0; border-radius: 13px; background: linear-gradient(105deg, #fff, #f8f6ff); box-shadow: 0 8px 22px #3628490a; }
+.dash-next-up-icon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #eeebff; color: #5946cf; font-size: 19px; font-weight: 800; }
+.dash-next-up-copy { display: grid; min-width: 0; gap: 3px; }
+.dash-next-up-copy .dash-kicker { font-size: 9px; }
+.dash-next-up-copy strong { overflow: hidden; color: #29233b; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.dash-next-up-copy small { color: #6d677c; font-size: 11px; }
+.dash-next-up > button { flex: 0 0 auto; min-height: 34px; margin-left: auto; padding: 0 11px; border: 1px solid #ddd7ec; border-radius: 8px; background: #fff; color: #5140c4; font: inherit; font-size: 10px; font-weight: 750; cursor: pointer; }
+.dash-next-up > button:hover { border-color: #b9adef; background: #f8f6ff; }
+.dash-next-up > button:focus-visible { outline: 2px solid #765fe5; outline-offset: 3px; }
 .dash-home-overview > .schedule-panel { min-width: 0; margin: 0; padding: 19px; }
 .dash-home-overview .schedule-heading { gap: 8px; }
 .dash-home-overview .schedule-heading h2 { font-size: 18px; }
@@ -601,6 +610,8 @@ select:focus-visible, textarea:focus-visible {
   .dash-title h1 { font-size: 29px; }
   .dash-account-actions > button { font-size: 12px; }
   .dash-getting-heading > button { min-height: 38px; }
+  .dash-next-up { align-items: flex-start; flex-wrap: wrap; }
+  .dash-next-up > button { margin-left: 49px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dash-sidebar-nav button { transition: none; }
