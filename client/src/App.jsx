@@ -60,9 +60,9 @@ function PublicHome({ onLogin, onRegister }) {
       <section className="site-hero" aria-labelledby="site-hero-title">
         <div className="site-hero-copy">
           <span className="site-eyebrow"><i /> YOUR JOB SEARCH, CLEARLY ORGANIZED</span>
-          <h1 id="site-hero-title">Know where every <em>application stands</em></h1>
-          <p>Add each role, update its status, and set interview or follow-up dates. Keep job details, notes, and resume versions together as your search moves forward</p>
-          <div className="site-hero-note"><span aria-hidden="true">✦</span> One dashboard for every role you’re tracking</div>
+          <h1 id="site-hero-title">Bring every application <em>into focus</em></h1>
+          <p>Save roles, track each application, and keep interview dates, follow-ups, notes, and resume versions together in one workspace</p>
+          <div className="site-hero-note"><span aria-hidden="true">✦</span> See where things stand and what needs attention next</div>
         </div>
 
         <div className="landing-art" aria-hidden="true">
@@ -92,36 +92,36 @@ function PublicHome({ onLogin, onRegister }) {
           <CareerMascot pose="reviewing" />
         </div>
         <div className="site-why-copy">
-          <span className="site-eyebrow">YOUR NEXT STEP, IN VIEW</span>
-          <h2 id="site-why-title">See what’s done and what needs attention</h2>
-          <p>Check each application’s current status, upcoming interview or follow-up dates, and the notes you’ve saved, all from your HIREVIA dashboard</p>
+          <span className="site-eyebrow">A CLEARER VIEW OF YOUR SEARCH</span>
+          <h2 id="site-why-title">Know where each application stands</h2>
+          <p>See application status, upcoming interviews, and follow-up dates alongside your notes, all in one dashboard</p>
           <a href="#workspace" className="site-text-link">Explore your workspace <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <section className="site-workspace" id="workspace" aria-labelledby="site-workspace-title">
         <div className="site-section-heading site-section-heading-left">
-          <span className="site-eyebrow">A CLEAR VIEW FROM START TO FINISH</span>
-          <h2 id="site-workspace-title">From the first save to the final decision</h2>
-          <p>Add roles, track status changes, schedule key dates, and keep preparation details close</p>
+          <span className="site-eyebrow">ORGANIZED FROM FIRST SAVE TO FINAL OUTCOME</span>
+          <h2 id="site-workspace-title">Every application, from first save to final outcome</h2>
+          <p>Save the role, update its status, and keep important dates and preparation details close at hand</p>
         </div>
         <div className="site-work-grid">
           <article className="site-work-card site-work-card-wide">
-            <div className="site-work-card-copy"><span>01 / APPLICATIONS</span><h3>See every application status</h3><p>Update each role as it moves from Saved to Applied, Interview, Offer, or Rejected</p></div>
+            <div className="site-work-card-copy"><span>01 / APPLICATIONS</span><h3>Keep every application in view</h3><p>Save company and role details, add notes, and update each application as it moves forward</p></div>
             <div className="pipeline-preview" aria-hidden="true">
               <div><i /><b>Saved</b><span>Role saved</span></div><div><i /><b>Applied</b><span>Application sent</span></div><div><i /><b>Interview</b><span>Next step ready</span></div>
             </div>
           </article>
           <article className="site-work-card site-work-card-calendar">
-            <div className="site-work-card-copy"><span>02 / CALENDAR</span><h3>Keep interviews and follow-ups on schedule</h3><p>Add dates to an application, then check what’s coming up in the Calendar tab</p></div>
+            <div className="site-work-card-copy"><span>02 / CALENDAR</span><h3>Keep interviews and follow-ups on schedule</h3><p>Add key dates to an application and see upcoming commitments in your Calendar</p></div>
             <div className="agenda-preview" aria-hidden="true"><span>UP NEXT</span><strong><i>14</i><b>Interview</b></strong><small>Role conversation · 10:30 AM</small><hr /><strong><i>18</i><b>Follow-up</b></strong><small>Check in with the hiring team</small></div>
           </article>
           <article className="site-work-card site-work-card-prep">
-            <div className="site-work-card-copy"><span>03 / RESUMES AND SKILLS</span><h3>Prepare for each role with the right details</h3><p>Save resume versions and compare your skills with a tracked job description</p></div>
+            <div className="site-work-card-copy"><span>03 / RESUMES AND SKILLS</span><h3>Get ready for each opportunity</h3><p>Manage resume versions and compare your listed skills with a saved job description</p></div>
             <div className="prep-preview" aria-hidden="true"><div className="prep-file"><i>CV</i><span><b>Product Designer</b><small>Resume version · Updated</small></span><em>✓</em></div><div className="prep-lines"><i /><i /><i /></div></div>
           </article>
           <article className="site-work-card site-work-card-skills">
-            <div className="site-work-card-copy"><span>04 / ANALYTICS</span><h3>See your search progress by status</h3><p>Review application counts and offer rate across Saved, Applied, Interview, Offer, and Rejected</p></div>
+            <div className="site-work-card-copy"><span>04 / ANALYTICS</span><h3>See how your search is progressing</h3><p>Review application statuses and offer rate to understand your progress at a glance</p></div>
             <div className="momentum-preview" aria-hidden="true"><span>YOUR SEARCH</span><strong>Progress, made visible</strong><div><i /><i /><i /><i /><i /><i /><i /></div><small>Applications · Interviews · Offers</small></div>
           </article>
         </div>
@@ -129,12 +129,12 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-method" id="method" aria-labelledby="site-method-title">
         <div className="site-method-heading">
-          <div><span className="site-eyebrow">HOW HIREVIA WORKS</span><h2 id="site-method-title">Three steps to keep your search organized</h2></div>
+          <div><span className="site-eyebrow">HOW HIREVIA WORKS</span><h2 id="site-method-title">A simple way to keep your search moving</h2></div>
         </div>
         <div className="site-method-grid">
-          <article><span>01</span><h3>Add a role you’re pursuing</h3><p>Save the company, job title, description, and notes</p></article>
-          <article><span>02</span><h3>Track progress and key dates</h3><p>Update the status and add interview or follow-up dates</p></article>
-          <article><span>03</span><h3>Prepare and review your search</h3><p>Manage resume versions, compare skills, and check analytics</p></article>
+          <article><span>01</span><h3>Save the role</h3><p>Add company and job details, then keep useful notes in one place</p></article>
+          <article><span>02</span><h3>Update as you go</h3><p>Change the application status and add interview or follow-up dates</p></article>
+          <article><span>03</span><h3>Prepare for what’s next</h3><p>Manage resume versions, compare skills, and review your progress</p></article>
         </div>
       </section>
 
@@ -149,15 +149,15 @@ function PublicHome({ onLogin, onRegister }) {
 
       <section className="site-final-cta">
         <div className="site-final-cta-art" aria-hidden="true"><img src="/hirevia-favicon.svg" alt="" /><strong>HIREVIA</strong></div>
-        <span className="site-eyebrow">HIREVIA JOB SEARCH WORKSPACE</span>
-        <h2>Every application, date, and detail in view</h2>
+        <span className="site-eyebrow">YOUR JOB SEARCH, IN ONE WORKSPACE</span>
+        <h2>Keep your job search organized in one place</h2>
       </section>
 
       <footer className="site-footer">
         <div className="site-footer-main">
           <div className="site-footer-brand">
             <a className="site-brand" href="/" aria-label="HIREVIA home"><img src="/hirevia-favicon.svg" alt="" /><span>HIREVIA</span></a>
-            <p>Applications, interview dates, follow-ups, and preparation</p>
+            <p>Applications, key dates, notes, and preparation details</p>
           </div>
           <div className="site-footer-column"><h3>Workspace</h3><a href="#workspace">Applications</a><a href="#workspace">Calendar</a><a href="#workspace">Resumes &amp; prep</a><a href="#workspace">Progress</a></div>
           <div className="site-footer-column"><h3>Your search</h3><a href="#method">How it works</a><a href="#why-hirevia">Why HIREVIA</a><a href="#workspace">Features</a></div>
