@@ -138,10 +138,10 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
       current.map(item => item._id === id ? data.application : item)
     );
   }
-  async function updateFollowUp(id, followUpAt) {
+  async function updateFollowUp(id, changes) {
     const data = await request("/" + id, {
       method: "PATCH",
-      body: JSON.stringify({ followUpAt })
+      body: JSON.stringify(changes)
     });
 
     setApplications(current =>
@@ -199,7 +199,12 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
     const body = {
       ...form,
       interviewAt: form.interviewAt ? new Date(form.interviewAt).toISOString() : null,
-      followUpAt: form.followUpAt ? new Date(form.followUpAt).toISOString() : null
+      followUpAt: form.followUpAt ? new Date(form.followUpAt).toISOString() : null,
+      followUpCompletedAt: editing && (applications.find(item => item._id === editing)?.followUpAt
+        ? toLocal(applications.find(item => item._id === editing).followUpAt) === form.followUpAt
+        : !form.followUpAt)
+        ? applications.find(item => item._id === editing)?.followUpCompletedAt || null
+        : null
     };
 
     try {
@@ -387,6 +392,16 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
                 </select>
               </label>
               {resumeError && <p role="alert">{resumeError}</p>}
+
+              {editing && applications.find(item => item._id === editing)?.followUpCompletedAt && <p className="followup-completed-note" role="status">
+                Follow-Up Marked Done On {new Date(applications.find(item => item._id === editing).followUpCompletedAt).toLocaleDateString()}
+                <button type="button" onClick={async () => {
+                  try {
+                    const data = await request("/" + editing, { method: "PATCH", body: JSON.stringify({ followUpCompletedAt: null }) });
+                    setApplications(current => current.map(item => item._id === editing ? data.application : item));
+                  } catch (err) { setError(err.message); }
+                }}>Reopen Follow-Up</button>
+              </p>}
 
               <label>Status
                 <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>

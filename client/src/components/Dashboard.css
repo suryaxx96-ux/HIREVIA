@@ -765,6 +765,9 @@ select:focus-visible, textarea:focus-visible {
 .dashboard :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #765fe5; outline-offset: 3px; }
 .dash-content:focus { outline: 2px solid #cfc6ed; outline-offset: -2px; border-radius: 14px; }
 .dash-content { scroll-margin-top: 16px; }
+.followup-completed-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 1px solid #cfe8d9; border-radius: 10px; background: #eff9f3; color: #176b43; font-size: 12px; }
+.followup-completed-note button { flex: 0 0 auto; border: 0; background: transparent; color: #176b43; font: inherit; font-weight: 750; cursor: pointer; }
+@media (max-width: 600px) { .followup-completed-note { align-items: flex-start; flex-direction: column; } }
 @media (max-width: 360px) {
   .dash-content { padding-inline: 11px; }
   .dash-sidebar { padding-inline: 9px; }

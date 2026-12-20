@@ -71,7 +71,7 @@ export default function ApplicationWorkspace({
     const followTime = item.followUpAt ? new Date(item.followUpAt).getTime() : NaN;
     const matchesDate = dateFilter === "All" ||
       (dateFilter === "Interviews" && Number.isFinite(interviewTime) && interviewTime >= now) ||
-      (dateFilter === "Follow-Ups" && Number.isFinite(followTime) && followTime <= soon);
+      (dateFilter === "Follow-Ups" && !item.followUpCompletedAt && Number.isFinite(followTime) && followTime <= soon);
     return matchesText && matchesStatus && matchesDate;
   }).sort((a, b) => {
     if (sort === "Company") {
@@ -86,6 +86,7 @@ export default function ApplicationWorkspace({
   const reminders = applications
     .filter(a =>
       a.followUpAt &&
+      !a.followUpCompletedAt &&
       !["Offer", "Rejected"].includes(a.status) &&
       new Date(a.followUpAt).getTime() <= now + 7 * 86400000
     )
@@ -144,7 +145,7 @@ export default function ApplicationWorkspace({
           {["All", "Interviews", "Follow-Ups"].map(option => <button type="button" key={option}
             aria-pressed={dateFilter === option} onClick={() => setDateFilter(option)}>
             {option}{option === "Interviews" ? ` · ${applications.filter(item => item.interviewAt && new Date(item.interviewAt).getTime() >= now).length}` : ""}
-            {option === "Follow-Ups" ? ` · ${applications.filter(item => item.followUpAt && new Date(item.followUpAt).getTime() <= soon).length}` : ""}
+            {option === "Follow-Ups" ? ` · ${applications.filter(item => item.followUpAt && !item.followUpCompletedAt && new Date(item.followUpAt).getTime() <= soon).length}` : ""}
           </button>)}
         </div>
 

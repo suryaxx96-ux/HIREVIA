@@ -27,6 +27,7 @@ const applicationSchema = new mongoose.Schema({
   appliedAt: Date,
   interviewAt: Date,
   followUpAt: Date,
+  followUpCompletedAt: Date,
   resumeVersion: { type: String, maxlength: 120 },
   jobDescription: { type: String, maxlength: 30000 },
   notes: { type: String, maxlength: 10000 }

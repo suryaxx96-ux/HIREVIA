@@ -79,6 +79,12 @@
 .followup-actions button {
   font-size: 13px;
 }
+.followup-actions .followup-complete {
+  border-color: #cfe8d9;
+  background: #e9f7ef;
+  color: #176b43;
+}
+.followup-actions button:disabled { opacity: .6; cursor: wait; }
 
 .workspace-tools { display: grid; gap: 18px; }
 .workspace-reminders {

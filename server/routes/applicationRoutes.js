@@ -19,7 +19,7 @@ router.param("id", (req, res, next, id) => {
 function allowedFields(body = {}) {
   const keys = [
     "company", "role", "status", "appliedAt", "interviewAt",
-    "followUpAt", "resumeVersion", "jobDescription", "notes"
+    "followUpAt", "followUpCompletedAt", "resumeVersion", "jobDescription", "notes"
   ];
   return Object.fromEntries(
     keys.filter(key => Object.hasOwn(body, key)).map(key => [key, body[key]])

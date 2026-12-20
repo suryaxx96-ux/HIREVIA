@@ -20,7 +20,7 @@ export default function Schedule({ applications, onEdit }) {
     [
       ["Interview", item.interviewAt],
       ["Follow-up", item.followUpAt]
-    ].filter(([, value]) => value).map(([type, value]) => ({
+    ].filter(([type, value]) => value && (type !== "Follow-up" || !item.followUpCompletedAt)).map(([type, value]) => ({
       type,
       date: new Date(value),
       item

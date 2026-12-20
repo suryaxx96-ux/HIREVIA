@@ -8,7 +8,7 @@ const limits = {
   notes: 10000
 };
 
-const dateFields = ["appliedAt", "interviewAt", "followUpAt"];
+const dateFields = ["appliedAt", "interviewAt", "followUpAt", "followUpCompletedAt"];
 const allowedFields = [...Object.keys(limits), ...dateFields, "status"];
 
 function validateApplication(req, res, next) {
