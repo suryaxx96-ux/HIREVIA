@@ -9,7 +9,9 @@ function dateKey(date) {
   ].join("-");
 }
 
-export default function Schedule({ applications, onEdit }) {
+export default function Schedule({ applications, onEdit, onReminderChange }) {
+  const [pendingFollowUp, setPendingFollowUp] = useState("");
+  const [actionNotice, setActionNotice] = useState("");
   const [month, setMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -45,6 +47,19 @@ export default function Schedule({ applications, onEdit }) {
   const selectedEvents = events.filter(event => dateKey(event.date) === selectedDate);
   const overdueFollowUps = events.filter(event => event.type === "Follow-up" && event.date < today &&
     !["Offer", "Rejected"].includes(event.item.status));
+
+  async function updateFollowUp(item, changes) {
+    setPendingFollowUp(item._id);
+    setActionNotice("");
+    try {
+      await onReminderChange(item._id, changes);
+      setActionNotice(changes.followUpCompletedAt ? "Follow-up marked done." : "Follow-up moved to tomorrow.");
+    } catch (error) {
+      setActionNotice(error.message);
+    } finally {
+      setPendingFollowUp("");
+    }
+  }
 
   return (
     <section className="schedule-panel">
@@ -96,11 +111,18 @@ export default function Schedule({ applications, onEdit }) {
       </div>
       <section className="selected-day" aria-live="polite">
         <div className="selected-day-heading"><h3>{selected.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h3><span>{selectedEvents.length} {selectedEvents.length === 1 ? "Event" : "Events"}</span></div>
-        {selectedEvents.length ? selectedEvents.map(event => <button className="selected-day-event" key={event.item._id + event.type} onClick={() => onEdit(event.item)}>
-          <i className={event.type === "Follow-up" ? "follow" : "interview"} />
-          <span><strong>{event.type}</strong><small>{event.item.company} · {event.item.role}</small></span>
-          <time dateTime={event.date.toISOString()}>{event.date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</time>
-        </button>) : <p className="selected-day-empty">Nothing Planned On This Day</p>}
+        {selectedEvents.length ? selectedEvents.map(event => <div className="selected-day-row" key={event.item._id + event.type}>
+          <button className="selected-day-event" onClick={() => onEdit(event.item)}>
+            <i className={event.type === "Follow-up" ? "follow" : "interview"} />
+            <span><strong>{event.type}</strong><small>{event.item.company} · {event.item.role}</small></span>
+            <time dateTime={event.date.toISOString()}>{event.date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</time>
+          </button>
+          {event.type === "Follow-up" && <div className="schedule-follow-actions">
+            <button type="button" disabled={pendingFollowUp === event.item._id} onClick={() => updateFollowUp(event.item, { followUpCompletedAt: new Date().toISOString() })}>{pendingFollowUp === event.item._id ? "Saving…" : "Mark Done"}</button>
+            <button type="button" disabled={pendingFollowUp === event.item._id} onClick={() => updateFollowUp(event.item, { followUpAt: new Date(Date.now() + 86400000).toISOString(), followUpCompletedAt: null })}>Snooze 1 Day</button>
+          </div>}
+        </div>) : <p className="selected-day-empty">Nothing Planned On This Day</p>}
+        {actionNotice && <p className="schedule-action-notice" role="status">{actionNotice}</p>}
       </section>
 
       {overdueFollowUps.length > 0 && <section className="schedule-overdue" aria-labelledby="schedule-overdue-title">

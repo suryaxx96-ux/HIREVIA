@@ -312,7 +312,7 @@ export default function Dashboard({ user, onLogout, onGoogleLinked }) {
 
         {page === "Home" && (
           <div className="dash-home-overview">
-            <Schedule applications={applications} onEdit={edit} />
+            <Schedule applications={applications} onEdit={edit} onReminderChange={updateFollowUp} />
             <section className="dash-getting-started">
               <div className="dash-getting-heading">
                 <div><span className="dash-kicker">LATEST UPDATES</span><h2>Recent Applications</h2></div>
