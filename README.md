@@ -149,7 +149,7 @@ Code0 was used in read-only analysis tasks against the HIREVIA repository. Its e
 | Trace application updates | Followed edit-form state through the PATCH request and route to the validated Mongoose update. | Checked `edit()`/`save()` in `Dashboard.jsx`, the PATCH route and its user-scoped queries, `validateApplication`, `validateResumeOwnership`, and `Application.js`. | Confirmed updates are scoped to the signed-in user, status history is appended only when status changes, Mongoose update validators are enabled, and a missing owned record returns 404. |
 | Trace application deletion | Mapped the confirmation and DELETE request to the authenticated route and database deletion. | Checked the confirmation and local state handling in `Dashboard.jsx`, the database-ready guard and router mount in `server/index.js`, authentication and ID validation, and `Application.findOneAndDelete()` in `applicationRoutes.js`. | Confirmed cancel leaves the record untouched; success removes it from the UI; deletion is limited to the signed-in user, and missing records return 404. |
 
-These three activities meet the assignment's 3–5 task documentation requirement. Review each flow before submission so you can explain it in your own words.
+
 
 ## Known limitations
 
